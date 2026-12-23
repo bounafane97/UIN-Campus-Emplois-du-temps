@@ -2,6 +2,9 @@ cmake_minimum_required(VERSION 3.28)
 
 project(sujet2_membre_a LANGUAGES CXX)
 
+# Le projet utilise des en-têtes classiques, sans modules C++.
+set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
+
 enable_testing()
 
 add_executable(verifier_salle
