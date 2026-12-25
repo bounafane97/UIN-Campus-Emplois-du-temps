@@ -1,0 +1,11 @@
+UIN_EDT;1
+SALLE;"A101";"Bloc A";30;1;1;0
+SALLE;"B201";"Bloc B";40;1;0;0
+UE;"POO";"Programmation orientee objet"
+UE;"ALGO";"Algorithmique"
+ENSEIGNANT;"E1";"Amadou"
+ENSEIGNANT;"E2";"Binta"
+GROUPE;"G1";30
+GROUPE;"G2";20
+SEANCE;"S001";"POO";"E1";"G1";"A101";1;540;600;tp
+SEANCE;"S002";"ALGO";"E2";"G2";"B201";1;600;660;cours
