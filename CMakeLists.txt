@@ -1,24 +1,34 @@
 cmake_minimum_required(VERSION 3.28)
 
-project(sujet2_membre_a LANGUAGES CXX)
+project(uin_emplois LANGUAGES CXX)
 
 # Le projet utilise des en-têtes classiques, sans modules C++.
 set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 
 enable_testing()
 
-add_executable(verifier_salle
+add_library(uincampus_edt
     src/salle.cpp
-    tests/test_salle.cpp
+    src/planning.cpp
+    src/persistance.cpp
 )
 
-target_include_directories(verifier_salle PRIVATE include)
-target_compile_features(verifier_salle PRIVATE cxx_std_20)
+target_include_directories(uincampus_edt PUBLIC include)
+target_compile_features(uincampus_edt PUBLIC cxx_std_20)
 
 if(MSVC)
-    target_compile_options(verifier_salle PRIVATE /W4)
+    target_compile_options(uincampus_edt PUBLIC /W4)
 else()
-    target_compile_options(verifier_salle PRIVATE -Wall -Wextra -Wpedantic)
+    target_compile_options(uincampus_edt PUBLIC -Wall -Wextra -Wpedantic)
 endif()
 
+add_executable(uin-emplois app/main.cpp)
+target_link_libraries(uin-emplois PRIVATE uincampus_edt)
+
+add_executable(verifier_salle tests/test_salle.cpp)
+target_link_libraries(verifier_salle PRIVATE uincampus_edt)
 add_test(NAME verification_salle COMMAND verifier_salle)
+
+add_executable(verifier_planning tests/test_planning.cpp)
+target_link_libraries(verifier_planning PRIVATE uincampus_edt)
+add_test(NAME verification_planning COMMAND verifier_planning "${CMAKE_CURRENT_BINARY_DIR}/planning_test.csv")
