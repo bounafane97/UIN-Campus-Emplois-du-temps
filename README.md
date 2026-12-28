@@ -1,6 +1,6 @@
 # UIN-Campus — Salles et emplois du temps
 
-Prototype autonome du sujet 2, préparé en attendant l’intégration des contributions de l’équipe. L’autorisation de travailler sans le socle fourni permet ici de représenter localement les UE, enseignants et groupes. Les choix restent à valider ensemble.
+Prototype autonome du sujet 2. L’enseignant a autorisé une version autonome fidèle à UIN-Campus, avec des modèles locaux pour les UE, enseignants et groupes. Les choix restent à valider ensemble par l’équipe.
 
 ## Fonctionnalités
 
@@ -28,6 +28,16 @@ ctest --test-dir "$env:TEMP\uin_sujet2_prototype" --output-on-failure
 
 Pour essayer les données d’exemple, choisir 8 dans le menu et saisir `donnees/exemple.csv`. Choisir ensuite 6 et afficher le groupe `G1`.
 
+Le programme accepte aussi les options suivantes.
+
+```powershell
+& "$env:TEMP\uin_sujet2_prototype\uin-emplois.exe" --aide
+& "$env:TEMP\uin_sujet2_prototype\uin-emplois.exe" --version
+& "$env:TEMP\uin_sujet2_prototype\uin-emplois.exe" --donnees donnees/exemple.csv
+```
+
+Le code de retour est 0 en cas de succès, 1 pour une option ou un chargement invalide et 2 si l’entrée est interrompue pendant le menu.
+
 ## Organisation
 
 - `include/uincampus/edt/` contient les interfaces du domaine.
@@ -40,3 +50,11 @@ Pour essayer les données d’exemple, choisir 8 dans le menu et saisir `donnees
 Le format CSV commence par `UIN_EDT;1`. Les salles, UE, enseignants et groupes doivent précéder les séances qui les référencent. Les heures sont stockées en minutes. Un fichier invalide est refusé avec le numéro de ligne.
 
 La représentation locale du campus est minimale. L’équipe doit convenir des interfaces définitives, compléter le rapport et déclarer l’usage de l’assistant dans le rapport conformément au cahier des charges. Les fonctionnalités avancées restent à choisir selon le temps disponible.
+
+La version autonome utilise un CSV local et n’intègre pas le dépôt du socle UIN-Campus. L’option `--campus` et les types du socle devront être adaptés si l’enseignant demande cette intégration. Aucune modification du socle n’est incluse.
+
+### Choix de conception
+
+`Salle` implémente `RessourcePlanifiable` afin de pouvoir représenter d’autres ressources par le même contrat. Les appels à travers l’interface utilisent le polymorphisme virtuel. Les collections possèdent leurs objets par valeur. Les séances conservent des identifiants validés par `Planning`, ce qui évite des références vers des objets déplacés ou supprimés. Les ajouts au planning sont refusés avant insertion si une règle métier échoue. Le chargement construit un nouveau planning avant son affectation au planning courant.
+
+La sauvegarde écrit directement le fichier choisi. Une sauvegarde temporaire suivie d’un remplacement reste une amélioration possible. Les tests incluent un aller-retour CSV et des rejets de données invalides.

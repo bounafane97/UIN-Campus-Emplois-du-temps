@@ -29,7 +29,7 @@ Le programme `test_salle.cpp` contient dix vérifications : création valide, ca
 
 ## Intégration avec le membre B
 
-La séance utilisera `Groupe::code()`, `Groupe::effectif()`, `Enseignant::identifiant()`, `UniteEnseignement::code()` et `Salle::code()`. Le membre B doit transmettre à `Salle::possedeTous` l'ensemble des équipements exigés par le type de séance. Harmoniser ces noms avant la fusion.
+Le planning utilise `Groupe::code()`, `Groupe::effectif()`, `Enseignant::identifiant()`, `UniteEnseignement::code()` et `Salle::code()`. Il vérifie les postes informatiques pour les TP avec `Salle::possede`. Les membres doivent relire ces interfaces ensemble et confirmer leurs contributions effectives.
 
 ## Structure des fichiers
 
