@@ -10,16 +10,19 @@
 
 namespace uin::edt {
 
-// Erreur de règle métier lors de la planification.
+// Erreur métier de planification. Le message décrit la cause du refus.
 class ErreurPlanification : public std::runtime_error {
 public:
     using std::runtime_error::runtime_error;
 };
 
+// Types de séances pris en charge par le planning.
 enum class TypeSeance { cours, td, tp_informatique };
+// Critère utilisé pour consulter un emploi du temps.
 enum class VuePlanning { groupe, enseignant, salle };
 
-// Un créneau d'un jour de semaine, avec début inclus et fin exclue.
+// Créneau valide : jour de 1 à 7 et 0 <= début < fin <= 1440 minutes.
+// Le début est inclus et la fin exclue. Le constructeur refuse les autres valeurs.
 class Creneau {
 public:
     Creneau(int jour, int debut, int fin);
@@ -34,7 +37,8 @@ private:
     int fin_;
 };
 
-// Une séance référence des éléments du campus par leur identifiant.
+// Données d'une séance, validées lors de son ajout au planning.
+// Les éléments du campus sont référencés par leur identifiant.
 struct Seance {
     std::string code;
     std::string ue;
@@ -46,12 +50,15 @@ struct Seance {
 };
 
 // Le planning conserve des identifiants uniques et refuse les séances incohérentes.
+// Les séances stockées référencent des éléments existants et ne se chevauchent
+// pas lorsqu'elles partagent une salle, un enseignant ou un groupe.
 class Planning {
 public:
     void ajouterSalle(Salle salle);
     void ajouterUE(UniteEnseignement ue);
     void ajouterEnseignant(Enseignant enseignant);
     void ajouterGroupe(Groupe groupe);
+    // En cas de refus, lance ErreurPlanification sans ajouter de séance.
     void planifier(Seance seance);
 
     [[nodiscard]] const auto& salles() const noexcept { return salles_; }

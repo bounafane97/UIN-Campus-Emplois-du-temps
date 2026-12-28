@@ -9,13 +9,15 @@
 
 namespace uin::edt {
 
+// Équipements qu'une salle peut proposer.
 enum class Equipement {
     videoprojecteur,
     postes_informatiques,
     connexion_internet
 };
 
-// Interface abstraite des ressources qui peuvent figurer dans une planification.
+// Contrat abstrait d'une ressource planifiable. Toute implémentation fournit
+// un code non vide et un type de ressource stable.
 class RessourcePlanifiable {
 public:
     virtual ~RessourcePlanifiable() = default;
@@ -23,9 +25,11 @@ public:
     [[nodiscard]] virtual std::string_view typeRessource() const noexcept = 0;
 };
 
-// Une salle a un code, un batiment, une capacite positive et un ensemble d'equipements.
+// Une salle possède un code et un bâtiment non vides, une capacité positive
+// et un ensemble d'équipements.
 class Salle final : public RessourcePlanifiable {
 public:
+    // Lance std::invalid_argument si le code ou le bâtiment est vide, ou si la capacité est nulle.
     Salle(std::string code, std::string batiment, std::size_t capacite,
           std::set<Equipement> equipements = {});
 
