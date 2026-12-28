@@ -6,7 +6,6 @@
 #include <string>
 
 namespace {
-using namespace uin::edt;
 
 struct FinEntree {};
 
@@ -16,6 +15,15 @@ std::string saisir(const std::string& question)
     std::string valeur;
     if (!std::getline(std::cin, valeur)) throw FinEntree{};
     return valeur;
+}
+
+std::string saisirChamp(const std::string& question)
+{
+    for (;;) {
+        auto valeur = saisir(question);
+        if (!valeur.empty()) return valeur;
+        std::cout << "Ce champ est obligatoire. Reessaie.\n";
+    }
 }
 
 int entier(const std::string& question, int minimum, int maximum)
@@ -53,20 +61,20 @@ std::string formaterHeure(int minutes)
     return (h < 10 ? "0" : "") + std::to_string(h) + ":" + (m < 10 ? "0" : "") + std::to_string(m);
 }
 
-VuePlanning choisirVue()
+uin::edt::VuePlanning choisirVue()
 {
     std::cout << "1 Groupe\n2 Enseignant\n3 Salle\n";
     switch (entier("Choix", 1, 3)) {
-    case 1: return VuePlanning::groupe;
-    case 2: return VuePlanning::enseignant;
-    default: return VuePlanning::salle;
+    case 1: return uin::edt::VuePlanning::groupe;
+    case 2: return uin::edt::VuePlanning::enseignant;
+    default: return uin::edt::VuePlanning::salle;
     }
 }
 
-void afficher(const Planning& planning)
+void afficher(const uin::edt::Planning& planning)
 {
     const auto vue = choisirVue();
-    const auto code = saisir("Identifiant");
+    const auto code = saisirChamp("Identifiant");
     const auto seances = planning.emploiDuTemps(vue, code);
     if (seances.empty()) std::cout << "Aucune seance.\n";
     for (const auto& s : seances) {
@@ -77,10 +85,31 @@ void afficher(const Planning& planning)
 }
 } // namespace
 
-int main()
+int main(int argc, char* argv[])
 {
-    using namespace uin::edt;
-    Planning planning;
+    uin::edt::Planning planning;
+    for (int i = 1; i < argc; ++i) {
+        const std::string option = argv[i];
+        if (option == "--aide") {
+            std::cout << "Usage : uin-emplois [--donnees FICHIER] [--aide] [--version]\n";
+            return 0;
+        }
+        if (option == "--version") {
+            std::cout << "UIN-Campus EDT 1.0 (prototype autonome)\n";
+            return 0;
+        }
+        if (option == "--donnees" && i + 1 < argc) {
+            try {
+                planning = uin::edt::charger(argv[++i]);
+            } catch (const std::exception& erreur) {
+                std::cerr << "Erreur : " << erreur.what() << '\n';
+                return 1;
+            }
+        } else {
+            std::cerr << "Option invalide ou fichier manquant : " << option << '\n';
+            return 1;
+        }
+    }
     try {
         for (;;) {
             std::cout << "\n1 Ajouter une salle\n2 Ajouter une UE\n3 Ajouter un enseignant\n"
@@ -90,57 +119,57 @@ int main()
                 switch (entier("Choix", 0, 9)) {
                 case 0: return 0;
                 case 1: {
-                    const auto code = saisir("Code salle");
-                    const auto batiment = saisir("Batiment");
+                    const auto code = saisirChamp("Code salle");
+                    const auto batiment = saisirChamp("Batiment");
                     const auto capacite = entier("Capacite", 1, 100000);
-                    std::set<Equipement> equipements;
-                    if (entier("Videoprojecteur (0 non, 1 oui)", 0, 1)) equipements.insert(Equipement::videoprojecteur);
-                    if (entier("Postes informatiques (0 non, 1 oui)", 0, 1)) equipements.insert(Equipement::postes_informatiques);
-                    if (entier("Internet (0 non, 1 oui)", 0, 1)) equipements.insert(Equipement::connexion_internet);
-                    planning.ajouterSalle(Salle{code, batiment, static_cast<std::size_t>(capacite), equipements});
+                    std::set<uin::edt::Equipement> equipements;
+                    if (entier("Videoprojecteur (0 non, 1 oui)", 0, 1)) equipements.insert(uin::edt::Equipement::videoprojecteur);
+                    if (entier("Postes informatiques (0 non, 1 oui)", 0, 1)) equipements.insert(uin::edt::Equipement::postes_informatiques);
+                    if (entier("Internet (0 non, 1 oui)", 0, 1)) equipements.insert(uin::edt::Equipement::connexion_internet);
+                    planning.ajouterSalle(uin::edt::Salle{code, batiment, static_cast<std::size_t>(capacite), equipements});
                     break;
                 }
                 case 2: {
-                    const auto code = saisir("Code UE");
-                    const auto nom = saisir("Intitule");
-                    planning.ajouterUE(UniteEnseignement{code, nom});
+                    const auto code = saisirChamp("Code UE");
+                    const auto nom = saisirChamp("Intitule");
+                    planning.ajouterUE(uin::edt::UniteEnseignement{code, nom});
                     break;
                 }
                 case 3: {
-                    const auto code = saisir("Identifiant enseignant");
-                    const auto nom = saisir("Nom");
-                    planning.ajouterEnseignant(Enseignant{code, nom});
+                    const auto code = saisirChamp("Identifiant enseignant");
+                    const auto nom = saisirChamp("Nom");
+                    planning.ajouterEnseignant(uin::edt::Enseignant{code, nom});
                     break;
                 }
                 case 4: {
-                    const auto code = saisir("Code groupe");
+                    const auto code = saisirChamp("Code groupe");
                     const auto effectif = entier("Effectif", 1, 100000);
-                    planning.ajouterGroupe(Groupe{code, static_cast<std::size_t>(effectif)});
+                    planning.ajouterGroupe(uin::edt::Groupe{code, static_cast<std::size_t>(effectif)});
                     break;
                 }
                 case 5: {
-                    const auto code = saisir("Code seance");
-                    const auto ue = saisir("Code UE");
-                    const auto prof = saisir("Identifiant enseignant");
-                    const auto groupe = saisir("Code groupe");
-                    const auto salle = saisir("Code salle");
+                    const auto code = saisirChamp("Code seance");
+                    const auto ue = saisirChamp("Code UE");
+                    const auto prof = saisirChamp("Identifiant enseignant");
+                    const auto groupe = saisirChamp("Code groupe");
+                    const auto salle = saisirChamp("Code salle");
                     const auto jour = entier("Jour (1 lundi a 7 dimanche)", 1, 7);
                     const auto debut = heure("Debut");
                     const auto fin = heure("Fin");
                     std::cout << "1 Cours\n2 TD\n3 TP informatique\n";
                     const auto choix = entier("Type", 1, 3);
-                    const auto type = choix == 1 ? TypeSeance::cours : choix == 2 ? TypeSeance::td : TypeSeance::tp_informatique;
-                    planning.planifier(Seance{code, ue, prof, groupe, salle, Creneau{jour, debut, fin}, type});
+                    const auto type = choix == 1 ? uin::edt::TypeSeance::cours : choix == 2 ? uin::edt::TypeSeance::td : uin::edt::TypeSeance::tp_informatique;
+                    planning.planifier(uin::edt::Seance{code, ue, prof, groupe, salle, uin::edt::Creneau{jour, debut, fin}, type});
                     break;
                 }
                 case 6: afficher(planning); break;
-                case 7: sauvegarder(planning, saisir("Fichier CSV de sauvegarde")); break;
-                case 8: planning = charger(saisir("Fichier CSV a charger")); break;
+                case 7: uin::edt::sauvegarder(planning, saisirChamp("Fichier CSV de sauvegarde")); break;
+                case 8: planning = uin::edt::charger(saisirChamp("Fichier CSV a charger")); break;
                 case 9: {
                     const auto vue = choisirVue();
-                    const auto code = saisir("Identifiant");
-                    const auto fichier = saisir("Fichier CSV export");
-                    exporterEmploiDuTemps(planning, vue, code, fichier);
+                    const auto code = saisirChamp("Identifiant");
+                    const auto fichier = saisirChamp("Fichier CSV export");
+                    uin::edt::exporterEmploiDuTemps(planning, vue, code, fichier);
                     break;
                 }
                 }
@@ -151,5 +180,6 @@ int main()
         }
     } catch (const FinEntree&) {
         std::cout << "\nFin de l'entree.\n";
+        return 2;
     }
 }
