@@ -4,22 +4,24 @@
 #include <stdexcept>
 #include <utility>
 
-namespace uin::edt {
+namespace uin::edt
+{
 
 Salle::Salle(std::string code, std::string batiment, std::size_t capacite,
              std::set<Equipement> equipements)
-    : code_{std::move(code)},
-      batiment_{std::move(batiment)},
-      capacite_{capacite},
+    : code_{std::move(code)}, batiment_{std::move(batiment)}, capacite_{capacite},
       equipements_{std::move(equipements)}
 {
-    if (code_.empty()) {
+    if (code_.empty())
+    {
         throw std::invalid_argument{"Le code de la salle ne peut pas etre vide."};
     }
-    if (batiment_.empty()) {
+    if (batiment_.empty())
+    {
         throw std::invalid_argument{"Le batiment de la salle ne peut pas etre vide."};
     }
-    if (capacite_ == 0) {
+    if (capacite_ == 0)
+    {
         throw std::invalid_argument{"La capacite de la salle doit etre positive."};
     }
 }
@@ -36,8 +38,10 @@ bool Salle::possede(Equipement equipement) const
 
 bool Salle::possedeTous(const std::set<Equipement>& requis) const
 {
-    for (const auto equipement : requis) {
-        if (!possede(equipement)) {
+    for (const auto equipement : requis)
+    {
+        if (!possede(equipement))
+        {
             return false;
         }
     }

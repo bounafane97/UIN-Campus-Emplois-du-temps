@@ -1,5 +1,5 @@
-#include "uincampus/edt/salle.hpp"
 #include "uincampus/edt/modeles_campus.hpp"
+#include "uincampus/edt/salle.hpp"
 
 #include <exception>
 #include <iostream>
@@ -7,26 +7,33 @@
 #include <sstream>
 #include <string>
 
-namespace {
+namespace
+{
 
-struct Verificateur {
+struct Verificateur
+{
     int echecs = 0;
 
     void operator()(bool condition, const std::string& nom)
     {
         std::cout << (condition ? "[OK] " : "[ECHEC] ") << nom << '\n';
-        if (!condition) ++echecs;
+        if (!condition)
+            ++echecs;
     }
 };
 
-template<class Fonction>
-bool leveInvalidArgument(Fonction action)
+template <class Fonction> bool leveInvalidArgument(Fonction action)
 {
-    try {
+    try
+    {
         action();
-    } catch (const std::invalid_argument&) {
+    }
+    catch (const std::invalid_argument&)
+    {
         return true;
-    } catch (...) {
+    }
+    catch (...)
+    {
         return false;
     }
     return false;
@@ -37,8 +44,11 @@ bool leveInvalidArgument(Fonction action)
 int main()
 {
     Verificateur verifier;
-    const uin::edt::Salle salle{"A101", "Bloc A", 30,
-                      {uin::edt::Equipement::videoprojecteur, uin::edt::Equipement::postes_informatiques}};
+    const uin::edt::Salle salle{
+        "A101",
+        "Bloc A",
+        30,
+        {uin::edt::Equipement::videoprojecteur, uin::edt::Equipement::postes_informatiques}};
 
     verifier(salle.code() == "A101", "creation et lecture d'une salle valide");
     const uin::edt::RessourcePlanifiable& ressource = salle;
@@ -49,15 +59,14 @@ int main()
     verifier(salle.possedeTous({uin::edt::Equipement::videoprojecteur,
                                 uin::edt::Equipement::postes_informatiques}),
              "tous les equipements requis sont presents");
-    verifier(!salle.possedeTous({uin::edt::Equipement::videoprojecteur,
-                                 uin::edt::Equipement::connexion_internet}),
+    verifier(!salle.possedeTous(
+                 {uin::edt::Equipement::videoprojecteur, uin::edt::Equipement::connexion_internet}),
              "equipement absent detecte");
     verifier(salle == uin::edt::Salle{"A101", "Autre libelle", 1},
              "egalite des salles fondee sur le code");
     std::ostringstream affichage;
     affichage << salle;
-    verifier(affichage.str().find("A101") != std::string::npos,
-             "affichage textuel de la salle");
+    verifier(affichage.str().find("A101") != std::string::npos, "affichage textuel de la salle");
     verifier(leveInvalidArgument([] { uin::edt::Salle invalide{"", "Bloc A", 10}; }),
              "code vide refuse");
     verifier(leveInvalidArgument([] { uin::edt::Salle invalide{"B101", "Bloc B", 0}; }),

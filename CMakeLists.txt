@@ -36,3 +36,19 @@ add_test(NAME aide COMMAND uin-emplois --aide)
 add_test(NAME version COMMAND uin-emplois --version)
 add_test(NAME fichier_absent COMMAND uin-emplois --donnees "${CMAKE_CURRENT_BINARY_DIR}/fichier_absent_inexistant.csv")
 set_tests_properties(fichier_absent PROPERTIES WILL_FAIL TRUE)
+
+# La mise en forme reste une action explicite et ne modifie pas la compilation.
+find_program(CLANG_FORMAT_EXECUTABLE NAMES clang-format)
+if(CLANG_FORMAT_EXECUTABLE)
+    file(GLOB_RECURSE SOURCES_A_FORMATER CONFIGURE_DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/include/*.hpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/app/*.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/*.cpp")
+    add_custom_target(format
+        COMMAND "${CLANG_FORMAT_EXECUTABLE}" -i ${SOURCES_A_FORMATER}
+        VERBATIM)
+    add_custom_target(format-check
+        COMMAND "${CLANG_FORMAT_EXECUTABLE}" --dry-run --Werror ${SOURCES_A_FORMATER}
+        VERBATIM)
+endif()
