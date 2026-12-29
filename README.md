@@ -40,6 +40,19 @@ Le code de retour est 0 en cas de succès, 1 pour une option ou un chargement in
 
 ## Organisation
 
+### Mise en forme du code
+
+Le fichier `.clang-format` définit le style C++. Dans VS Code, les fichiers C++ sont formatés à l’enregistrement avec l’extension Microsoft C/C++. La commande **Format Document** permet aussi de formater le fichier ouvert.
+
+Avec `clang-format` accessible lors de la configuration CMake, les cibles suivantes sont disponibles.
+
+```powershell
+cmake --build "$env:TEMP\uin_sujet2_prototype" --target format
+cmake --build "$env:TEMP\uin_sujet2_prototype" --target format-check
+```
+
+La première cible modifie les fichiers source. La seconde vérifie leur format. La compilation ordinaire ne modifie pas les sources.
+
 - `include/uincampus/edt/` contient les interfaces du domaine.
 - `src/` contient les règles et la lecture et écriture CSV.
 - `app/main.cpp` contient le menu console.
@@ -57,4 +70,6 @@ La version autonome utilise un CSV local et n’intègre pas le dépôt du socle
 
 `Salle` implémente `RessourcePlanifiable` afin de pouvoir représenter d’autres ressources par le même contrat. Les appels à travers l’interface utilisent le polymorphisme virtuel. Les collections possèdent leurs objets par valeur. Les séances conservent des identifiants validés par `Planning`, ce qui évite des références vers des objets déplacés ou supprimés. Les ajouts au planning sont refusés avant insertion si une règle métier échoue. Le chargement construit un nouveau planning avant son affectation au planning courant.
 
-La sauvegarde écrit directement le fichier choisi. Une sauvegarde temporaire suivie d’un remplacement reste une amélioration possible. Les tests incluent un aller-retour CSV et des rejets de données invalides.
+La sauvegarde et l’export écrivent d’abord dans un dossier temporaire voisin, puis remplacent le fichier choisi. Si le remplacement échoue, le programme tente de restaurer l’ancien fichier. En cas d’échec de restauration, le message indique où l’ancien fichier a été conservé. Ce mécanisme ne garantit pas la récupération après une coupure brutale de la machine.
+
+Les tests incluent un aller-retour CSV, des rejets de données invalides, les causes des conflits et le remplacement d’une sauvegarde existante.

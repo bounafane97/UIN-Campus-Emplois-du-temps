@@ -44,7 +44,7 @@ Les collections du planning possèdent leurs objets par valeur. Les séances gar
 
 `ErreurPlanification` signale les règles métier enfreintes. Les constructeurs des modèles refusent les données invalides. Un ajout refusé ne modifie pas les collections. Le chargement construit un nouveau planning avant de le retourner.
 
-Le fichier CSV commence par `UIN_EDT;1`, suivi des lignes de salles, UE, enseignants, groupes et séances. Les champs textuels sont entre guillemets. Les heures sont stockées en minutes. Le chargeur indique la ligne et la cause d’une erreur. La sauvegarde actuelle écrit directement dans le fichier demandé.
+Le fichier CSV commence par `UIN_EDT;1`, suivi des lignes de salles, UE, enseignants, groupes et séances. Les champs textuels sont entre guillemets. Les heures sont stockées en minutes. Le chargeur indique la ligne et la cause d’une erreur. La sauvegarde écrit dans un dossier temporaire voisin avant de remplacer le fichier demandé. Si le remplacement doit passer par une copie de l’ancien fichier, le programme tente de la restaurer en cas d’échec. Une interruption brutale de la machine peut nécessiter une récupération manuelle.
 
 ## Vérification et organisation
 

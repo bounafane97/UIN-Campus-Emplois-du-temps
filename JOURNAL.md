@@ -17,4 +17,8 @@ Le dossier de compilation temporaire a permis de contourner un problème de gén
 
 ## Travail restant en équipe
 
+### Améliorations après la première livraison locale
+
+La sauvegarde et l’export passent par un fichier temporaire avant remplacement. Les tests vérifient maintenant les causes des conflits et la conservation d’une sauvegarde après un refus. Compilation GCC et cinq tests CTest réussis sur Windows.
+
 Bassirou Soumana Ousmane et Adamou Matti Ismael doivent renseigner leurs contributions effectives et les dates des séances de travail après leur intégration. Vérifier ensemble le rapport et préparer la démonstration. Ce journal ne présume pas des contributions déjà réalisées par chaque membre.
