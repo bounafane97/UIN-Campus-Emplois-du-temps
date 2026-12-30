@@ -205,10 +205,10 @@ int main(int argc, char* argv[])
                 << "\n1 Ajouter une salle\n2 Ajouter une UE\n3 Ajouter un enseignant\n"
                    "4 Ajouter un groupe\n5 Planifier une seance\n6 Afficher un emploi du temps\n"
                    "7 Sauvegarder en CSV\n8 Charger un CSV\n9 Exporter un emploi du temps\n0 "
-                   "Quitter\n";
+                   "Quitter\n10 Supprimer une seance\n";
             try
             {
-                switch (entier("Choix", 0, 9))
+                switch (entier("Choix", 0, 10))
                 {
                 // 0 : quitter.
                 case 0:
@@ -302,6 +302,18 @@ int main(int argc, char* argv[])
                 case 8:
                     planning = uin::edt::charger(saisirChamp("Fichier CSV a charger"));
                     break;
+                // 10 : supprimer une seance.
+                case 10:
+                {
+                    const auto code = saisirChamp("Code seance a supprimer");
+
+                    if (planning.supprimerSeance(code))
+                        std::cout << "Seance supprimee avec succes.\n";
+                    else
+                        std::cout << "Seance introuvable.\n";
+
+                    break;
+                }
                 // 9 : exporter.
                 case 9:
                 {
