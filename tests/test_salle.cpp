@@ -71,6 +71,13 @@ int main()
              "code vide refuse");
     verifier(leveInvalidArgument([] { uin::edt::Salle invalide{"B101", "Bloc B", 0}; }),
              "capacite nulle refusee");
+    verifier(leveInvalidArgument([] { uin::edt::Salle invalide{"B101", "Bloc B", 31}; }),
+             "salle de plus de 30 places refusee");
+    const uin::edt::Salle amphi{"AMP1", "Bloc C", 250, {}, uin::edt::TypeSalle::amphitheatre};
+    verifier(amphi.capacite() == 250, "amphitheatre de 250 places accepte");
+    verifier(leveInvalidArgument([] {
+        uin::edt::Salle invalide{"AMP2", "Bloc C", 251, {}, uin::edt::TypeSalle::amphitheatre};
+    }), "amphitheatre de plus de 250 places refuse");
     verifier(leveInvalidArgument([] { uin::edt::Groupe invalide{"G1", 0}; }),
              "effectif de groupe nul refuse");
 

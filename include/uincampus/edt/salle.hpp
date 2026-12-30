@@ -18,6 +18,12 @@ enum class Equipement
     connexion_internet
 };
 
+enum class TypeSalle
+{
+    salle,
+    amphitheatre
+};
+
 // Contrat abstrait d'une ressource planifiable. Toute implémentation fournit
 // un code non vide et un type de ressource stable.
 class RessourcePlanifiable
@@ -33,9 +39,15 @@ class RessourcePlanifiable
 class Salle final : public RessourcePlanifiable
 {
   public:
-    // Lance std::invalid_argument si le code ou le bâtiment est vide, ou si la capacité est nulle.
+    // Capacité de 1 à 30 pour une salle, de 1 à 250 pour un amphithéâtre.
     Salle(std::string code, std::string batiment, std::size_t capacite,
-          std::set<Equipement> equipements = {});
+          std::set<Equipement> equipements = {}, TypeSalle type = TypeSalle::salle);
+
+    [[nodiscard]] static constexpr std::size_t capaciteMax(TypeSalle type) noexcept
+    {
+        return type == TypeSalle::amphitheatre ? 250 : 30;
+    }
+    [[nodiscard]] TypeSalle type() const noexcept { return type_; }
 
     [[nodiscard]] const std::string& code() const noexcept override
     {
@@ -70,6 +82,7 @@ class Salle final : public RessourcePlanifiable
     std::string batiment_;
     std::size_t capacite_;
     std::set<Equipement> equipements_;
+    TypeSalle type_;
 };
 
 } // namespace uin::edt

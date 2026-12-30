@@ -4,6 +4,9 @@ Prototype autonome du sujet 2. L’enseignant a autorisé une version autonome f
 
 ## Fonctionnalités
 
+Une salle ordinaire accepte de 1 à 30 places. Un amphithéâtre accepte de 1 à 250 places.
+Le type est choisi lors de l’ajout et conservé dans le CSV.
+
 - Ajouter des salles, UE, enseignants et groupes.
 - Planifier une séance avec un jour, un créneau et un type.
 - Refuser une salle trop petite, un TP sans postes informatiques et les conflits de salle, d’enseignant ou de groupe.
@@ -59,6 +62,10 @@ La première cible modifie les fichiers source. La seconde vérifie leur format.
 - `tests/` contient les vérifications de salles, conflits, créneaux et persistance.
 
 ## Intégration et limites
+
+Les lignes `SALLE` peuvent se terminer par `salle` ou `amphi`, par exemple
+`SALLE;AMP1;Bloc C;250;1;0;1;amphi`. Sans ce dernier champ, une ancienne ligne est
+interprétée comme une salle ordinaire. Ajouter `;amphi` aux anciennes lignes d’amphithéâtres.
 
 Le format CSV commence par `UIN_EDT;1`. Les salles, UE, enseignants et groupes doivent précéder les séances qui les référencent. Les heures sont stockées en minutes. Un fichier invalide est refusé avec le numéro de ligne.
 

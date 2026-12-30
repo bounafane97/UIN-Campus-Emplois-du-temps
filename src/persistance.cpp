@@ -226,7 +226,7 @@ void sauvegarder(const Planning& planning, const std::filesystem::path& fichier)
         {
             contenu << ';' << (salle.possede(e) ? 1 : 0);
         }
-        contenu << '\n';
+        contenu << ';' << (salle.type() == TypeSalle::amphitheatre ? "amphi" : "salle") << '\n';
     }
     for (const auto& [code, ue] : planning.ues())
         contenu << "UE;" << champ(code) << ';' << champ(ue.intitule()) << '\n';
@@ -269,8 +269,16 @@ Planning charger(const std::filesystem::path& fichier)
                 continue;
             }
             const auto c = lireChamps(ligne);
-            if (c[0] == "SALLE" && c.size() == 7)
+            if (c[0] == "SALLE" && (c.size() == 7 || c.size() == 8))
             {
+                TypeSalle type = TypeSalle::salle;
+                if (c.size() == 8)
+                {
+                    if (c[7] == "amphi")
+                        type = TypeSalle::amphitheatre;
+                    else if (c[7] != "salle")
+                        throw ErreurPlanification{"Type de salle inconnu."};
+                }
                 const int capacite = nombre(c[3]);
                 if (capacite <= 0)
                     throw ErreurPlanification{"Capacite invalide."};
@@ -282,7 +290,7 @@ Planning charger(const std::filesystem::path& fichier)
                 if (lireBooleen(c[6]))
                     equipements.insert(Equipement::connexion_internet);
                 resultat.ajouterSalle(
-                    Salle{c[1], c[2], static_cast<std::size_t>(capacite), equipements});
+                    Salle{c[1], c[2], static_cast<std::size_t>(capacite), equipements, type});
             }
             else if (c[0] == "UE" && c.size() == 3)
             {

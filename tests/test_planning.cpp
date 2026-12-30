@@ -43,7 +43,7 @@ int main(int argc, char* argv[])
     uin::edt::Planning p;
     p.ajouterSalle(
         uin::edt::Salle{"S1", "Bloc A", 30, {uin::edt::Equipement::postes_informatiques}});
-    p.ajouterSalle(uin::edt::Salle{"S2", "Bloc B", 40});
+    p.ajouterSalle(uin::edt::Salle{"S2", "Bloc B", 40, {}, uin::edt::TypeSalle::amphitheatre});
     p.ajouterUE(uin::edt::UniteEnseignement{"POO", "Programmation; orientee objet"});
     p.ajouterEnseignant(uin::edt::Enseignant{"E1", "Amadou"});
     p.ajouterEnseignant(uin::edt::Enseignant{"E2", "Binta"});
@@ -99,6 +99,8 @@ int main(int argc, char* argv[])
     verifier(copie.seances().size() == 2 &&
                  copie.ues().at("POO").intitule() == "Programmation; orientee objet",
              "aller-retour CSV");
+    verifier(copie.salles().at("S2").type() == uin::edt::TypeSalle::amphitheatre,
+             "type amphitheatre conserve dans le CSV");
     verifier(copie.emploiDuTemps(uin::edt::VuePlanning::groupe, "G1").size() == 2,
              "emploi du temps du groupe");
     uin::edt::Planning invalide;

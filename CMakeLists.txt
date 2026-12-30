@@ -36,6 +36,9 @@ add_test(NAME aide COMMAND uin-emplois --aide)
 add_test(NAME version COMMAND uin-emplois --version)
 add_test(NAME fichier_absent COMMAND uin-emplois --donnees "${CMAKE_CURRENT_BINARY_DIR}/fichier_absent_inexistant.csv")
 set_tests_properties(fichier_absent PROPERTIES WILL_FAIL TRUE)
+add_test(NAME validation_saisies
+    COMMAND "${CMAKE_COMMAND}" "-DPROGRAMME=$<TARGET_FILE:uin-emplois>"
+    "-DSOURCE=${CMAKE_CURRENT_SOURCE_DIR}" -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/validation_saisies.cmake")
 
 # La mise en forme reste une action explicite et ne modifie pas la compilation.
 find_program(CLANG_FORMAT_EXECUTABLE NAMES clang-format)

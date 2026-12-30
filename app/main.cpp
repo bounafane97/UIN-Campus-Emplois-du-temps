@@ -26,9 +26,48 @@ std::string saisirChamp(const std::string& question)
     for (;;)
     {
         auto valeur = saisir(question);
-        if (!valeur.empty())
+        const auto debut = valeur.find_first_not_of(" \t\r\n");
+        if (debut == std::string::npos)
+        {
+            std::cout << "Ce champ est obligatoire. Reessaie.\n";
+            continue;
+        }
+        valeur = valeur.substr(debut, valeur.find_last_not_of(" \t\r\n") - debut + 1);
+        bool valide = true;
+        for (const unsigned char caractere : valeur)
+        {
+            if (caractere < 32 || caractere == 127)
+                valide = false;
+        }
+        if (valide)
             return valeur;
-        std::cout << "Ce champ est obligatoire. Reessaie.\n";
+        std::cout << "Ce champ contient un caractere invalide. Reessaie.\n";
+    }
+}
+
+template <class Collection>
+std::string saisirExistant(const std::string& question, const Collection& collection)
+{
+    if (collection.empty())
+        throw uin::edt::ErreurPlanification{"Aucun identifiant disponible pour cette categorie."};
+    for (;;)
+    {
+        auto code = saisirChamp(question);
+        if (collection.contains(code))
+            return code;
+        std::cout << "Identifiant inconnu. Reessaie.\n";
+    }
+}
+
+template <class Collection>
+std::string saisirNouveau(const std::string& question, const Collection& collection)
+{
+    for (;;)
+    {
+        auto code = saisirChamp(question);
+        if (!collection.contains(code))
+            return code;
+        std::cout << "Identifiant deja utilise. Reessaie.\n";
     }
 }
 
@@ -90,7 +129,11 @@ uin::edt::VuePlanning choisirVue()
 void afficher(const uin::edt::Planning& planning)
 {
     const auto vue = choisirVue();
-    const auto code = saisirChamp("Identifiant");
+    const auto code = vue == uin::edt::VuePlanning::groupe
+                          ? saisirExistant("Identifiant groupe", planning.groupes())
+                      : vue == uin::edt::VuePlanning::enseignant
+                          ? saisirExistant("Identifiant enseignant", planning.enseignants())
+                          : saisirExistant("Code salle", planning.salles());
     const auto seances = planning.emploiDuTemps(vue, code);
     if (seances.empty())
         std::cout << "Aucune seance.\n";
@@ -154,9 +197,13 @@ int main(int argc, char* argv[])
                     return 0;
                 case 1:
                 {
-                    const auto code = saisirChamp("Code salle");
+                    const auto code = saisirNouveau("Code salle", planning.salles());
                     const auto batiment = saisirChamp("Batiment");
-                    const auto capacite = entier("Capacite", 1, 100000);
+                    std::cout << "1 Salle\n2 Amphitheatre\n";
+                    const auto type = entier("Type", 1, 2) == 1 ? uin::edt::TypeSalle::salle
+                                                               : uin::edt::TypeSalle::amphitheatre;
+                    const auto capacite = entier("Capacite", 1,
+                        static_cast<int>(uin::edt::Salle::capaciteMax(type)));
                     std::set<uin::edt::Equipement> equipements;
                     if (entier("Videoprojecteur (0 non, 1 oui)", 0, 1))
                         equipements.insert(uin::edt::Equipement::videoprojecteur);
@@ -165,26 +212,26 @@ int main(int argc, char* argv[])
                     if (entier("Internet (0 non, 1 oui)", 0, 1))
                         equipements.insert(uin::edt::Equipement::connexion_internet);
                     planning.ajouterSalle(uin::edt::Salle{
-                        code, batiment, static_cast<std::size_t>(capacite), equipements});
+                        code, batiment, static_cast<std::size_t>(capacite), equipements, type});
                     break;
                 }
                 case 2:
                 {
-                    const auto code = saisirChamp("Code UE");
+                    const auto code = saisirNouveau("Code UE", planning.ues());
                     const auto nom = saisirChamp("Intitule");
                     planning.ajouterUE(uin::edt::UniteEnseignement{code, nom});
                     break;
                 }
                 case 3:
                 {
-                    const auto code = saisirChamp("Identifiant enseignant");
+                    const auto code = saisirNouveau("Identifiant enseignant", planning.enseignants());
                     const auto nom = saisirChamp("Nom");
                     planning.ajouterEnseignant(uin::edt::Enseignant{code, nom});
                     break;
                 }
                 case 4:
                 {
-                    const auto code = saisirChamp("Code groupe");
+                    const auto code = saisirNouveau("Code groupe", planning.groupes());
                     const auto effectif = entier("Effectif", 1, 100000);
                     planning.ajouterGroupe(
                         uin::edt::Groupe{code, static_cast<std::size_t>(effectif)});
@@ -192,14 +239,25 @@ int main(int argc, char* argv[])
                 }
                 case 5:
                 {
-                    const auto code = saisirChamp("Code seance");
-                    const auto ue = saisirChamp("Code UE");
-                    const auto prof = saisirChamp("Identifiant enseignant");
-                    const auto groupe = saisirChamp("Code groupe");
-                    const auto salle = saisirChamp("Code salle");
+                    if (planning.ues().empty() || planning.enseignants().empty() ||
+                        planning.groupes().empty() || planning.salles().empty())
+                    {
+                        std::cout << "Ajoute une UE, un enseignant, un groupe et une salle avant de planifier.\n";
+                        break;
+                    }
+                    const auto code = saisirNouveau("Code seance", planning.seances());
+                    const auto ue = saisirExistant("Code UE", planning.ues());
+                    const auto prof = saisirExistant("Identifiant enseignant", planning.enseignants());
+                    const auto groupe = saisirExistant("Code groupe", planning.groupes());
+                    const auto salle = saisirExistant("Code salle", planning.salles());
                     const auto jour = entier("Jour (1 lundi a 7 dimanche)", 1, 7);
                     const auto debut = heure("Debut");
-                    const auto fin = heure("Fin");
+                    auto fin = heure("Fin");
+                    while (fin <= debut)
+                    {
+                        std::cout << "La fin doit etre apres le debut. Reessaie.\n";
+                        fin = heure("Fin");
+                    }
                     std::cout << "1 Cours\n2 TD\n3 TP informatique\n";
                     const auto choix = entier("Type", 1, 3);
                     const auto type = choix == 1   ? uin::edt::TypeSeance::cours
