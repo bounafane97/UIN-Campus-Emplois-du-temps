@@ -127,6 +127,10 @@ class Planning
     // En cas de refus, lance ErreurPlanification sans ajouter de séance.
     void planifier(Seance seance);
 
+    /// Supprime une seance par son code.
+    /// Retourne false si la seance est introuvable.
+    bool supprimerSeance(const std::string& code);
+
     /// Renvoie une copie de la salle, ou rien si le code est inconnu.
     [[nodiscard]] std::optional<Salle> trouverSalle(const std::string& code) const;
 
