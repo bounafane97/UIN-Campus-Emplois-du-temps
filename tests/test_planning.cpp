@@ -197,6 +197,31 @@ int main(int argc, char* argv[])
     }
     verifier(refuse([&] { (void)uin::edt::charger(fichier); }, "Fichier vide"),
              "fichier vide refuse");
+    // Tests de suppression des seances
+    verifier(!p.supprimerSeance("INCONNUE"),
+             "suppression d'une seance inexistante");
+
+    verifier(p.supprimerSeance("A"),
+             "suppression d'une seance existante");
+
+    verifier(p.seances().size() == 1,
+             "nombre de seances apres suppression");
+
+    verifier(p.seances().contains("B"),
+             "les autres seances sont conservees");
+
+    verifier(!p.supprimerSeance("A"),
+             "double suppression refusee");
+
+    p.planifier(uin::edt::Seance{
+        "A", "POO", "E1", "G1", "S1",
+        uin::edt::Creneau{1, 540, 600},
+        uin::edt::TypeSeance::tp_informatique
+    });
+
+    verifier(p.seances().size() == 2,
+             "creneau libere et nouvelle planification possible");
+
     std::filesystem::remove(fichier);
     return verifier.echecs == 0 ? 0 : 1;
 }

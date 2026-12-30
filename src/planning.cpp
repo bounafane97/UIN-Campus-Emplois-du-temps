@@ -130,6 +130,11 @@ void Planning::planifier(Seance seance)
     ajouterUnique(seances_, code, std::move(seance));
 }
 
+bool Planning::supprimerSeance(const std::string& code)
+{
+    return seances_.erase(code) > 0;
+}
+
 std::vector<Seance> Planning::emploiDuTemps(VuePlanning vue, const std::string& code) const
 {
     const bool connu = (vue == VuePlanning::groupe && groupes_.contains(code)) ||
