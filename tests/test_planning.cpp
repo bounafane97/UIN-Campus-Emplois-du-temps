@@ -53,6 +53,8 @@ int main(int argc, char* argv[])
     p.planifier(uin::edt::Seance{"A", "POO", "E1", "G1", "S1", uin::edt::Creneau{1, 540, 600},
                                  uin::edt::TypeSeance::tp_informatique});
     verifier(true, "capacite exactement egale acceptee");
+    verifier(p.trouverSalle("S1").has_value() && !p.trouverSalle("ZZ"),
+             "recherche de salle presente ou absente");
     p.planifier(uin::edt::Seance{"B", "POO", "E1", "G1", "S1", uin::edt::Creneau{1, 600, 660},
                                  uin::edt::TypeSeance::cours});
     verifier(p.seances().size() == 2, "creneaux adjacents acceptes");

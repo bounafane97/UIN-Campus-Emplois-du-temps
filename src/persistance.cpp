@@ -132,6 +132,19 @@ void ligneSeance(std::ostream& sortie, const Seance& s)
            << s.creneau.debut() << ';' << s.creneau.fin() << ';' << nomType(s.type) << '\n';
 }
 
+std::string formaterHeure(int minutes)
+{
+    const auto deux = [](int n) { return (n < 10 ? "0" : "") + std::to_string(n); };
+    return deux(minutes / 60) + ':' + deux(minutes % 60);
+}
+
+std::string nomJour(int jour)
+{
+    static const std::vector<std::string> jours{"Lundi",    "Mardi",  "Mercredi", "Jeudi",
+                                                "Vendredi", "Samedi", "Dimanche"};
+    return jours.at(static_cast<std::size_t>(jour - 1));
+}
+
 void verifierSortie(const std::ostream& sortie, const std::filesystem::path& fichier)
 {
     if (!sortie)
@@ -334,10 +347,15 @@ void exporterEmploiDuTemps(const Planning& planning, VuePlanning vue, const std:
 {
     const auto seances = planning.emploiDuTemps(vue, code);
     std::ostringstream contenu;
-    contenu << "\xEF\xBB\xBFSeance;UE;Enseignant;Groupe;Salle;Jour;Debut (minutes);Fin "
-               "(minutes);Type\n";
-    for (const auto& seance : seances)
-        ligneSeance(contenu, seance);
+    contenu << "\xEF\xBB\xBFSeance;UE;Enseignant;Groupe;Salle;Jour;Debut;Fin;"
+               "Type\n";
+    for (const auto& s : seances)
+    {
+        contenu << champ(s.code) << ';' << champ(s.ue) << ';' << champ(s.enseignant) << ';'
+                << champ(s.groupe) << ';' << champ(s.salle) << ';' << nomJour(s.creneau.jour())
+                << ';' << formaterHeure(s.creneau.debut()) << ';'
+                << formaterHeure(s.creneau.fin()) << ';' << nomType(s.type) << '\n';
+    }
     ecrireFichier(fichier, contenu.str());
 }
 

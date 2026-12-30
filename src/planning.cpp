@@ -42,6 +42,30 @@ bool Creneau::chevauche(const Creneau& autre) const noexcept
     return jour_ == autre.jour_ && debut_ < autre.fin_ && autre.debut_ < fin_;
 }
 
+std::unique_ptr<const RegleSeance> regleDe(TypeSeance type)
+{
+    switch (type)
+    {
+    case TypeSeance::cours:
+        return std::make_unique<RegleCours>();
+    case TypeSeance::td:
+        return std::make_unique<RegleTD>();
+    case TypeSeance::tp_informatique:
+        return std::make_unique<RegleTP>();
+    }
+    throw ErreurPlanification{"Type de seance invalide."};
+}
+
+std::optional<Salle> Planning::trouverSalle(const std::string& code) const
+{
+    const auto position = salles_.find(code);
+    if (position == salles_.end())
+    {
+        return std::nullopt;
+    }
+    return position->second;
+}
+
 void Planning::ajouterSalle(Salle salle)
 {
     const auto code = salle.code();
@@ -69,25 +93,19 @@ void Planning::ajouterGroupe(Groupe groupe)
 void Planning::planifier(Seance seance)
 {
     verifierCode(seance.code);
+    const auto salle = trouverSalle(seance.salle);
     if (!ues_.contains(seance.ue) || !enseignants_.contains(seance.enseignant) ||
-        !groupes_.contains(seance.groupe) || !salles_.contains(seance.salle))
+        !groupes_.contains(seance.groupe) || !salle)
     {
         throw ErreurPlanification{"UE, enseignant, groupe ou salle inconnu."};
     }
-    const auto& salle = salles_.at(seance.salle);
-    if (!salle.peutAccueillir(groupes_.at(seance.groupe).effectif()))
+    if (!salle->peutAccueillir(groupes_.at(seance.groupe).effectif()))
     {
         throw ErreurPlanification{"Capacite de la salle insuffisante."};
     }
-    if (seance.type == TypeSeance::tp_informatique &&
-        !salle.possede(Equipement::postes_informatiques))
+    if (!salle->possedeTous(regleDe(seance.type)->equipementsRequis()))
     {
         throw ErreurPlanification{"La salle ne dispose pas de postes informatiques."};
-    }
-    if (seance.type != TypeSeance::cours && seance.type != TypeSeance::td &&
-        seance.type != TypeSeance::tp_informatique)
-    {
-        throw ErreurPlanification{"Type de seance invalide."};
     }
     for (const auto& [code, existante] : seances_)
     {

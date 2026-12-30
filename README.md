@@ -2,6 +2,11 @@
 
 Prototype autonome du sujet 2. L’enseignant a autorisé une version autonome fidèle à UIN-Campus, avec des modèles locaux pour les UE, enseignants et groupes. Les choix restent à valider ensemble par l’équipe.
 
+## Équipe
+
+- Bassirou Soumana Ousmane — membre A
+- Adamou Matti Ismael — membre B
+
 ## Fonctionnalités
 
 Une salle ordinaire accepte de 1 à 30 places. Un amphithéâtre accepte de 1 à 250 places.

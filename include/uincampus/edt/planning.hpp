@@ -4,6 +4,9 @@
 #include "uincampus/edt/salle.hpp"
 
 #include <map>
+#include <memory>
+#include <optional>
+#include <set>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -25,6 +28,47 @@ enum class TypeSeance
     td,
     tp_informatique
 };
+/// Règle propre à un type de séance. Invariant : les équipements requis ne changent pas.
+class RegleSeance
+{
+  public:
+    virtual ~RegleSeance() = default;
+    [[nodiscard]] virtual std::set<Equipement> equipementsRequis() const = 0;
+};
+
+/// Cours magistral : aucun équipement imposé.
+class RegleCours final : public RegleSeance
+{
+  public:
+    [[nodiscard]] std::set<Equipement> equipementsRequis() const override
+    {
+        return {};
+    }
+};
+
+/// Travaux dirigés : aucun équipement imposé.
+class RegleTD final : public RegleSeance
+{
+  public:
+    [[nodiscard]] std::set<Equipement> equipementsRequis() const override
+    {
+        return {};
+    }
+};
+
+/// TP informatique : la salle doit posséder des postes informatiques.
+class RegleTP final : public RegleSeance
+{
+  public:
+    [[nodiscard]] std::set<Equipement> equipementsRequis() const override
+    {
+        return {Equipement::postes_informatiques};
+    }
+};
+
+/// Fabrique la règle d'un type de séance ; refuse un type invalide.
+[[nodiscard]] std::unique_ptr<const RegleSeance> regleDe(TypeSeance type);
+
 // Critère utilisé pour consulter un emploi du temps.
 enum class VuePlanning
 {
@@ -82,6 +126,9 @@ class Planning
     void ajouterGroupe(Groupe groupe);
     // En cas de refus, lance ErreurPlanification sans ajouter de séance.
     void planifier(Seance seance);
+
+    /// Renvoie une copie de la salle, ou rien si le code est inconnu.
+    [[nodiscard]] std::optional<Salle> trouverSalle(const std::string& code) const;
 
     [[nodiscard]] const auto& salles() const noexcept
     {

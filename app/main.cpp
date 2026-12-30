@@ -279,7 +279,12 @@ int main(int argc, char* argv[])
                 case 9:
                 {
                     const auto vue = choisirVue();
-                    const auto code = saisirChamp("Identifiant");
+                    const auto code =
+                        vue == uin::edt::VuePlanning::groupe
+                            ? saisirExistant("Identifiant groupe", planning.groupes())
+                        : vue == uin::edt::VuePlanning::enseignant
+                            ? saisirExistant("Identifiant enseignant", planning.enseignants())
+                            : saisirExistant("Code salle", planning.salles());
                     const auto fichier = saisirChamp("Fichier CSV export");
                     uin::edt::exporterEmploiDuTemps(planning, vue, code, fichier);
                     break;
