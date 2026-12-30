@@ -11,7 +11,7 @@
 namespace uin::edt
 {
 
-// Erreur métier de planification. Le message décrit la cause du refus.
+/// Erreur de planification dont le message décrit la cause du refus.
 class ErreurPlanification : public std::runtime_error
 {
   public:
@@ -33,8 +33,8 @@ enum class VuePlanning
     salle
 };
 
-// Créneau valide : jour de 1 à 7 et 0 <= début < fin <= 1440 minutes.
-// Le début est inclus et la fin exclue. Le constructeur refuse les autres valeurs.
+/// Créneau de jour 1 à 7 et de minutes 0 <= début < fin <= 1440.
+/// Le début est inclus et la fin exclue.
 class Creneau
 {
   public:
@@ -59,8 +59,7 @@ class Creneau
     int fin_;
 };
 
-// Données d'une séance, validées lors de son ajout au planning.
-// Les éléments du campus sont référencés par leur identifiant.
+/// Séance référant aux éléments du campus par leur identifiant.
 struct Seance
 {
     std::string code;
@@ -72,9 +71,8 @@ struct Seance
     TypeSeance type;
 };
 
-// Le planning conserve des identifiants uniques et refuse les séances incohérentes.
-// Les séances stockées référencent des éléments existants et ne se chevauchent
-// pas lorsqu'elles partagent une salle, un enseignant ou un groupe.
+/// Planning à identifiants uniques. Les séances référencent des éléments existants
+/// et ne se chevauchent pas lorsqu'elles partagent une salle, un enseignant ou un groupe.
 class Planning
 {
   public:

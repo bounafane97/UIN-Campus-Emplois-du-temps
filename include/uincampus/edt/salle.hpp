@@ -10,7 +10,7 @@
 namespace uin::edt
 {
 
-// Équipements qu'une salle peut proposer.
+/// Équipements qu'une salle peut proposer.
 enum class Equipement
 {
     videoprojecteur,
@@ -18,14 +18,14 @@ enum class Equipement
     connexion_internet
 };
 
+/// Catégorie déterminant la capacité maximale.
 enum class TypeSalle
 {
     salle,
     amphitheatre
 };
 
-// Contrat abstrait d'une ressource planifiable. Toute implémentation fournit
-// un code non vide et un type de ressource stable.
+/// Contrat d'une ressource planifiable de code non vide et de type stable.
 class RessourcePlanifiable
 {
   public:
@@ -34,8 +34,7 @@ class RessourcePlanifiable
     [[nodiscard]] virtual std::string_view typeRessource() const noexcept = 0;
 };
 
-// Une salle possède un code et un bâtiment non vides, une capacité positive
-// et un ensemble d'équipements.
+/// Salle ou amphithéâtre avec bâtiment, capacité limitée et équipements.
 class Salle final : public RessourcePlanifiable
 {
   public:

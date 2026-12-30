@@ -56,6 +56,20 @@ ctest --test-dir "$env:TEMP\uin_couverture_nouveau" --output-on-failure
 & "C:\msys64\ucrt64\bin\python.exe" outils/couverture.py "$env:TEMP\uin_couverture_nouveau"
 ```
 
+## Documentation Doxygen
+
+La documentation HTML générée est disponible dans `docs/doxygen_html.zip`.
+Décompresser l’archive et ouvrir `html/index.html` dans un navigateur.
+
+Pour la régénérer, installer [Doxygen](https://www.doxygen.nl/download.html), puis lancer
+depuis la racine du projet
+
+```powershell
+doxygen Doxyfile
+```
+
+Le fichier d’accueil se trouve alors dans `docs/doxygen/html/index.html`.
+
 ## Organisation
 
 ### Mise en forme du code

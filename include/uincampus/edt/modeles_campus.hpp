@@ -8,7 +8,7 @@
 namespace uin::edt
 {
 
-// Une UE minimale du campus. Le code et l'intitulé doivent être non vides.
+/// UE du campus identifiée par son code. Le code et l'intitulé sont obligatoires.
 class UniteEnseignement
 {
   public:
@@ -35,7 +35,7 @@ class UniteEnseignement
     std::string intitule_;
 };
 
-// Un enseignant minimal du campus. L'identifiant et le nom doivent être non vides.
+/// Enseignant identifié par un identifiant et un nom non vides.
 class Enseignant
 {
   public:
@@ -63,7 +63,7 @@ class Enseignant
     std::string nom_;
 };
 
-// Un groupe d'étudiants. Le code est non vide et l'effectif strictement positif.
+/// Groupe d'étudiants de code non vide et d'effectif strictement positif.
 class Groupe
 {
   public:
