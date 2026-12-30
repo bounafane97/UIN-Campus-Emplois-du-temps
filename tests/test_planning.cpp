@@ -1,5 +1,6 @@
 #include "uincampus/edt/persistance.hpp"
 
+#include <array>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -93,6 +94,26 @@ int main(int argc, char* argv[])
              "equipement manquant");
     verifier(refuse([] { (void)uin::edt::Creneau{1, 600, 540}; }, "Creneau invalide"),
              "creneau invalide refuse");
+    for (const auto& valeurs : {std::array{0, 540, 600}, std::array{8, 540, 600},
+                                std::array{1, -1, 600}, std::array{1, 540, 1441},
+                                std::array{1, 540, 540}})
+        verifier(refuse([&] { (void)uin::edt::Creneau{valeurs[0], valeurs[1], valeurs[2]}; },
+                        "Creneau invalide"), "limite de creneau invalide refusee");
+    verifier(refuse([&] { p.ajouterGroupe(uin::edt::Groupe{"G1", 10}); }, "deja utilise"),
+             "groupe en double refuse");
+    verifier(refuse([&] { p.ajouterUE(uin::edt::UniteEnseignement{"X\nY", "Test"}); },
+                    "Identifiant vide ou invalide"), "identifiant multiligne refuse");
+    p.ajouterGroupe(uin::edt::Groupe{"G3", 31});
+    verifier(refuse([&] {
+        p.planifier({"CAP", "POO", "E1", "G3", "S1", {2, 540, 600}, uin::edt::TypeSeance::cours});
+    }, "Capacite"), "capacite insuffisante refusee");
+    verifier(refuse([&] {
+        p.planifier({"TYPE", "POO", "E1", "G1", "S1", {2, 540, 600},
+                     static_cast<uin::edt::TypeSeance>(99)});
+    }, "Type de seance"), "type inconnu refuse");
+    verifier(refuse([&] {
+        p.planifier({"A", "POO", "E2", "G2", "S2", {2, 540, 600}, uin::edt::TypeSeance::td});
+    }, "deja utilise"), "seance en double refusee");
     const std::filesystem::path fichier{argv[1]};
     uin::edt::sauvegarder(p, fichier);
     const auto copie = uin::edt::charger(fichier);
@@ -140,6 +161,10 @@ int main(int argc, char* argv[])
              CasCsv{"UIN_EDT;1\nSALLE;S;B;10;2;0;0\n", "booleenne"},
              CasCsv{"UIN_EDT;1\nGROUPE;G;abc\n", "Nombre invalide"},
              CasCsv{"UIN_EDT;1\nUE;\"non ferme\n", "Guillemet"},
+             CasCsv{"UIN_EDT;1\nUE;\"POO\"reste;Titre\n", "Champ CSV mal forme"},
+             CasCsv{"UIN_EDT;1\nGROUPE;G;-1\n", "Effectif invalide"},
+             CasCsv{"UIN_EDT;1\nSALLE;S;B;0;0;0;0\n", "Capacite invalide"},
+             CasCsv{"UIN_EDT;1\nSEANCE;S;U;E;G;R;1;540;600;inconnu\n", "Type de seance inconnu"},
              CasCsv{"UIN_EDT;1\nINCONNU;X\n", "Type de ligne"}})
     {
         {
@@ -150,6 +175,26 @@ int main(int argc, char* argv[])
                  std::string{"CSV invalide : "} + cas.cause);
     }
     verifier(p.seances().size() == 2, "planning initial conserve apres erreur");
+    verifier(refuse([&] { (void)uin::edt::charger(fichier.parent_path() / "absent.csv"); },
+                    "Lecture impossible"), "fichier absent refuse");
+    verifier(refuse([&] { uin::edt::exporterEmploiDuTemps(p, uin::edt::VuePlanning::groupe,
+                                                         "absent", fichier); }, "inconnue"),
+             "export d'un groupe inconnu refuse");
+    verifier(refuse([&] { uin::edt::sauvegarder(p, fichier.parent_path() / "absent_edt" / "x.csv"); },
+                    "Creation du dossier temporaire impossible"), "destination absente refusee");
+    verifier(refuse([&] { uin::edt::sauvegarder(p, fichier.parent_path()); },
+                    "Remplacement impossible"), "destination dossier refusee");
+    {
+        std::ofstream sortie{fichier, std::ios::binary | std::ios::trunc};
+        sortie << "\xEF\xBB\xBFUIN_EDT;1\r\nUE;\"U1\";\"Cours \"\"avance\"\"\"\r\n";
+    }
+    verifier(uin::edt::charger(fichier).ues().at("U1").intitule() == "Cours \"avance\"",
+             "CSV avec BOM, fins de ligne Windows et guillemets doubles");
+    {
+        std::ofstream sortie{fichier, std::ios::binary | std::ios::trunc};
+    }
+    verifier(refuse([&] { (void)uin::edt::charger(fichier); }, "Fichier vide"),
+             "fichier vide refuse");
     std::filesystem::remove(fichier);
     return verifier.echecs == 0 ? 0 : 1;
 }

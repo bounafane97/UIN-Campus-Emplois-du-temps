@@ -45,6 +45,8 @@ Le code de retour est 0 en cas de succès, 1 pour une option ou un chargement in
 
 Le rapport [couverture.html](couverture.html) présente la couverture des lignes du code
 applicatif mesurée avec GCC et gcov. Les tests et les bibliothèques standard sont exclus du calcul.
+Il présente aussi les branches gcov, avec et sans les branches marquées comme exceptions.
+Les branches générées par le compilateur peuvent différer des décisions visibles dans le code source.
 Pour le régénérer sous Windows avec MSYS2 UCRT64 et Python installé, utiliser un dossier de
 compilation neuf afin de ne pas cumuler les anciennes mesures.
 

@@ -69,6 +69,11 @@ int main()
     verifier(affichage.str().find("A101") != std::string::npos, "affichage textuel de la salle");
     verifier(leveInvalidArgument([] { uin::edt::Salle invalide{"", "Bloc A", 10}; }),
              "code vide refuse");
+    verifier(leveInvalidArgument([] { uin::edt::Salle invalide{"A", "", 10}; }),
+             "batiment vide refuse");
+    verifier(leveInvalidArgument([] {
+        uin::edt::Salle invalide{"A", "Bloc", 10, {}, static_cast<uin::edt::TypeSalle>(99)};
+    }), "type de salle invalide refuse");
     verifier(leveInvalidArgument([] { uin::edt::Salle invalide{"B101", "Bloc B", 0}; }),
              "capacite nulle refusee");
     verifier(leveInvalidArgument([] { uin::edt::Salle invalide{"B101", "Bloc B", 31}; }),
@@ -80,6 +85,15 @@ int main()
     }), "amphitheatre de plus de 250 places refuse");
     verifier(leveInvalidArgument([] { uin::edt::Groupe invalide{"G1", 0}; }),
              "effectif de groupe nul refuse");
+    verifier(leveInvalidArgument([] { uin::edt::Groupe invalide{"", 10}; }), "code groupe vide refuse");
+    verifier(leveInvalidArgument([] { uin::edt::UniteEnseignement invalide{"", "POO"}; }),
+             "code UE vide refuse");
+    verifier(leveInvalidArgument([] { uin::edt::UniteEnseignement invalide{"U", ""}; }),
+             "intitule UE vide refuse");
+    verifier(leveInvalidArgument([] { uin::edt::Enseignant invalide{"", "Prof"}; }),
+             "identifiant enseignant vide refuse");
+    verifier(leveInvalidArgument([] { uin::edt::Enseignant invalide{"E", ""}; }),
+             "nom enseignant vide refuse");
 
     return verifier.echecs == 0 ? 0 : 1;
 }

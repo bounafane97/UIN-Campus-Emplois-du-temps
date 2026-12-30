@@ -1,9 +1,10 @@
 <!doctype html><html lang='fr'><meta charset='utf-8'>
 <title>Couverture des tests UIN-Campus</title>
 <style>body{font:16px system-ui;max-width:1100px;margin:2em auto;padding:0 1em}table{border-collapse:collapse;width:100%}td,th{padding:4px 10px;text-align:left}.ok{background:#d9f5dd}.non{background:#ffe0df}pre{margin:0;white-space:pre-wrap}details{margin:1em 0}summary{cursor:pointer}</style>
-<h1>Couverture des lignes</h1><p>505/575 lignes exécutées (87.8 %).</p>
+<h1>Couverture des lignes</h1><p>544/575 lignes exécutées (94.6 %).</p>
+<p>Branches gcov : 860/1440 (59.7 %). Hors branches marquées exception : 842/993 (84.8 %). Les branches incluent des chemins générés par le compilateur.</p>
 <p>Code de l’application, des sources et des en-têtes instrumentés. Les lignes sans compteur gcov sont affichées sans couleur.</p>
-<details><summary>app/main.cpp — 176/195 (90.3 %)</summary><table><tr><th>Ligne</th><th>Passages</th><th>Source</th></tr>
+<details><summary>app/main.cpp — 185/195 (94.9 %)</summary><table><tr><th>Ligne</th><th>Passages</th><th>Source</th></tr>
 <tr class=''><td>1</td><td></td><td><pre>#include &quot;uincampus/edt/persistance.hpp&quot;</pre></td></tr>
 <tr class=''><td>2</td><td></td><td><pre></pre></td></tr>
 <tr class=''><td>3</td><td></td><td><pre>#include &lt;charconv&gt;</pre></td></tr>
@@ -18,97 +19,97 @@
 <tr class=''><td>12</td><td></td><td><pre>{</pre></td></tr>
 <tr class=''><td>13</td><td></td><td><pre>};</pre></td></tr>
 <tr class=''><td>14</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>15</td><td>90</td><td><pre>std::string saisir(const std::string&amp; question)</pre></td></tr>
+<tr class='ok'><td>15</td><td>174</td><td><pre>std::string saisir(const std::string&amp; question)</pre></td></tr>
 <tr class=''><td>16</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>17</td><td>90</td><td><pre>    std::cout &lt;&lt; question &lt;&lt; &quot; : &quot; &lt;&lt; std::flush;</pre></td></tr>
-<tr class='ok'><td>18</td><td>90</td><td><pre>    std::string valeur;</pre></td></tr>
-<tr class='ok'><td>19</td><td>90</td><td><pre>    if (!std::getline(std::cin, valeur))</pre></td></tr>
+<tr class='ok'><td>17</td><td>174</td><td><pre>    std::cout &lt;&lt; question &lt;&lt; &quot; : &quot; &lt;&lt; std::flush;</pre></td></tr>
+<tr class='ok'><td>18</td><td>174</td><td><pre>    std::string valeur;</pre></td></tr>
+<tr class='ok'><td>19</td><td>174</td><td><pre>    if (!std::getline(std::cin, valeur))</pre></td></tr>
 <tr class='non'><td>20</td><td>0</td><td><pre>        throw FinEntree{};</pre></td></tr>
-<tr class='ok'><td>21</td><td>90</td><td><pre>    return valeur;</pre></td></tr>
+<tr class='ok'><td>21</td><td>174</td><td><pre>    return valeur;</pre></td></tr>
 <tr class='non'><td>22</td><td>0</td><td><pre>}</pre></td></tr>
 <tr class=''><td>23</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>24</td><td>35</td><td><pre>std::string saisirChamp(const std::string&amp; question)</pre></td></tr>
+<tr class='ok'><td>24</td><td>71</td><td><pre>std::string saisirChamp(const std::string&amp; question)</pre></td></tr>
 <tr class=''><td>25</td><td></td><td><pre>{</pre></td></tr>
 <tr class=''><td>26</td><td></td><td><pre>    for (;;)</pre></td></tr>
 <tr class=''><td>27</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>28</td><td>36</td><td><pre>        auto valeur = saisir(question);</pre></td></tr>
-<tr class='ok'><td>29</td><td>36</td><td><pre>        const auto debut = valeur.find_first_not_of(&quot; \t\r\n&quot;);</pre></td></tr>
-<tr class='ok'><td>30</td><td>36</td><td><pre>        if (debut == std::string::npos)</pre></td></tr>
+<tr class='ok'><td>28</td><td>72</td><td><pre>        auto valeur = saisir(question);</pre></td></tr>
+<tr class='ok'><td>29</td><td>72</td><td><pre>        const auto debut = valeur.find_first_not_of(&quot; \t\r\n&quot;);</pre></td></tr>
+<tr class='ok'><td>30</td><td>72</td><td><pre>        if (debut == std::string::npos)</pre></td></tr>
 <tr class=''><td>31</td><td></td><td><pre>        {</pre></td></tr>
 <tr class='ok'><td>32</td><td>1</td><td><pre>            std::cout &lt;&lt; &quot;Ce champ est obligatoire. Reessaie.\n&quot;;</pre></td></tr>
 <tr class='ok'><td>33</td><td>1</td><td><pre>            continue;</pre></td></tr>
 <tr class=''><td>34</td><td></td><td><pre>        }</pre></td></tr>
-<tr class='ok'><td>35</td><td>35</td><td><pre>        valeur = valeur.substr(debut, valeur.find_last_not_of(&quot; \t\r\n&quot;) - debut + 1);</pre></td></tr>
-<tr class='ok'><td>36</td><td>35</td><td><pre>        bool valide = true;</pre></td></tr>
-<tr class='ok'><td>37</td><td>243</td><td><pre>        for (const unsigned char caractere : valeur)</pre></td></tr>
+<tr class='ok'><td>35</td><td>71</td><td><pre>        valeur = valeur.substr(debut, valeur.find_last_not_of(&quot; \t\r\n&quot;) - debut + 1);</pre></td></tr>
+<tr class='ok'><td>36</td><td>71</td><td><pre>        bool valide = true;</pre></td></tr>
+<tr class='ok'><td>37</td><td>467</td><td><pre>        for (const unsigned char caractere : valeur)</pre></td></tr>
 <tr class=''><td>38</td><td></td><td><pre>        {</pre></td></tr>
-<tr class='ok'><td>39</td><td>173</td><td><pre>            if (caractere &lt; 32 || caractere == 127)</pre></td></tr>
+<tr class='ok'><td>39</td><td>325</td><td><pre>            if (caractere &lt; 32 || caractere == 127)</pre></td></tr>
 <tr class='non'><td>40</td><td>0</td><td><pre>                valide = false;</pre></td></tr>
 <tr class=''><td>41</td><td></td><td><pre>        }</pre></td></tr>
-<tr class='ok'><td>42</td><td>35</td><td><pre>        if (valide)</pre></td></tr>
-<tr class='ok'><td>43</td><td>70</td><td><pre>            return valeur;</pre></td></tr>
+<tr class='ok'><td>42</td><td>71</td><td><pre>        if (valide)</pre></td></tr>
+<tr class='ok'><td>43</td><td>142</td><td><pre>            return valeur;</pre></td></tr>
 <tr class='non'><td>44</td><td>0</td><td><pre>        std::cout &lt;&lt; &quot;Ce champ contient un caractere invalide. Reessaie.\n&quot;;</pre></td></tr>
 <tr class='ok'><td>45</td><td>1</td><td><pre>    }</pre></td></tr>
 <tr class=''><td>46</td><td></td><td><pre>}</pre></td></tr>
 <tr class=''><td>47</td><td></td><td><pre></pre></td></tr>
 <tr class=''><td>48</td><td></td><td><pre>template &lt;class Collection&gt;</pre></td></tr>
-<tr class='ok'><td>49</td><td>11</td><td><pre>std::string saisirExistant(const std::string&amp; question, const Collection&amp; collection)</pre></td></tr>
+<tr class='ok'><td>49</td><td>24</td><td><pre>std::string saisirExistant(const std::string&amp; question, const Collection&amp; collection)</pre></td></tr>
 <tr class=''><td>50</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>51</td><td>11</td><td><pre>    if (collection.empty())</pre></td></tr>
-<tr class='non'><td>52</td><td>0</td><td><pre>        throw uin::edt::ErreurPlanification{&quot;Aucun identifiant disponible pour cette categorie.&quot;};</pre></td></tr>
+<tr class='ok'><td>51</td><td>24</td><td><pre>    if (collection.empty())</pre></td></tr>
+<tr class='ok'><td>52</td><td>1</td><td><pre>        throw uin::edt::ErreurPlanification{&quot;Aucun identifiant disponible pour cette categorie.&quot;};</pre></td></tr>
 <tr class='ok'><td>53</td><td>1</td><td><pre>    for (;;)</pre></td></tr>
 <tr class=''><td>54</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>55</td><td>12</td><td><pre>        auto code = saisirChamp(question);</pre></td></tr>
-<tr class='ok'><td>56</td><td>12</td><td><pre>        if (collection.contains(code))</pre></td></tr>
-<tr class='ok'><td>57</td><td>22</td><td><pre>            return code;</pre></td></tr>
+<tr class='ok'><td>55</td><td>24</td><td><pre>        auto code = saisirChamp(question);</pre></td></tr>
+<tr class='ok'><td>56</td><td>24</td><td><pre>        if (collection.contains(code))</pre></td></tr>
+<tr class='ok'><td>57</td><td>46</td><td><pre>            return code;</pre></td></tr>
 <tr class='ok'><td>58</td><td>1</td><td><pre>        std::cout &lt;&lt; &quot;Identifiant inconnu. Reessaie.\n&quot;;</pre></td></tr>
 <tr class=''><td>59</td><td></td><td><pre>    }</pre></td></tr>
 <tr class=''><td>60</td><td></td><td><pre>}</pre></td></tr>
 <tr class=''><td>61</td><td></td><td><pre></pre></td></tr>
 <tr class=''><td>62</td><td></td><td><pre>template &lt;class Collection&gt;</pre></td></tr>
-<tr class='ok'><td>63</td><td>11</td><td><pre>std::string saisirNouveau(const std::string&amp; question, const Collection&amp; collection)</pre></td></tr>
+<tr class='ok'><td>63</td><td>22</td><td><pre>std::string saisirNouveau(const std::string&amp; question, const Collection&amp; collection)</pre></td></tr>
 <tr class=''><td>64</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>65</td><td>1</td><td><pre>    for (;;)</pre></td></tr>
+<tr class='ok'><td>65</td><td>5</td><td><pre>    for (;;)</pre></td></tr>
 <tr class=''><td>66</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>67</td><td>12</td><td><pre>        auto code = saisirChamp(question);</pre></td></tr>
-<tr class='ok'><td>68</td><td>12</td><td><pre>        if (!collection.contains(code))</pre></td></tr>
-<tr class='ok'><td>69</td><td>22</td><td><pre>            return code;</pre></td></tr>
-<tr class='ok'><td>70</td><td>1</td><td><pre>        std::cout &lt;&lt; &quot;Identifiant deja utilise. Reessaie.\n&quot;;</pre></td></tr>
+<tr class='ok'><td>67</td><td>27</td><td><pre>        auto code = saisirChamp(question);</pre></td></tr>
+<tr class='ok'><td>68</td><td>27</td><td><pre>        if (!collection.contains(code))</pre></td></tr>
+<tr class='ok'><td>69</td><td>44</td><td><pre>            return code;</pre></td></tr>
+<tr class='ok'><td>70</td><td>5</td><td><pre>        std::cout &lt;&lt; &quot;Identifiant deja utilise. Reessaie.\n&quot;;</pre></td></tr>
 <tr class=''><td>71</td><td></td><td><pre>    }</pre></td></tr>
 <tr class=''><td>72</td><td></td><td><pre>}</pre></td></tr>
 <tr class=''><td>73</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>74</td><td>44</td><td><pre>int entier(const std::string&amp; question, int minimum, int maximum)</pre></td></tr>
+<tr class='ok'><td>74</td><td>80</td><td><pre>int entier(const std::string&amp; question, int minimum, int maximum)</pre></td></tr>
 <tr class=''><td>75</td><td></td><td><pre>{</pre></td></tr>
 <tr class=''><td>76</td><td></td><td><pre>    for (;;)</pre></td></tr>
 <tr class=''><td>77</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>78</td><td>49</td><td><pre>        const auto texte = saisir(question);</pre></td></tr>
-<tr class='ok'><td>79</td><td>49</td><td><pre>        int valeur{};</pre></td></tr>
-<tr class='ok'><td>80</td><td>49</td><td><pre>        const auto [fin, erreur] =</pre></td></tr>
-<tr class='ok'><td>81</td><td>49</td><td><pre>            std::from_chars(texte.data(), texte.data() + texte.size(), valeur);</pre></td></tr>
-<tr class='ok'><td>82</td><td>96</td><td><pre>        if (erreur == std::errc{} &amp;&amp; fin == texte.data() + texte.size() &amp;&amp; valeur &gt;= minimum &amp;&amp;</pre></td></tr>
-<tr class='ok'><td>83</td><td>47</td><td><pre>            valeur &lt;= maximum)</pre></td></tr>
-<tr class='ok'><td>84</td><td>88</td><td><pre>            return valeur;</pre></td></tr>
+<tr class='ok'><td>78</td><td>85</td><td><pre>        const auto texte = saisir(question);</pre></td></tr>
+<tr class='ok'><td>79</td><td>85</td><td><pre>        int valeur{};</pre></td></tr>
+<tr class='ok'><td>80</td><td>85</td><td><pre>        const auto [fin, erreur] =</pre></td></tr>
+<tr class='ok'><td>81</td><td>85</td><td><pre>            std::from_chars(texte.data(), texte.data() + texte.size(), valeur);</pre></td></tr>
+<tr class='ok'><td>82</td><td>168</td><td><pre>        if (erreur == std::errc{} &amp;&amp; fin == texte.data() + texte.size() &amp;&amp; valeur &gt;= minimum &amp;&amp;</pre></td></tr>
+<tr class='ok'><td>83</td><td>83</td><td><pre>            valeur &lt;= maximum)</pre></td></tr>
+<tr class='ok'><td>84</td><td>160</td><td><pre>            return valeur;</pre></td></tr>
 <tr class='ok'><td>85</td><td>5</td><td><pre>        std::cout &lt;&lt; &quot;Saisis un entier entre &quot; &lt;&lt; minimum &lt;&lt; &quot; et &quot; &lt;&lt; maximum &lt;&lt; &quot;.\n&quot;;</pre></td></tr>
-<tr class='ok'><td>86</td><td>49</td><td><pre>    }</pre></td></tr>
+<tr class='ok'><td>86</td><td>85</td><td><pre>    }</pre></td></tr>
 <tr class=''><td>87</td><td></td><td><pre>}</pre></td></tr>
 <tr class=''><td>88</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>89</td><td>5</td><td><pre>int heure(const std::string&amp; question)</pre></td></tr>
+<tr class='ok'><td>89</td><td>11</td><td><pre>int heure(const std::string&amp; question)</pre></td></tr>
 <tr class=''><td>90</td><td></td><td><pre>{</pre></td></tr>
 <tr class=''><td>91</td><td></td><td><pre>    for (;;)</pre></td></tr>
 <tr class=''><td>92</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>93</td><td>5</td><td><pre>        const auto texte = saisir(question + &quot; (HH:MM)&quot;);</pre></td></tr>
-<tr class='ok'><td>94</td><td>5</td><td><pre>        int h{}, m{};</pre></td></tr>
-<tr class='ok'><td>95</td><td>10</td><td><pre>        if (texte.size() == 5 &amp;&amp; texte[2] == &#x27;:&#x27; &amp;&amp; texte[0] &gt;= &#x27;0&#x27; &amp;&amp; texte[0] &lt;= &#x27;9&#x27; &amp;&amp;</pre></td></tr>
-<tr class='ok'><td>96</td><td>5</td><td><pre>            texte[1] &gt;= &#x27;0&#x27; &amp;&amp; texte[1] &lt;= &#x27;9&#x27; &amp;&amp; texte[3] &gt;= &#x27;0&#x27; &amp;&amp; texte[3] &lt;= &#x27;9&#x27; &amp;&amp;</pre></td></tr>
-<tr class='ok'><td>97</td><td>10</td><td><pre>            texte[4] &gt;= &#x27;0&#x27; &amp;&amp; texte[4] &lt;= &#x27;9&#x27;)</pre></td></tr>
+<tr class='ok'><td>93</td><td>17</td><td><pre>        const auto texte = saisir(question + &quot; (HH:MM)&quot;);</pre></td></tr>
+<tr class='ok'><td>94</td><td>17</td><td><pre>        int h{}, m{};</pre></td></tr>
+<tr class='ok'><td>95</td><td>34</td><td><pre>        if (texte.size() == 5 &amp;&amp; texte[2] == &#x27;:&#x27; &amp;&amp; texte[0] &gt;= &#x27;0&#x27; &amp;&amp; texte[0] &lt;= &#x27;9&#x27; &amp;&amp;</pre></td></tr>
+<tr class='ok'><td>96</td><td>17</td><td><pre>            texte[1] &gt;= &#x27;0&#x27; &amp;&amp; texte[1] &lt;= &#x27;9&#x27; &amp;&amp; texte[3] &gt;= &#x27;0&#x27; &amp;&amp; texte[3] &lt;= &#x27;9&#x27; &amp;&amp;</pre></td></tr>
+<tr class='ok'><td>97</td><td>34</td><td><pre>            texte[4] &gt;= &#x27;0&#x27; &amp;&amp; texte[4] &lt;= &#x27;9&#x27;)</pre></td></tr>
 <tr class=''><td>98</td><td></td><td><pre>        {</pre></td></tr>
-<tr class='ok'><td>99</td><td>5</td><td><pre>            h = (texte[0] - &#x27;0&#x27;) * 10 + texte[1] - &#x27;0&#x27;;</pre></td></tr>
-<tr class='ok'><td>100</td><td>5</td><td><pre>            m = (texte[3] - &#x27;0&#x27;) * 10 + texte[4] - &#x27;0&#x27;;</pre></td></tr>
-<tr class='ok'><td>101</td><td>5</td><td><pre>            if ((h &lt; 24 &amp;&amp; m &lt; 60) || (h == 24 &amp;&amp; m == 0))</pre></td></tr>
-<tr class='ok'><td>102</td><td>10</td><td><pre>                return h * 60 + m;</pre></td></tr>
+<tr class='ok'><td>99</td><td>14</td><td><pre>            h = (texte[0] - &#x27;0&#x27;) * 10 + texte[1] - &#x27;0&#x27;;</pre></td></tr>
+<tr class='ok'><td>100</td><td>14</td><td><pre>            m = (texte[3] - &#x27;0&#x27;) * 10 + texte[4] - &#x27;0&#x27;;</pre></td></tr>
+<tr class='ok'><td>101</td><td>14</td><td><pre>            if ((h &lt; 24 &amp;&amp; m &lt; 60) || (h == 24 &amp;&amp; m == 0))</pre></td></tr>
+<tr class='ok'><td>102</td><td>22</td><td><pre>                return h * 60 + m;</pre></td></tr>
 <tr class=''><td>103</td><td></td><td><pre>        }</pre></td></tr>
-<tr class='non'><td>104</td><td>0</td><td><pre>        std::cout &lt;&lt; &quot;Heure invalide. Exemple : 09:30.\n&quot;;</pre></td></tr>
-<tr class='ok'><td>105</td><td>5</td><td><pre>    }</pre></td></tr>
+<tr class='ok'><td>104</td><td>6</td><td><pre>        std::cout &lt;&lt; &quot;Heure invalide. Exemple : 09:30.\n&quot;;</pre></td></tr>
+<tr class='ok'><td>105</td><td>17</td><td><pre>    }</pre></td></tr>
 <tr class=''><td>106</td><td></td><td><pre>}</pre></td></tr>
 <tr class=''><td>107</td><td></td><td><pre></pre></td></tr>
 <tr class='ok'><td>108</td><td>6</td><td><pre>std::string formaterHeure(int minutes)</pre></td></tr>
@@ -118,13 +119,13 @@
 <tr class='ok'><td>112</td><td>12</td><td><pre>    return (h &lt; 10 ? &quot;0&quot; : &quot;&quot;) + std::to_string(h) + &quot;:&quot; + (m &lt; 10 ? &quot;0&quot; : &quot;&quot;) + std::to_string(m);</pre></td></tr>
 <tr class=''><td>113</td><td></td><td><pre>}</pre></td></tr>
 <tr class=''><td>114</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>115</td><td>4</td><td><pre>uin::edt::VuePlanning choisirVue()</pre></td></tr>
+<tr class='ok'><td>115</td><td>6</td><td><pre>uin::edt::VuePlanning choisirVue()</pre></td></tr>
 <tr class=''><td>116</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>117</td><td>4</td><td><pre>    std::cout &lt;&lt; &quot;1 Groupe\n2 Enseignant\n3 Salle\n&quot;;</pre></td></tr>
-<tr class='ok'><td>118</td><td>8</td><td><pre>    switch (entier(&quot;Choix&quot;, 1, 3))</pre></td></tr>
+<tr class='ok'><td>117</td><td>6</td><td><pre>    std::cout &lt;&lt; &quot;1 Groupe\n2 Enseignant\n3 Salle\n&quot;;</pre></td></tr>
+<tr class='ok'><td>118</td><td>12</td><td><pre>    switch (entier(&quot;Choix&quot;, 1, 3))</pre></td></tr>
 <tr class=''><td>119</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>120</td><td>2</td><td><pre>    case 1:</pre></td></tr>
-<tr class='ok'><td>121</td><td>2</td><td><pre>        return uin::edt::VuePlanning::groupe;</pre></td></tr>
+<tr class='ok'><td>120</td><td>4</td><td><pre>    case 1:</pre></td></tr>
+<tr class='ok'><td>121</td><td>4</td><td><pre>        return uin::edt::VuePlanning::groupe;</pre></td></tr>
 <tr class='ok'><td>122</td><td>1</td><td><pre>    case 2:</pre></td></tr>
 <tr class='ok'><td>123</td><td>1</td><td><pre>        return uin::edt::VuePlanning::enseignant;</pre></td></tr>
 <tr class='ok'><td>124</td><td>1</td><td><pre>    default:</pre></td></tr>
@@ -132,14 +133,14 @@
 <tr class=''><td>126</td><td></td><td><pre>    }</pre></td></tr>
 <tr class=''><td>127</td><td></td><td><pre>}</pre></td></tr>
 <tr class=''><td>128</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>129</td><td>3</td><td><pre>void afficher(const uin::edt::Planning&amp; planning)</pre></td></tr>
+<tr class='ok'><td>129</td><td>4</td><td><pre>void afficher(const uin::edt::Planning&amp; planning)</pre></td></tr>
 <tr class=''><td>130</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>131</td><td>3</td><td><pre>    const auto vue = choisirVue();</pre></td></tr>
-<tr class='ok'><td>132</td><td>3</td><td><pre>    const auto code = vue == uin::edt::VuePlanning::groupe</pre></td></tr>
-<tr class='ok'><td>133</td><td>4</td><td><pre>                          ? saisirExistant(&quot;Identifiant groupe&quot;, planning.groupes())</pre></td></tr>
+<tr class='ok'><td>131</td><td>4</td><td><pre>    const auto vue = choisirVue();</pre></td></tr>
+<tr class='ok'><td>132</td><td>4</td><td><pre>    const auto code = vue == uin::edt::VuePlanning::groupe</pre></td></tr>
+<tr class='ok'><td>133</td><td>8</td><td><pre>                          ? saisirExistant(&quot;Identifiant groupe&quot;, planning.groupes())</pre></td></tr>
 <tr class=''><td>134</td><td></td><td><pre>                      : vue == uin::edt::VuePlanning::enseignant</pre></td></tr>
-<tr class='ok'><td>135</td><td>7</td><td><pre>                          ? saisirExistant(&quot;Identifiant enseignant&quot;, planning.enseignants())</pre></td></tr>
-<tr class='ok'><td>136</td><td>9</td><td><pre>                          : saisirExistant(&quot;Code salle&quot;, planning.salles());</pre></td></tr>
+<tr class='ok'><td>135</td><td>10</td><td><pre>                          ? saisirExistant(&quot;Identifiant enseignant&quot;, planning.enseignants())</pre></td></tr>
+<tr class='ok'><td>136</td><td>13</td><td><pre>                          : saisirExistant(&quot;Code salle&quot;, planning.salles());</pre></td></tr>
 <tr class='ok'><td>137</td><td>3</td><td><pre>    const auto seances = planning.emploiDuTemps(vue, code);</pre></td></tr>
 <tr class='ok'><td>138</td><td>3</td><td><pre>    if (seances.empty())</pre></td></tr>
 <tr class='non'><td>139</td><td>0</td><td><pre>        std::cout &lt;&lt; &quot;Aucune seance.\n&quot;;</pre></td></tr>
@@ -152,23 +153,23 @@
 <tr class='ok'><td>146</td><td>3</td><td><pre>}</pre></td></tr>
 <tr class=''><td>147</td><td></td><td><pre>} // namespace</pre></td></tr>
 <tr class=''><td>148</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>149</td><td>5</td><td><pre>int main(int argc, char* argv[])</pre></td></tr>
+<tr class='ok'><td>149</td><td>7</td><td><pre>int main(int argc, char* argv[])</pre></td></tr>
 <tr class=''><td>150</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>151</td><td>5</td><td><pre>    uin::edt::Planning planning;</pre></td></tr>
-<tr class='ok'><td>152</td><td>5</td><td><pre>    for (int i = 1; i &lt; argc; ++i)</pre></td></tr>
+<tr class='ok'><td>151</td><td>7</td><td><pre>    uin::edt::Planning planning;</pre></td></tr>
+<tr class='ok'><td>152</td><td>7</td><td><pre>    for (int i = 1; i &lt; argc; ++i)</pre></td></tr>
 <tr class=''><td>153</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>154</td><td>6</td><td><pre>        const std::string option = argv[i];</pre></td></tr>
-<tr class='ok'><td>155</td><td>3</td><td><pre>        if (option == &quot;--aide&quot;)</pre></td></tr>
+<tr class='ok'><td>154</td><td>8</td><td><pre>        const std::string option = argv[i];</pre></td></tr>
+<tr class='ok'><td>155</td><td>4</td><td><pre>        if (option == &quot;--aide&quot;)</pre></td></tr>
 <tr class=''><td>156</td><td></td><td><pre>        {</pre></td></tr>
 <tr class='ok'><td>157</td><td>1</td><td><pre>            std::cout &lt;&lt; &quot;Usage : uin-emplois [--donnees FICHIER] [--aide] [--version]\n&quot;;</pre></td></tr>
 <tr class='ok'><td>158</td><td>1</td><td><pre>            return 0;</pre></td></tr>
 <tr class=''><td>159</td><td></td><td><pre>        }</pre></td></tr>
-<tr class='ok'><td>160</td><td>2</td><td><pre>        if (option == &quot;--version&quot;)</pre></td></tr>
+<tr class='ok'><td>160</td><td>3</td><td><pre>        if (option == &quot;--version&quot;)</pre></td></tr>
 <tr class=''><td>161</td><td></td><td><pre>        {</pre></td></tr>
 <tr class='ok'><td>162</td><td>1</td><td><pre>            std::cout &lt;&lt; &quot;UIN-Campus EDT 1.0 (prototype autonome)\n&quot;;</pre></td></tr>
 <tr class='ok'><td>163</td><td>1</td><td><pre>            return 0;</pre></td></tr>
 <tr class=''><td>164</td><td></td><td><pre>        }</pre></td></tr>
-<tr class='ok'><td>165</td><td>1</td><td><pre>        if (option == &quot;--donnees&quot; &amp;&amp; i + 1 &lt; argc)</pre></td></tr>
+<tr class='ok'><td>165</td><td>2</td><td><pre>        if (option == &quot;--donnees&quot; &amp;&amp; i + 1 &lt; argc)</pre></td></tr>
 <tr class=''><td>166</td><td></td><td><pre>        {</pre></td></tr>
 <tr class=''><td>167</td><td></td><td><pre>            try</pre></td></tr>
 <tr class=''><td>168</td><td></td><td><pre>            {</pre></td></tr>
@@ -182,10 +183,10 @@
 <tr class=''><td>176</td><td></td><td><pre>        }</pre></td></tr>
 <tr class=''><td>177</td><td></td><td><pre>        else</pre></td></tr>
 <tr class=''><td>178</td><td></td><td><pre>        {</pre></td></tr>
-<tr class='non'><td>179</td><td>0</td><td><pre>            std::cerr &lt;&lt; &quot;Option invalide ou fichier manquant : &quot; &lt;&lt; option &lt;&lt; &#x27;\n&#x27;;</pre></td></tr>
-<tr class='non'><td>180</td><td>0</td><td><pre>            return 1;</pre></td></tr>
+<tr class='ok'><td>179</td><td>1</td><td><pre>            std::cerr &lt;&lt; &quot;Option invalide ou fichier manquant : &quot; &lt;&lt; option &lt;&lt; &#x27;\n&#x27;;</pre></td></tr>
+<tr class='ok'><td>180</td><td>1</td><td><pre>            return 1;</pre></td></tr>
 <tr class=''><td>181</td><td></td><td><pre>        }</pre></td></tr>
-<tr class='ok'><td>182</td><td>3</td><td><pre>    }</pre></td></tr>
+<tr class='ok'><td>182</td><td>4</td><td><pre>    }</pre></td></tr>
 <tr class=''><td>183</td><td></td><td><pre>    try</pre></td></tr>
 <tr class=''><td>184</td><td></td><td><pre>    {</pre></td></tr>
 <tr class=''><td>185</td><td></td><td><pre>        for (;;)</pre></td></tr>
@@ -194,119 +195,119 @@
 <tr class=''><td>188</td><td></td><td><pre>                &lt;&lt; &quot;\n1 Ajouter une salle\n2 Ajouter une UE\n3 Ajouter un enseignant\n&quot;</pre></td></tr>
 <tr class=''><td>189</td><td></td><td><pre>                   &quot;4 Ajouter un groupe\n5 Planifier une seance\n6 Afficher un emploi du temps\n&quot;</pre></td></tr>
 <tr class=''><td>190</td><td></td><td><pre>                   &quot;7 Sauvegarder en CSV\n8 Charger un CSV\n9 Exporter un emploi du temps\n0 &quot;</pre></td></tr>
-<tr class='ok'><td>191</td><td>19</td><td><pre>                   &quot;Quitter\n&quot;;</pre></td></tr>
+<tr class='ok'><td>191</td><td>35</td><td><pre>                   &quot;Quitter\n&quot;;</pre></td></tr>
 <tr class=''><td>192</td><td></td><td><pre>            try</pre></td></tr>
 <tr class=''><td>193</td><td></td><td><pre>            {</pre></td></tr>
-<tr class='ok'><td>194</td><td>38</td><td><pre>                switch (entier(&quot;Choix&quot;, 0, 9))</pre></td></tr>
+<tr class='ok'><td>194</td><td>70</td><td><pre>                switch (entier(&quot;Choix&quot;, 0, 9))</pre></td></tr>
 <tr class=''><td>195</td><td></td><td><pre>                {</pre></td></tr>
-<tr class='ok'><td>196</td><td>2</td><td><pre>                case 0:</pre></td></tr>
-<tr class='ok'><td>197</td><td>2</td><td><pre>                    return 0;</pre></td></tr>
-<tr class='ok'><td>198</td><td>3</td><td><pre>                case 1:</pre></td></tr>
+<tr class='ok'><td>196</td><td>3</td><td><pre>                case 0:</pre></td></tr>
+<tr class='ok'><td>197</td><td>3</td><td><pre>                    return 0;</pre></td></tr>
+<tr class='ok'><td>198</td><td>5</td><td><pre>                case 1:</pre></td></tr>
 <tr class=''><td>199</td><td></td><td><pre>                {</pre></td></tr>
-<tr class='ok'><td>200</td><td>6</td><td><pre>                    const auto code = saisirNouveau(&quot;Code salle&quot;, planning.salles());</pre></td></tr>
-<tr class='ok'><td>201</td><td>6</td><td><pre>                    const auto batiment = saisirChamp(&quot;Batiment&quot;);</pre></td></tr>
-<tr class='ok'><td>202</td><td>3</td><td><pre>                    std::cout &lt;&lt; &quot;1 Salle\n2 Amphitheatre\n&quot;;</pre></td></tr>
-<tr class='ok'><td>203</td><td>3</td><td><pre>                    const auto type = entier(&quot;Type&quot;, 1, 2) == 1 ? uin::edt::TypeSalle::salle</pre></td></tr>
-<tr class='ok'><td>204</td><td>3</td><td><pre>                                                               : uin::edt::TypeSalle::amphitheatre;</pre></td></tr>
-<tr class='ok'><td>205</td><td>6</td><td><pre>                    const auto capacite = entier(&quot;Capacite&quot;, 1,</pre></td></tr>
-<tr class='ok'><td>206</td><td>3</td><td><pre>                        static_cast&lt;int&gt;(uin::edt::Salle::capaciteMax(type)));</pre></td></tr>
-<tr class='ok'><td>207</td><td>3</td><td><pre>                    std::set&lt;uin::edt::Equipement&gt; equipements;</pre></td></tr>
-<tr class='ok'><td>208</td><td>6</td><td><pre>                    if (entier(&quot;Videoprojecteur (0 non, 1 oui)&quot;, 0, 1))</pre></td></tr>
+<tr class='ok'><td>200</td><td>10</td><td><pre>                    const auto code = saisirNouveau(&quot;Code salle&quot;, planning.salles());</pre></td></tr>
+<tr class='ok'><td>201</td><td>10</td><td><pre>                    const auto batiment = saisirChamp(&quot;Batiment&quot;);</pre></td></tr>
+<tr class='ok'><td>202</td><td>5</td><td><pre>                    std::cout &lt;&lt; &quot;1 Salle\n2 Amphitheatre\n&quot;;</pre></td></tr>
+<tr class='ok'><td>203</td><td>5</td><td><pre>                    const auto type = entier(&quot;Type&quot;, 1, 2) == 1 ? uin::edt::TypeSalle::salle</pre></td></tr>
+<tr class='ok'><td>204</td><td>5</td><td><pre>                                                               : uin::edt::TypeSalle::amphitheatre;</pre></td></tr>
+<tr class='ok'><td>205</td><td>10</td><td><pre>                    const auto capacite = entier(&quot;Capacite&quot;, 1,</pre></td></tr>
+<tr class='ok'><td>206</td><td>5</td><td><pre>                        static_cast&lt;int&gt;(uin::edt::Salle::capaciteMax(type)));</pre></td></tr>
+<tr class='ok'><td>207</td><td>5</td><td><pre>                    std::set&lt;uin::edt::Equipement&gt; equipements;</pre></td></tr>
+<tr class='ok'><td>208</td><td>10</td><td><pre>                    if (entier(&quot;Videoprojecteur (0 non, 1 oui)&quot;, 0, 1))</pre></td></tr>
 <tr class='ok'><td>209</td><td>2</td><td><pre>                        equipements.insert(uin::edt::Equipement::videoprojecteur);</pre></td></tr>
-<tr class='ok'><td>210</td><td>6</td><td><pre>                    if (entier(&quot;Postes informatiques (0 non, 1 oui)&quot;, 0, 1))</pre></td></tr>
-<tr class='ok'><td>211</td><td>1</td><td><pre>                        equipements.insert(uin::edt::Equipement::postes_informatiques);</pre></td></tr>
-<tr class='ok'><td>212</td><td>6</td><td><pre>                    if (entier(&quot;Internet (0 non, 1 oui)&quot;, 0, 1))</pre></td></tr>
+<tr class='ok'><td>210</td><td>10</td><td><pre>                    if (entier(&quot;Postes informatiques (0 non, 1 oui)&quot;, 0, 1))</pre></td></tr>
+<tr class='ok'><td>211</td><td>2</td><td><pre>                        equipements.insert(uin::edt::Equipement::postes_informatiques);</pre></td></tr>
+<tr class='ok'><td>212</td><td>10</td><td><pre>                    if (entier(&quot;Internet (0 non, 1 oui)&quot;, 0, 1))</pre></td></tr>
 <tr class='non'><td>213</td><td>0</td><td><pre>                        equipements.insert(uin::edt::Equipement::connexion_internet);</pre></td></tr>
-<tr class='ok'><td>214</td><td>3</td><td><pre>                    planning.ajouterSalle(uin::edt::Salle{</pre></td></tr>
-<tr class='ok'><td>215</td><td>6</td><td><pre>                        code, batiment, static_cast&lt;std::size_t&gt;(capacite), equipements, type});</pre></td></tr>
-<tr class='ok'><td>216</td><td>3</td><td><pre>                    break;</pre></td></tr>
-<tr class='ok'><td>217</td><td>3</td><td><pre>                }</pre></td></tr>
-<tr class='ok'><td>218</td><td>2</td><td><pre>                case 2:</pre></td></tr>
+<tr class='ok'><td>214</td><td>5</td><td><pre>                    planning.ajouterSalle(uin::edt::Salle{</pre></td></tr>
+<tr class='ok'><td>215</td><td>10</td><td><pre>                        code, batiment, static_cast&lt;std::size_t&gt;(capacite), equipements, type});</pre></td></tr>
+<tr class='ok'><td>216</td><td>5</td><td><pre>                    break;</pre></td></tr>
+<tr class='ok'><td>217</td><td>5</td><td><pre>                }</pre></td></tr>
+<tr class='ok'><td>218</td><td>4</td><td><pre>                case 2:</pre></td></tr>
 <tr class=''><td>219</td><td></td><td><pre>                {</pre></td></tr>
-<tr class='ok'><td>220</td><td>4</td><td><pre>                    const auto code = saisirNouveau(&quot;Code UE&quot;, planning.ues());</pre></td></tr>
-<tr class='ok'><td>221</td><td>4</td><td><pre>                    const auto nom = saisirChamp(&quot;Intitule&quot;);</pre></td></tr>
-<tr class='ok'><td>222</td><td>2</td><td><pre>                    planning.ajouterUE(uin::edt::UniteEnseignement{code, nom});</pre></td></tr>
-<tr class='ok'><td>223</td><td>2</td><td><pre>                    break;</pre></td></tr>
-<tr class='ok'><td>224</td><td>2</td><td><pre>                }</pre></td></tr>
-<tr class='ok'><td>225</td><td>2</td><td><pre>                case 3:</pre></td></tr>
+<tr class='ok'><td>220</td><td>8</td><td><pre>                    const auto code = saisirNouveau(&quot;Code UE&quot;, planning.ues());</pre></td></tr>
+<tr class='ok'><td>221</td><td>8</td><td><pre>                    const auto nom = saisirChamp(&quot;Intitule&quot;);</pre></td></tr>
+<tr class='ok'><td>222</td><td>4</td><td><pre>                    planning.ajouterUE(uin::edt::UniteEnseignement{code, nom});</pre></td></tr>
+<tr class='ok'><td>223</td><td>4</td><td><pre>                    break;</pre></td></tr>
+<tr class='ok'><td>224</td><td>4</td><td><pre>                }</pre></td></tr>
+<tr class='ok'><td>225</td><td>4</td><td><pre>                case 3:</pre></td></tr>
 <tr class=''><td>226</td><td></td><td><pre>                {</pre></td></tr>
-<tr class='ok'><td>227</td><td>4</td><td><pre>                    const auto code = saisirNouveau(&quot;Identifiant enseignant&quot;, planning.enseignants());</pre></td></tr>
-<tr class='ok'><td>228</td><td>4</td><td><pre>                    const auto nom = saisirChamp(&quot;Nom&quot;);</pre></td></tr>
-<tr class='ok'><td>229</td><td>2</td><td><pre>                    planning.ajouterEnseignant(uin::edt::Enseignant{code, nom});</pre></td></tr>
-<tr class='ok'><td>230</td><td>2</td><td><pre>                    break;</pre></td></tr>
-<tr class='ok'><td>231</td><td>2</td><td><pre>                }</pre></td></tr>
-<tr class='ok'><td>232</td><td>2</td><td><pre>                case 4:</pre></td></tr>
+<tr class='ok'><td>227</td><td>8</td><td><pre>                    const auto code = saisirNouveau(&quot;Identifiant enseignant&quot;, planning.enseignants());</pre></td></tr>
+<tr class='ok'><td>228</td><td>8</td><td><pre>                    const auto nom = saisirChamp(&quot;Nom&quot;);</pre></td></tr>
+<tr class='ok'><td>229</td><td>4</td><td><pre>                    planning.ajouterEnseignant(uin::edt::Enseignant{code, nom});</pre></td></tr>
+<tr class='ok'><td>230</td><td>4</td><td><pre>                    break;</pre></td></tr>
+<tr class='ok'><td>231</td><td>4</td><td><pre>                }</pre></td></tr>
+<tr class='ok'><td>232</td><td>4</td><td><pre>                case 4:</pre></td></tr>
 <tr class=''><td>233</td><td></td><td><pre>                {</pre></td></tr>
-<tr class='ok'><td>234</td><td>6</td><td><pre>                    const auto code = saisirNouveau(&quot;Code groupe&quot;, planning.groupes());</pre></td></tr>
-<tr class='ok'><td>235</td><td>2</td><td><pre>                    const auto effectif = entier(&quot;Effectif&quot;, 1, 100000);</pre></td></tr>
-<tr class='ok'><td>236</td><td>2</td><td><pre>                    planning.ajouterGroupe(</pre></td></tr>
-<tr class='ok'><td>237</td><td>4</td><td><pre>                        uin::edt::Groupe{code, static_cast&lt;std::size_t&gt;(effectif)});</pre></td></tr>
-<tr class='ok'><td>238</td><td>2</td><td><pre>                    break;</pre></td></tr>
-<tr class='ok'><td>239</td><td>2</td><td><pre>                }</pre></td></tr>
-<tr class='ok'><td>240</td><td>2</td><td><pre>                case 5:</pre></td></tr>
+<tr class='ok'><td>234</td><td>12</td><td><pre>                    const auto code = saisirNouveau(&quot;Code groupe&quot;, planning.groupes());</pre></td></tr>
+<tr class='ok'><td>235</td><td>4</td><td><pre>                    const auto effectif = entier(&quot;Effectif&quot;, 1, 100000);</pre></td></tr>
+<tr class='ok'><td>236</td><td>4</td><td><pre>                    planning.ajouterGroupe(</pre></td></tr>
+<tr class='ok'><td>237</td><td>8</td><td><pre>                        uin::edt::Groupe{code, static_cast&lt;std::size_t&gt;(effectif)});</pre></td></tr>
+<tr class='ok'><td>238</td><td>4</td><td><pre>                    break;</pre></td></tr>
+<tr class='ok'><td>239</td><td>4</td><td><pre>                }</pre></td></tr>
+<tr class='ok'><td>240</td><td>6</td><td><pre>                case 5:</pre></td></tr>
 <tr class=''><td>241</td><td></td><td><pre>                {</pre></td></tr>
-<tr class='ok'><td>242</td><td>6</td><td><pre>                    if (planning.ues().empty() || planning.enseignants().empty() ||</pre></td></tr>
-<tr class='ok'><td>243</td><td>6</td><td><pre>                        planning.groupes().empty() || planning.salles().empty())</pre></td></tr>
+<tr class='ok'><td>242</td><td>16</td><td><pre>                    if (planning.ues().empty() || planning.enseignants().empty() ||</pre></td></tr>
+<tr class='ok'><td>243</td><td>16</td><td><pre>                        planning.groupes().empty() || planning.salles().empty())</pre></td></tr>
 <tr class=''><td>244</td><td></td><td><pre>                    {</pre></td></tr>
-<tr class='non'><td>245</td><td>0</td><td><pre>                        std::cout &lt;&lt; &quot;Ajoute une UE, un enseignant, un groupe et une salle avant de planifier.\n&quot;;</pre></td></tr>
-<tr class='non'><td>246</td><td>0</td><td><pre>                        break;</pre></td></tr>
+<tr class='ok'><td>245</td><td>1</td><td><pre>                        std::cout &lt;&lt; &quot;Ajoute une UE, un enseignant, un groupe et une salle avant de planifier.\n&quot;;</pre></td></tr>
+<tr class='ok'><td>246</td><td>1</td><td><pre>                        break;</pre></td></tr>
 <tr class=''><td>247</td><td></td><td><pre>                    }</pre></td></tr>
-<tr class='ok'><td>248</td><td>4</td><td><pre>                    const auto code = saisirNouveau(&quot;Code seance&quot;, planning.seances());</pre></td></tr>
-<tr class='ok'><td>249</td><td>4</td><td><pre>                    const auto ue = saisirExistant(&quot;Code UE&quot;, planning.ues());</pre></td></tr>
-<tr class='ok'><td>250</td><td>4</td><td><pre>                    const auto prof = saisirExistant(&quot;Identifiant enseignant&quot;, planning.enseignants());</pre></td></tr>
-<tr class='ok'><td>251</td><td>4</td><td><pre>                    const auto groupe = saisirExistant(&quot;Code groupe&quot;, planning.groupes());</pre></td></tr>
-<tr class='ok'><td>252</td><td>6</td><td><pre>                    const auto salle = saisirExistant(&quot;Code salle&quot;, planning.salles());</pre></td></tr>
-<tr class='ok'><td>253</td><td>4</td><td><pre>                    const auto jour = entier(&quot;Jour (1 lundi a 7 dimanche)&quot;, 1, 7);</pre></td></tr>
-<tr class='ok'><td>254</td><td>4</td><td><pre>                    const auto debut = heure(&quot;Debut&quot;);</pre></td></tr>
-<tr class='ok'><td>255</td><td>2</td><td><pre>                    auto fin = heure(&quot;Fin&quot;);</pre></td></tr>
-<tr class='ok'><td>256</td><td>3</td><td><pre>                    while (fin &lt;= debut)</pre></td></tr>
+<tr class='ok'><td>248</td><td>10</td><td><pre>                    const auto code = saisirNouveau(&quot;Code seance&quot;, planning.seances());</pre></td></tr>
+<tr class='ok'><td>249</td><td>10</td><td><pre>                    const auto ue = saisirExistant(&quot;Code UE&quot;, planning.ues());</pre></td></tr>
+<tr class='ok'><td>250</td><td>10</td><td><pre>                    const auto prof = saisirExistant(&quot;Identifiant enseignant&quot;, planning.enseignants());</pre></td></tr>
+<tr class='ok'><td>251</td><td>10</td><td><pre>                    const auto groupe = saisirExistant(&quot;Code groupe&quot;, planning.groupes());</pre></td></tr>
+<tr class='ok'><td>252</td><td>15</td><td><pre>                    const auto salle = saisirExistant(&quot;Code salle&quot;, planning.salles());</pre></td></tr>
+<tr class='ok'><td>253</td><td>10</td><td><pre>                    const auto jour = entier(&quot;Jour (1 lundi a 7 dimanche)&quot;, 1, 7);</pre></td></tr>
+<tr class='ok'><td>254</td><td>10</td><td><pre>                    const auto debut = heure(&quot;Debut&quot;);</pre></td></tr>
+<tr class='ok'><td>255</td><td>5</td><td><pre>                    auto fin = heure(&quot;Fin&quot;);</pre></td></tr>
+<tr class='ok'><td>256</td><td>6</td><td><pre>                    while (fin &lt;= debut)</pre></td></tr>
 <tr class=''><td>257</td><td></td><td><pre>                    {</pre></td></tr>
 <tr class='ok'><td>258</td><td>1</td><td><pre>                        std::cout &lt;&lt; &quot;La fin doit etre apres le debut. Reessaie.\n&quot;;</pre></td></tr>
 <tr class='ok'><td>259</td><td>2</td><td><pre>                        fin = heure(&quot;Fin&quot;);</pre></td></tr>
 <tr class=''><td>260</td><td></td><td><pre>                    }</pre></td></tr>
-<tr class='ok'><td>261</td><td>2</td><td><pre>                    std::cout &lt;&lt; &quot;1 Cours\n2 TD\n3 TP informatique\n&quot;;</pre></td></tr>
-<tr class='ok'><td>262</td><td>2</td><td><pre>                    const auto choix = entier(&quot;Type&quot;, 1, 3);</pre></td></tr>
-<tr class='ok'><td>263</td><td>3</td><td><pre>                    const auto type = choix == 1   ? uin::edt::TypeSeance::cours</pre></td></tr>
-<tr class='ok'><td>264</td><td>1</td><td><pre>                                      : choix == 2 ? uin::edt::TypeSeance::td</pre></td></tr>
+<tr class='ok'><td>261</td><td>5</td><td><pre>                    std::cout &lt;&lt; &quot;1 Cours\n2 TD\n3 TP informatique\n&quot;;</pre></td></tr>
+<tr class='ok'><td>262</td><td>5</td><td><pre>                    const auto choix = entier(&quot;Type&quot;, 1, 3);</pre></td></tr>
+<tr class='ok'><td>263</td><td>8</td><td><pre>                    const auto type = choix == 1   ? uin::edt::TypeSeance::cours</pre></td></tr>
+<tr class='ok'><td>264</td><td>3</td><td><pre>                                      : choix == 2 ? uin::edt::TypeSeance::td</pre></td></tr>
 <tr class=''><td>265</td><td></td><td><pre>                                                   : uin::edt::TypeSeance::tp_informatique;</pre></td></tr>
-<tr class='ok'><td>266</td><td>2</td><td><pre>                    planning.planifier(uin::edt::Seance{code, ue, prof, groupe, salle,</pre></td></tr>
+<tr class='ok'><td>266</td><td>17</td><td><pre>                    planning.planifier(uin::edt::Seance{code, ue, prof, groupe, salle,</pre></td></tr>
 <tr class=''><td>267</td><td></td><td><pre>                                                        uin::edt::Creneau{jour, debut, fin}, type});</pre></td></tr>
-<tr class='ok'><td>268</td><td>2</td><td><pre>                    break;</pre></td></tr>
-<tr class='ok'><td>269</td><td>2</td><td><pre>                }</pre></td></tr>
-<tr class='ok'><td>270</td><td>3</td><td><pre>                case 6:</pre></td></tr>
-<tr class='ok'><td>271</td><td>3</td><td><pre>                    afficher(planning);</pre></td></tr>
+<tr class='ok'><td>268</td><td>3</td><td><pre>                    break;</pre></td></tr>
+<tr class='ok'><td>269</td><td>13</td><td><pre>                }</pre></td></tr>
+<tr class='ok'><td>270</td><td>4</td><td><pre>                case 6:</pre></td></tr>
+<tr class='ok'><td>271</td><td>4</td><td><pre>                    afficher(planning);</pre></td></tr>
 <tr class='ok'><td>272</td><td>3</td><td><pre>                    break;</pre></td></tr>
 <tr class='ok'><td>273</td><td>1</td><td><pre>                case 7:</pre></td></tr>
 <tr class='ok'><td>274</td><td>1</td><td><pre>                    uin::edt::sauvegarder(planning, saisirChamp(&quot;Fichier CSV de sauvegarde&quot;));</pre></td></tr>
 <tr class='ok'><td>275</td><td>1</td><td><pre>                    break;</pre></td></tr>
-<tr class='ok'><td>276</td><td>1</td><td><pre>                case 8:</pre></td></tr>
-<tr class='ok'><td>277</td><td>1</td><td><pre>                    planning = uin::edt::charger(saisirChamp(&quot;Fichier CSV a charger&quot;));</pre></td></tr>
+<tr class='ok'><td>276</td><td>2</td><td><pre>                case 8:</pre></td></tr>
+<tr class='ok'><td>277</td><td>5</td><td><pre>                    planning = uin::edt::charger(saisirChamp(&quot;Fichier CSV a charger&quot;));</pre></td></tr>
 <tr class='ok'><td>278</td><td>1</td><td><pre>                    break;</pre></td></tr>
-<tr class='ok'><td>279</td><td>1</td><td><pre>                case 9:</pre></td></tr>
+<tr class='ok'><td>279</td><td>2</td><td><pre>                case 9:</pre></td></tr>
 <tr class=''><td>280</td><td></td><td><pre>                {</pre></td></tr>
-<tr class='ok'><td>281</td><td>1</td><td><pre>                    const auto vue = choisirVue();</pre></td></tr>
-<tr class='ok'><td>282</td><td>2</td><td><pre>                    const auto code = saisirChamp(&quot;Identifiant&quot;);</pre></td></tr>
-<tr class='ok'><td>283</td><td>2</td><td><pre>                    const auto fichier = saisirChamp(&quot;Fichier CSV export&quot;);</pre></td></tr>
-<tr class='ok'><td>284</td><td>1</td><td><pre>                    uin::edt::exporterEmploiDuTemps(planning, vue, code, fichier);</pre></td></tr>
+<tr class='ok'><td>281</td><td>2</td><td><pre>                    const auto vue = choisirVue();</pre></td></tr>
+<tr class='ok'><td>282</td><td>4</td><td><pre>                    const auto code = saisirChamp(&quot;Identifiant&quot;);</pre></td></tr>
+<tr class='ok'><td>283</td><td>4</td><td><pre>                    const auto fichier = saisirChamp(&quot;Fichier CSV export&quot;);</pre></td></tr>
+<tr class='ok'><td>284</td><td>3</td><td><pre>                    uin::edt::exporterEmploiDuTemps(planning, vue, code, fichier);</pre></td></tr>
 <tr class='ok'><td>285</td><td>1</td><td><pre>                    break;</pre></td></tr>
-<tr class='ok'><td>286</td><td>1</td><td><pre>                }</pre></td></tr>
+<tr class='ok'><td>286</td><td>3</td><td><pre>                }</pre></td></tr>
 <tr class=''><td>287</td><td></td><td><pre>                }</pre></td></tr>
-<tr class='ok'><td>288</td><td>17</td><td><pre>                std::cout &lt;&lt; &quot;Operation terminee.\n&quot;;</pre></td></tr>
+<tr class='ok'><td>288</td><td>27</td><td><pre>                std::cout &lt;&lt; &quot;Operation terminee.\n&quot;;</pre></td></tr>
 <tr class=''><td>289</td><td></td><td><pre>            }</pre></td></tr>
-<tr class='non'><td>290</td><td>0</td><td><pre>            catch (const std::exception&amp; erreur)</pre></td></tr>
+<tr class='ok'><td>290</td><td>5</td><td><pre>            catch (const std::exception&amp; erreur)</pre></td></tr>
 <tr class=''><td>291</td><td></td><td><pre>            {</pre></td></tr>
-<tr class='non'><td>292</td><td>0</td><td><pre>                std::cout &lt;&lt; &quot;Erreur : &quot; &lt;&lt; erreur.what() &lt;&lt; &#x27;\n&#x27;;</pre></td></tr>
-<tr class='non'><td>293</td><td>0</td><td><pre>            }</pre></td></tr>
-<tr class='ok'><td>294</td><td>17</td><td><pre>        }</pre></td></tr>
+<tr class='ok'><td>292</td><td>5</td><td><pre>                std::cout &lt;&lt; &quot;Erreur : &quot; &lt;&lt; erreur.what() &lt;&lt; &#x27;\n&#x27;;</pre></td></tr>
+<tr class='ok'><td>293</td><td>5</td><td><pre>            }</pre></td></tr>
+<tr class='ok'><td>294</td><td>32</td><td><pre>        }</pre></td></tr>
 <tr class=''><td>295</td><td></td><td><pre>    }</pre></td></tr>
 <tr class='non'><td>296</td><td>0</td><td><pre>    catch (const FinEntree&amp;)</pre></td></tr>
 <tr class=''><td>297</td><td></td><td><pre>    {</pre></td></tr>
 <tr class='non'><td>298</td><td>0</td><td><pre>        std::cout &lt;&lt; &quot;\nFin de l&#x27;entree.\n&quot;;</pre></td></tr>
 <tr class='non'><td>299</td><td>0</td><td><pre>        return 2;</pre></td></tr>
 <tr class='non'><td>300</td><td>0</td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>301</td><td>5</td><td><pre>}</pre></td></tr>
+<tr class='ok'><td>301</td><td>7</td><td><pre>}</pre></td></tr>
 </table></details>
-<details><summary>include/uincampus/edt/modeles_campus.hpp — 25/29 (86.2 %)</summary><table><tr><th>Ligne</th><th>Passages</th><th>Source</th></tr>
+<details><summary>include/uincampus/edt/modeles_campus.hpp — 29/29 (100.0 %)</summary><table><tr><th>Ligne</th><th>Passages</th><th>Source</th></tr>
 <tr class=''><td>1</td><td></td><td><pre>#pragma once</pre></td></tr>
 <tr class=''><td>2</td><td></td><td><pre></pre></td></tr>
 <tr class=''><td>3</td><td></td><td><pre>#include &lt;cstddef&gt;</pre></td></tr>
@@ -321,22 +322,22 @@
 <tr class=''><td>12</td><td></td><td><pre>class UniteEnseignement</pre></td></tr>
 <tr class=''><td>13</td><td></td><td><pre>{</pre></td></tr>
 <tr class=''><td>14</td><td></td><td><pre>  public:</pre></td></tr>
-<tr class='ok'><td>15</td><td>8</td><td><pre>    UniteEnseignement(std::string code, std::string intitule)</pre></td></tr>
-<tr class='ok'><td>16</td><td>24</td><td><pre>        : code_{std::move(code)}, intitule_{std::move(intitule)}</pre></td></tr>
+<tr class='ok'><td>15</td><td>14</td><td><pre>    UniteEnseignement(std::string code, std::string intitule)</pre></td></tr>
+<tr class='ok'><td>16</td><td>42</td><td><pre>        : code_{std::move(code)}, intitule_{std::move(intitule)}</pre></td></tr>
 <tr class=''><td>17</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>18</td><td>8</td><td><pre>        if (code_.empty() || intitule_.empty())</pre></td></tr>
+<tr class='ok'><td>18</td><td>14</td><td><pre>        if (code_.empty() || intitule_.empty())</pre></td></tr>
 <tr class=''><td>19</td><td></td><td><pre>        {</pre></td></tr>
-<tr class='non'><td>20</td><td>0</td><td><pre>            throw std::invalid_argument{&quot;Le code et l&#x27;intitule de l&#x27;UE sont obligatoires.&quot;};</pre></td></tr>
+<tr class='ok'><td>20</td><td>2</td><td><pre>            throw std::invalid_argument{&quot;Le code et l&#x27;intitule de l&#x27;UE sont obligatoires.&quot;};</pre></td></tr>
 <tr class=''><td>21</td><td></td><td><pre>        }</pre></td></tr>
-<tr class='ok'><td>22</td><td>8</td><td><pre>    }</pre></td></tr>
+<tr class='ok'><td>22</td><td>16</td><td><pre>    }</pre></td></tr>
 <tr class=''><td>23</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>24</td><td>8</td><td><pre>    [[nodiscard]] const std::string&amp; code() const noexcept</pre></td></tr>
+<tr class='ok'><td>24</td><td>12</td><td><pre>    [[nodiscard]] const std::string&amp; code() const noexcept</pre></td></tr>
 <tr class=''><td>25</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>26</td><td>8</td><td><pre>        return code_;</pre></td></tr>
+<tr class='ok'><td>26</td><td>12</td><td><pre>        return code_;</pre></td></tr>
 <tr class=''><td>27</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>28</td><td>5</td><td><pre>    [[nodiscard]] const std::string&amp; intitule() const noexcept</pre></td></tr>
+<tr class='ok'><td>28</td><td>8</td><td><pre>    [[nodiscard]] const std::string&amp; intitule() const noexcept</pre></td></tr>
 <tr class=''><td>29</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>30</td><td>5</td><td><pre>        return intitule_;</pre></td></tr>
+<tr class='ok'><td>30</td><td>8</td><td><pre>        return intitule_;</pre></td></tr>
 <tr class=''><td>31</td><td></td><td><pre>    }</pre></td></tr>
 <tr class=''><td>32</td><td></td><td><pre></pre></td></tr>
 <tr class=''><td>33</td><td></td><td><pre>  private:</pre></td></tr>
@@ -348,23 +349,23 @@
 <tr class=''><td>39</td><td></td><td><pre>class Enseignant</pre></td></tr>
 <tr class=''><td>40</td><td></td><td><pre>{</pre></td></tr>
 <tr class=''><td>41</td><td></td><td><pre>  public:</pre></td></tr>
-<tr class='ok'><td>42</td><td>11</td><td><pre>    Enseignant(std::string identifiant, std::string nom)</pre></td></tr>
-<tr class='ok'><td>43</td><td>33</td><td><pre>        : identifiant_{std::move(identifiant)}, nom_{std::move(nom)}</pre></td></tr>
+<tr class='ok'><td>42</td><td>15</td><td><pre>    Enseignant(std::string identifiant, std::string nom)</pre></td></tr>
+<tr class='ok'><td>43</td><td>45</td><td><pre>        : identifiant_{std::move(identifiant)}, nom_{std::move(nom)}</pre></td></tr>
 <tr class=''><td>44</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>45</td><td>11</td><td><pre>        if (identifiant_.empty() || nom_.empty())</pre></td></tr>
+<tr class='ok'><td>45</td><td>15</td><td><pre>        if (identifiant_.empty() || nom_.empty())</pre></td></tr>
 <tr class=''><td>46</td><td></td><td><pre>        {</pre></td></tr>
-<tr class='non'><td>47</td><td>0</td><td><pre>            throw std::invalid_argument{</pre></td></tr>
-<tr class='non'><td>48</td><td>0</td><td><pre>                &quot;L&#x27;identifiant et le nom de l&#x27;enseignant sont obligatoires.&quot;};</pre></td></tr>
+<tr class='ok'><td>47</td><td>4</td><td><pre>            throw std::invalid_argument{</pre></td></tr>
+<tr class='ok'><td>48</td><td>2</td><td><pre>                &quot;L&#x27;identifiant et le nom de l&#x27;enseignant sont obligatoires.&quot;};</pre></td></tr>
 <tr class=''><td>49</td><td></td><td><pre>        }</pre></td></tr>
-<tr class='ok'><td>50</td><td>11</td><td><pre>    }</pre></td></tr>
+<tr class='ok'><td>50</td><td>17</td><td><pre>    }</pre></td></tr>
 <tr class=''><td>51</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>52</td><td>11</td><td><pre>    [[nodiscard]] const std::string&amp; identifiant() const noexcept</pre></td></tr>
+<tr class='ok'><td>52</td><td>13</td><td><pre>    [[nodiscard]] const std::string&amp; identifiant() const noexcept</pre></td></tr>
 <tr class=''><td>53</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>54</td><td>11</td><td><pre>        return identifiant_;</pre></td></tr>
+<tr class='ok'><td>54</td><td>13</td><td><pre>        return identifiant_;</pre></td></tr>
 <tr class=''><td>55</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>56</td><td>5</td><td><pre>    [[nodiscard]] const std::string&amp; nom() const noexcept</pre></td></tr>
+<tr class='ok'><td>56</td><td>9</td><td><pre>    [[nodiscard]] const std::string&amp; nom() const noexcept</pre></td></tr>
 <tr class=''><td>57</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>58</td><td>5</td><td><pre>        return nom_;</pre></td></tr>
+<tr class='ok'><td>58</td><td>9</td><td><pre>        return nom_;</pre></td></tr>
 <tr class=''><td>59</td><td></td><td><pre>    }</pre></td></tr>
 <tr class=''><td>60</td><td></td><td><pre></pre></td></tr>
 <tr class=''><td>61</td><td></td><td><pre>  private:</pre></td></tr>
@@ -376,25 +377,25 @@
 <tr class=''><td>67</td><td></td><td><pre>class Groupe</pre></td></tr>
 <tr class=''><td>68</td><td></td><td><pre>{</pre></td></tr>
 <tr class=''><td>69</td><td></td><td><pre>  public:</pre></td></tr>
-<tr class='ok'><td>70</td><td>24</td><td><pre>    Groupe(std::string code, std::size_t effectif) : code_{std::move(code)}, effectif_{effectif}</pre></td></tr>
+<tr class='ok'><td>70</td><td>40</td><td><pre>    Groupe(std::string code, std::size_t effectif) : code_{std::move(code)}, effectif_{effectif}</pre></td></tr>
 <tr class=''><td>71</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>72</td><td>12</td><td><pre>        if (code_.empty())</pre></td></tr>
+<tr class='ok'><td>72</td><td>20</td><td><pre>        if (code_.empty())</pre></td></tr>
 <tr class=''><td>73</td><td></td><td><pre>        {</pre></td></tr>
-<tr class='non'><td>74</td><td>0</td><td><pre>            throw std::invalid_argument{&quot;Le code du groupe ne peut pas etre vide.&quot;};</pre></td></tr>
+<tr class='ok'><td>74</td><td>1</td><td><pre>            throw std::invalid_argument{&quot;Le code du groupe ne peut pas etre vide.&quot;};</pre></td></tr>
 <tr class=''><td>75</td><td></td><td><pre>        }</pre></td></tr>
-<tr class='ok'><td>76</td><td>12</td><td><pre>        if (effectif_ == 0)</pre></td></tr>
+<tr class='ok'><td>76</td><td>19</td><td><pre>        if (effectif_ == 0)</pre></td></tr>
 <tr class=''><td>77</td><td></td><td><pre>        {</pre></td></tr>
 <tr class='ok'><td>78</td><td>1</td><td><pre>            throw std::invalid_argument{&quot;L&#x27;effectif du groupe doit etre positif.&quot;};</pre></td></tr>
 <tr class=''><td>79</td><td></td><td><pre>        }</pre></td></tr>
-<tr class='ok'><td>80</td><td>12</td><td><pre>    }</pre></td></tr>
+<tr class='ok'><td>80</td><td>20</td><td><pre>    }</pre></td></tr>
 <tr class=''><td>81</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>82</td><td>11</td><td><pre>    [[nodiscard]] const std::string&amp; code() const noexcept</pre></td></tr>
+<tr class='ok'><td>82</td><td>18</td><td><pre>    [[nodiscard]] const std::string&amp; code() const noexcept</pre></td></tr>
 <tr class=''><td>83</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>84</td><td>11</td><td><pre>        return code_;</pre></td></tr>
+<tr class='ok'><td>84</td><td>18</td><td><pre>        return code_;</pre></td></tr>
 <tr class=''><td>85</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>86</td><td>20</td><td><pre>    [[nodiscard]] std::size_t effectif() const noexcept</pre></td></tr>
+<tr class='ok'><td>86</td><td>34</td><td><pre>    [[nodiscard]] std::size_t effectif() const noexcept</pre></td></tr>
 <tr class=''><td>87</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>88</td><td>20</td><td><pre>        return effectif_;</pre></td></tr>
+<tr class='ok'><td>88</td><td>34</td><td><pre>        return effectif_;</pre></td></tr>
 <tr class=''><td>89</td><td></td><td><pre>    }</pre></td></tr>
 <tr class=''><td>90</td><td></td><td><pre></pre></td></tr>
 <tr class=''><td>91</td><td></td><td><pre>  private:</pre></td></tr>
@@ -446,17 +447,17 @@
 <tr class=''><td>39</td><td></td><td><pre>{</pre></td></tr>
 <tr class=''><td>40</td><td></td><td><pre>  public:</pre></td></tr>
 <tr class=''><td>41</td><td></td><td><pre>    Creneau(int jour, int debut, int fin);</pre></td></tr>
-<tr class='ok'><td>42</td><td>17</td><td><pre>    [[nodiscard]] int jour() const noexcept</pre></td></tr>
+<tr class='ok'><td>42</td><td>21</td><td><pre>    [[nodiscard]] int jour() const noexcept</pre></td></tr>
 <tr class=''><td>43</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>44</td><td>17</td><td><pre>        return jour_;</pre></td></tr>
+<tr class='ok'><td>44</td><td>21</td><td><pre>        return jour_;</pre></td></tr>
 <tr class=''><td>45</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>46</td><td>17</td><td><pre>    [[nodiscard]] int debut() const noexcept</pre></td></tr>
+<tr class='ok'><td>46</td><td>21</td><td><pre>    [[nodiscard]] int debut() const noexcept</pre></td></tr>
 <tr class=''><td>47</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>48</td><td>17</td><td><pre>        return debut_;</pre></td></tr>
+<tr class='ok'><td>48</td><td>21</td><td><pre>        return debut_;</pre></td></tr>
 <tr class=''><td>49</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>50</td><td>9</td><td><pre>    [[nodiscard]] int fin() const noexcept</pre></td></tr>
+<tr class='ok'><td>50</td><td>13</td><td><pre>    [[nodiscard]] int fin() const noexcept</pre></td></tr>
 <tr class=''><td>51</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>52</td><td>9</td><td><pre>        return fin_;</pre></td></tr>
+<tr class='ok'><td>52</td><td>13</td><td><pre>        return fin_;</pre></td></tr>
 <tr class=''><td>53</td><td></td><td><pre>    }</pre></td></tr>
 <tr class=''><td>54</td><td></td><td><pre>    [[nodiscard]] bool chevauche(const Creneau&amp; autre) const noexcept;</pre></td></tr>
 <tr class=''><td>55</td><td></td><td><pre></pre></td></tr>
@@ -490,25 +491,25 @@
 <tr class=''><td>83</td><td></td><td><pre>    // En cas de refus, lance ErreurPlanification sans ajouter de séance.</pre></td></tr>
 <tr class=''><td>84</td><td></td><td><pre>    void planifier(Seance seance);</pre></td></tr>
 <tr class=''><td>85</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>86</td><td>13</td><td><pre>    [[nodiscard]] const auto&amp; salles() const noexcept</pre></td></tr>
+<tr class='ok'><td>86</td><td>23</td><td><pre>    [[nodiscard]] const auto&amp; salles() const noexcept</pre></td></tr>
 <tr class=''><td>87</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>88</td><td>13</td><td><pre>        return salles_;</pre></td></tr>
+<tr class='ok'><td>88</td><td>23</td><td><pre>        return salles_;</pre></td></tr>
 <tr class=''><td>89</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>90</td><td>11</td><td><pre>    [[nodiscard]] const auto&amp; ues() const noexcept</pre></td></tr>
+<tr class='ok'><td>90</td><td>23</td><td><pre>    [[nodiscard]] const auto&amp; ues() const noexcept</pre></td></tr>
 <tr class=''><td>91</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>92</td><td>11</td><td><pre>        return ues_;</pre></td></tr>
+<tr class='ok'><td>92</td><td>23</td><td><pre>        return ues_;</pre></td></tr>
 <tr class=''><td>93</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>94</td><td>10</td><td><pre>    [[nodiscard]] const auto&amp; enseignants() const noexcept</pre></td></tr>
+<tr class='ok'><td>94</td><td>20</td><td><pre>    [[nodiscard]] const auto&amp; enseignants() const noexcept</pre></td></tr>
 <tr class=''><td>95</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>96</td><td>10</td><td><pre>        return enseignants_;</pre></td></tr>
+<tr class='ok'><td>96</td><td>20</td><td><pre>        return enseignants_;</pre></td></tr>
 <tr class=''><td>97</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>98</td><td>10</td><td><pre>    [[nodiscard]] const auto&amp; groupes() const noexcept</pre></td></tr>
+<tr class='ok'><td>98</td><td>21</td><td><pre>    [[nodiscard]] const auto&amp; groupes() const noexcept</pre></td></tr>
 <tr class=''><td>99</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>100</td><td>10</td><td><pre>        return groupes_;</pre></td></tr>
+<tr class='ok'><td>100</td><td>21</td><td><pre>        return groupes_;</pre></td></tr>
 <tr class=''><td>101</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>102</td><td>10</td><td><pre>    [[nodiscard]] const auto&amp; seances() const noexcept</pre></td></tr>
+<tr class='ok'><td>102</td><td>15</td><td><pre>    [[nodiscard]] const auto&amp; seances() const noexcept</pre></td></tr>
 <tr class=''><td>103</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>104</td><td>10</td><td><pre>        return seances_;</pre></td></tr>
+<tr class='ok'><td>104</td><td>15</td><td><pre>        return seances_;</pre></td></tr>
 <tr class=''><td>105</td><td></td><td><pre>    }</pre></td></tr>
 <tr class=''><td>106</td><td></td><td><pre>    [[nodiscard]] std::vector&lt;Seance&gt; emploiDuTemps(VuePlanning vue, const std::string&amp; code) const;</pre></td></tr>
 <tr class=''><td>107</td><td></td><td><pre></pre></td></tr>
@@ -554,7 +555,7 @@
 <tr class=''><td>29</td><td></td><td><pre>class RessourcePlanifiable</pre></td></tr>
 <tr class=''><td>30</td><td></td><td><pre>{</pre></td></tr>
 <tr class=''><td>31</td><td></td><td><pre>  public:</pre></td></tr>
-<tr class='ok'><td>32</td><td>45</td><td><pre>    virtual ~RessourcePlanifiable() = default;</pre></td></tr>
+<tr class='ok'><td>32</td><td>53</td><td><pre>    virtual ~RessourcePlanifiable() = default;</pre></td></tr>
 <tr class=''><td>33</td><td></td><td><pre>    [[nodiscard]] virtual const std::string&amp; code() const noexcept = 0;</pre></td></tr>
 <tr class=''><td>34</td><td></td><td><pre>    [[nodiscard]] virtual std::string_view typeRessource() const noexcept = 0;</pre></td></tr>
 <tr class=''><td>35</td><td></td><td><pre>};</pre></td></tr>
@@ -567,27 +568,27 @@
 <tr class=''><td>42</td><td></td><td><pre>    Salle(std::string code, std::string batiment, std::size_t capacite,</pre></td></tr>
 <tr class=''><td>43</td><td></td><td><pre>          std::set&lt;Equipement&gt; equipements = {}, TypeSalle type = TypeSalle::salle);</pre></td></tr>
 <tr class=''><td>44</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>45</td><td>27</td><td><pre>    [[nodiscard]] static constexpr std::size_t capaciteMax(TypeSalle type) noexcept</pre></td></tr>
+<tr class='ok'><td>45</td><td>31</td><td><pre>    [[nodiscard]] static constexpr std::size_t capaciteMax(TypeSalle type) noexcept</pre></td></tr>
 <tr class=''><td>46</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>47</td><td>27</td><td><pre>        return type == TypeSalle::amphitheatre ? 250 : 30;</pre></td></tr>
+<tr class='ok'><td>47</td><td>31</td><td><pre>        return type == TypeSalle::amphitheatre ? 250 : 30;</pre></td></tr>
 <tr class=''><td>48</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>49</td><td>6</td><td><pre>    [[nodiscard]] TypeSalle type() const noexcept { return type_; }</pre></td></tr>
+<tr class='ok'><td>49</td><td>10</td><td><pre>    [[nodiscard]] TypeSalle type() const noexcept { return type_; }</pre></td></tr>
 <tr class=''><td>50</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>51</td><td>14</td><td><pre>    [[nodiscard]] const std::string&amp; code() const noexcept override</pre></td></tr>
+<tr class='ok'><td>51</td><td>16</td><td><pre>    [[nodiscard]] const std::string&amp; code() const noexcept override</pre></td></tr>
 <tr class=''><td>52</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>53</td><td>14</td><td><pre>        return code_;</pre></td></tr>
+<tr class='ok'><td>53</td><td>16</td><td><pre>        return code_;</pre></td></tr>
 <tr class=''><td>54</td><td></td><td><pre>    }</pre></td></tr>
 <tr class='ok'><td>55</td><td>1</td><td><pre>    [[nodiscard]] std::string_view typeRessource() const noexcept override</pre></td></tr>
 <tr class=''><td>56</td><td></td><td><pre>    {</pre></td></tr>
 <tr class='ok'><td>57</td><td>1</td><td><pre>        return &quot;salle&quot;;</pre></td></tr>
 <tr class=''><td>58</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>59</td><td>5</td><td><pre>    [[nodiscard]] const std::string&amp; batiment() const noexcept</pre></td></tr>
+<tr class='ok'><td>59</td><td>9</td><td><pre>    [[nodiscard]] const std::string&amp; batiment() const noexcept</pre></td></tr>
 <tr class=''><td>60</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>61</td><td>5</td><td><pre>        return batiment_;</pre></td></tr>
+<tr class='ok'><td>61</td><td>9</td><td><pre>        return batiment_;</pre></td></tr>
 <tr class=''><td>62</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>63</td><td>6</td><td><pre>    [[nodiscard]] std::size_t capacite() const noexcept</pre></td></tr>
+<tr class='ok'><td>63</td><td>10</td><td><pre>    [[nodiscard]] std::size_t capacite() const noexcept</pre></td></tr>
 <tr class=''><td>64</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>65</td><td>6</td><td><pre>        return capacite_;</pre></td></tr>
+<tr class='ok'><td>65</td><td>10</td><td><pre>        return capacite_;</pre></td></tr>
 <tr class=''><td>66</td><td></td><td><pre>    }</pre></td></tr>
 <tr class=''><td>67</td><td></td><td><pre>    [[nodiscard]] const std::set&lt;Equipement&gt;&amp; equipements() const noexcept</pre></td></tr>
 <tr class=''><td>68</td><td></td><td><pre>    {</pre></td></tr>
@@ -611,7 +612,7 @@
 <tr class=''><td>86</td><td></td><td><pre></pre></td></tr>
 <tr class=''><td>87</td><td></td><td><pre>} // namespace uin::edt</pre></td></tr>
 </table></details>
-<details><summary>src/persistance.cpp — 180/220 (81.8 %)</summary><table><tr><th>Ligne</th><th>Passages</th><th>Source</th></tr>
+<details><summary>src/persistance.cpp — 200/220 (90.9 %)</summary><table><tr><th>Ligne</th><th>Passages</th><th>Source</th></tr>
 <tr class=''><td>1</td><td></td><td><pre>#include &quot;uincampus/edt/persistance.hpp&quot;</pre></td></tr>
 <tr class=''><td>2</td><td></td><td><pre></pre></td></tr>
 <tr class=''><td>3</td><td></td><td><pre>#include &lt;charconv&gt;</pre></td></tr>
@@ -626,108 +627,108 @@
 <tr class=''><td>12</td><td></td><td><pre>namespace</pre></td></tr>
 <tr class=''><td>13</td><td></td><td><pre>{</pre></td></tr>
 <tr class=''><td>14</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>15</td><td>63</td><td><pre>std::string champ(const std::string&amp; valeur)</pre></td></tr>
+<tr class='ok'><td>15</td><td>111</td><td><pre>std::string champ(const std::string&amp; valeur)</pre></td></tr>
 <tr class=''><td>16</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>17</td><td>63</td><td><pre>    if (valeur.find_first_of(&quot;\r\n&quot;) != std::string::npos)</pre></td></tr>
+<tr class='ok'><td>17</td><td>111</td><td><pre>    if (valeur.find_first_of(&quot;\r\n&quot;) != std::string::npos)</pre></td></tr>
 <tr class=''><td>18</td><td></td><td><pre>    {</pre></td></tr>
 <tr class='ok'><td>19</td><td>1</td><td><pre>        throw ErreurPlanification{&quot;Un champ CSV ne peut pas contenir de retour a la ligne.&quot;};</pre></td></tr>
 <tr class=''><td>20</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>21</td><td>124</td><td><pre>    std::string resultat = &quot;\&quot;&quot;;</pre></td></tr>
-<tr class='ok'><td>22</td><td>345</td><td><pre>    for (const char c : valeur)</pre></td></tr>
+<tr class='ok'><td>21</td><td>220</td><td><pre>    std::string resultat = &quot;\&quot;&quot;;</pre></td></tr>
+<tr class='ok'><td>22</td><td>623</td><td><pre>    for (const char c : valeur)</pre></td></tr>
 <tr class=''><td>23</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>24</td><td>221</td><td><pre>        if (c == &#x27;&quot;&#x27;)</pre></td></tr>
+<tr class='ok'><td>24</td><td>403</td><td><pre>        if (c == &#x27;&quot;&#x27;)</pre></td></tr>
 <tr class='non'><td>25</td><td>0</td><td><pre>            resultat += &#x27;&quot;&#x27;;</pre></td></tr>
-<tr class='ok'><td>26</td><td>221</td><td><pre>        resultat += c;</pre></td></tr>
+<tr class='ok'><td>26</td><td>403</td><td><pre>        resultat += c;</pre></td></tr>
 <tr class=''><td>27</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>28</td><td>124</td><td><pre>    return resultat + &#x27;&quot;&#x27;;</pre></td></tr>
-<tr class='ok'><td>29</td><td>62</td><td><pre>}</pre></td></tr>
+<tr class='ok'><td>28</td><td>220</td><td><pre>    return resultat + &#x27;&quot;&#x27;;</pre></td></tr>
+<tr class='ok'><td>29</td><td>110</td><td><pre>}</pre></td></tr>
 <tr class=''><td>30</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>31</td><td>41</td><td><pre>std::vector&lt;std::string&gt; lireChamps(const std::string&amp; ligne)</pre></td></tr>
+<tr class='ok'><td>31</td><td>49</td><td><pre>std::vector&lt;std::string&gt; lireChamps(const std::string&amp; ligne)</pre></td></tr>
 <tr class=''><td>32</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>33</td><td>41</td><td><pre>    std::vector&lt;std::string&gt; champs;</pre></td></tr>
-<tr class='ok'><td>34</td><td>41</td><td><pre>    std::string courant;</pre></td></tr>
-<tr class='ok'><td>35</td><td>41</td><td><pre>    bool guillemets = false;</pre></td></tr>
-<tr class='ok'><td>36</td><td>41</td><td><pre>    bool ferme = false;</pre></td></tr>
-<tr class='ok'><td>37</td><td>1173</td><td><pre>    for (std::size_t i = 0; i &lt; ligne.size(); ++i)</pre></td></tr>
+<tr class='ok'><td>33</td><td>49</td><td><pre>    std::vector&lt;std::string&gt; champs;</pre></td></tr>
+<tr class='ok'><td>34</td><td>49</td><td><pre>    std::string courant;</pre></td></tr>
+<tr class='ok'><td>35</td><td>49</td><td><pre>    bool guillemets = false;</pre></td></tr>
+<tr class='ok'><td>36</td><td>49</td><td><pre>    bool ferme = false;</pre></td></tr>
+<tr class='ok'><td>37</td><td>1317</td><td><pre>    for (std::size_t i = 0; i &lt; ligne.size(); ++i)</pre></td></tr>
 <tr class=''><td>38</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>39</td><td>1132</td><td><pre>        const char c = ligne[i];</pre></td></tr>
-<tr class='ok'><td>40</td><td>1132</td><td><pre>        if (guillemets)</pre></td></tr>
+<tr class='ok'><td>39</td><td>1269</td><td><pre>        const char c = ligne[i];</pre></td></tr>
+<tr class='ok'><td>40</td><td>1269</td><td><pre>        if (guillemets)</pre></td></tr>
 <tr class=''><td>41</td><td></td><td><pre>        {</pre></td></tr>
-<tr class='ok'><td>42</td><td>382</td><td><pre>            if (c == &#x27;&quot;&#x27; &amp;&amp; i + 1 &lt; ligne.size() &amp;&amp; ligne[i + 1] == &#x27;&quot;&#x27;)</pre></td></tr>
+<tr class='ok'><td>42</td><td>413</td><td><pre>            if (c == &#x27;&quot;&#x27; &amp;&amp; i + 1 &lt; ligne.size() &amp;&amp; ligne[i + 1] == &#x27;&quot;&#x27;)</pre></td></tr>
 <tr class=''><td>43</td><td></td><td><pre>            {</pre></td></tr>
-<tr class='non'><td>44</td><td>0</td><td><pre>                courant += &#x27;&quot;&#x27;;</pre></td></tr>
-<tr class='non'><td>45</td><td>0</td><td><pre>                ++i;</pre></td></tr>
+<tr class='ok'><td>44</td><td>2</td><td><pre>                courant += &#x27;&quot;&#x27;;</pre></td></tr>
+<tr class='ok'><td>45</td><td>2</td><td><pre>                ++i;</pre></td></tr>
 <tr class=''><td>46</td><td></td><td><pre>            }</pre></td></tr>
-<tr class='ok'><td>47</td><td>382</td><td><pre>            else if (c == &#x27;&quot;&#x27;)</pre></td></tr>
+<tr class='ok'><td>47</td><td>411</td><td><pre>            else if (c == &#x27;&quot;&#x27;)</pre></td></tr>
 <tr class=''><td>48</td><td></td><td><pre>            {</pre></td></tr>
-<tr class='ok'><td>49</td><td>78</td><td><pre>                guillemets = false;</pre></td></tr>
-<tr class='ok'><td>50</td><td>78</td><td><pre>                ferme = true;</pre></td></tr>
+<tr class='ok'><td>49</td><td>84</td><td><pre>                guillemets = false;</pre></td></tr>
+<tr class='ok'><td>50</td><td>84</td><td><pre>                ferme = true;</pre></td></tr>
 <tr class=''><td>51</td><td></td><td><pre>            }</pre></td></tr>
 <tr class=''><td>52</td><td></td><td><pre>            else</pre></td></tr>
 <tr class=''><td>53</td><td></td><td><pre>            {</pre></td></tr>
-<tr class='ok'><td>54</td><td>304</td><td><pre>                courant += c;</pre></td></tr>
+<tr class='ok'><td>54</td><td>327</td><td><pre>                courant += c;</pre></td></tr>
 <tr class=''><td>55</td><td></td><td><pre>            }</pre></td></tr>
 <tr class=''><td>56</td><td></td><td><pre>        }</pre></td></tr>
-<tr class='ok'><td>57</td><td>750</td><td><pre>        else if (c == &#x27;;&#x27;)</pre></td></tr>
+<tr class='ok'><td>57</td><td>856</td><td><pre>        else if (c == &#x27;;&#x27;)</pre></td></tr>
 <tr class=''><td>58</td><td></td><td><pre>        {</pre></td></tr>
-<tr class='ok'><td>59</td><td>190</td><td><pre>            champs.push_back(courant);</pre></td></tr>
-<tr class='ok'><td>60</td><td>190</td><td><pre>            courant.clear();</pre></td></tr>
-<tr class='ok'><td>61</td><td>190</td><td><pre>            ferme = false;</pre></td></tr>
+<tr class='ok'><td>59</td><td>216</td><td><pre>            champs.push_back(courant);</pre></td></tr>
+<tr class='ok'><td>60</td><td>216</td><td><pre>            courant.clear();</pre></td></tr>
+<tr class='ok'><td>61</td><td>216</td><td><pre>            ferme = false;</pre></td></tr>
 <tr class=''><td>62</td><td></td><td><pre>        }</pre></td></tr>
-<tr class='ok'><td>63</td><td>560</td><td><pre>        else if (c == &#x27;&quot;&#x27; &amp;&amp; courant.empty() &amp;&amp; !ferme)</pre></td></tr>
+<tr class='ok'><td>63</td><td>640</td><td><pre>        else if (c == &#x27;&quot;&#x27; &amp;&amp; courant.empty() &amp;&amp; !ferme)</pre></td></tr>
 <tr class=''><td>64</td><td></td><td><pre>        {</pre></td></tr>
-<tr class='ok'><td>65</td><td>79</td><td><pre>            guillemets = true;</pre></td></tr>
+<tr class='ok'><td>65</td><td>85</td><td><pre>            guillemets = true;</pre></td></tr>
 <tr class=''><td>66</td><td></td><td><pre>        }</pre></td></tr>
-<tr class='ok'><td>67</td><td>481</td><td><pre>        else if (ferme || c == &#x27;&quot;&#x27;)</pre></td></tr>
+<tr class='ok'><td>67</td><td>555</td><td><pre>        else if (ferme || c == &#x27;&quot;&#x27;)</pre></td></tr>
 <tr class=''><td>68</td><td></td><td><pre>        {</pre></td></tr>
-<tr class='non'><td>69</td><td>0</td><td><pre>            throw ErreurPlanification{&quot;Champ CSV mal forme.&quot;};</pre></td></tr>
+<tr class='ok'><td>69</td><td>1</td><td><pre>            throw ErreurPlanification{&quot;Champ CSV mal forme.&quot;};</pre></td></tr>
 <tr class=''><td>70</td><td></td><td><pre>        }</pre></td></tr>
 <tr class=''><td>71</td><td></td><td><pre>        else</pre></td></tr>
 <tr class=''><td>72</td><td></td><td><pre>        {</pre></td></tr>
-<tr class='ok'><td>73</td><td>481</td><td><pre>            courant += c;</pre></td></tr>
+<tr class='ok'><td>73</td><td>554</td><td><pre>            courant += c;</pre></td></tr>
 <tr class=''><td>74</td><td></td><td><pre>        }</pre></td></tr>
 <tr class=''><td>75</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>76</td><td>41</td><td><pre>    if (guillemets)</pre></td></tr>
+<tr class='ok'><td>76</td><td>48</td><td><pre>    if (guillemets)</pre></td></tr>
 <tr class='ok'><td>77</td><td>1</td><td><pre>        throw ErreurPlanification{&quot;Guillemet CSV non ferme.&quot;};</pre></td></tr>
-<tr class='ok'><td>78</td><td>40</td><td><pre>    champs.push_back(courant);</pre></td></tr>
-<tr class='ok'><td>79</td><td>40</td><td><pre>    return champs;</pre></td></tr>
-<tr class='ok'><td>80</td><td>42</td><td><pre>}</pre></td></tr>
+<tr class='ok'><td>78</td><td>47</td><td><pre>    champs.push_back(courant);</pre></td></tr>
+<tr class='ok'><td>79</td><td>47</td><td><pre>    return champs;</pre></td></tr>
+<tr class='ok'><td>80</td><td>51</td><td><pre>}</pre></td></tr>
 <tr class=''><td>81</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>82</td><td>43</td><td><pre>int nombre(const std::string&amp; valeur)</pre></td></tr>
+<tr class='ok'><td>82</td><td>51</td><td><pre>int nombre(const std::string&amp; valeur)</pre></td></tr>
 <tr class=''><td>83</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>84</td><td>43</td><td><pre>    int resultat{};</pre></td></tr>
-<tr class='ok'><td>85</td><td>43</td><td><pre>    const auto [fin, erreur] =</pre></td></tr>
-<tr class='ok'><td>86</td><td>43</td><td><pre>        std::from_chars(valeur.data(), valeur.data() + valeur.size(), resultat);</pre></td></tr>
-<tr class='ok'><td>87</td><td>43</td><td><pre>    if (erreur != std::errc{} || fin != valeur.data() + valeur.size())</pre></td></tr>
+<tr class='ok'><td>84</td><td>51</td><td><pre>    int resultat{};</pre></td></tr>
+<tr class='ok'><td>85</td><td>51</td><td><pre>    const auto [fin, erreur] =</pre></td></tr>
+<tr class='ok'><td>86</td><td>51</td><td><pre>        std::from_chars(valeur.data(), valeur.data() + valeur.size(), resultat);</pre></td></tr>
+<tr class='ok'><td>87</td><td>51</td><td><pre>    if (erreur != std::errc{} || fin != valeur.data() + valeur.size())</pre></td></tr>
 <tr class=''><td>88</td><td></td><td><pre>    {</pre></td></tr>
 <tr class='ok'><td>89</td><td>1</td><td><pre>        throw ErreurPlanification{&quot;Nombre invalide : &quot; + valeur};</pre></td></tr>
 <tr class=''><td>90</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>91</td><td>42</td><td><pre>    return resultat;</pre></td></tr>
+<tr class='ok'><td>91</td><td>50</td><td><pre>    return resultat;</pre></td></tr>
 <tr class=''><td>92</td><td></td><td><pre>}</pre></td></tr>
 <tr class=''><td>93</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>94</td><td>6</td><td><pre>std::string nomType(TypeSeance type)</pre></td></tr>
+<tr class='ok'><td>94</td><td>10</td><td><pre>std::string nomType(TypeSeance type)</pre></td></tr>
 <tr class=''><td>95</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>96</td><td>6</td><td><pre>    switch (type)</pre></td></tr>
+<tr class='ok'><td>96</td><td>10</td><td><pre>    switch (type)</pre></td></tr>
 <tr class=''><td>97</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>98</td><td>2</td><td><pre>    case TypeSeance::cours:</pre></td></tr>
-<tr class='ok'><td>99</td><td>4</td><td><pre>        return &quot;cours&quot;;</pre></td></tr>
+<tr class='ok'><td>98</td><td>4</td><td><pre>    case TypeSeance::cours:</pre></td></tr>
+<tr class='ok'><td>99</td><td>8</td><td><pre>        return &quot;cours&quot;;</pre></td></tr>
 <tr class='non'><td>100</td><td>0</td><td><pre>    case TypeSeance::td:</pre></td></tr>
 <tr class='non'><td>101</td><td>0</td><td><pre>        return &quot;td&quot;;</pre></td></tr>
-<tr class='ok'><td>102</td><td>4</td><td><pre>    case TypeSeance::tp_informatique:</pre></td></tr>
-<tr class='ok'><td>103</td><td>8</td><td><pre>        return &quot;tp&quot;;</pre></td></tr>
+<tr class='ok'><td>102</td><td>6</td><td><pre>    case TypeSeance::tp_informatique:</pre></td></tr>
+<tr class='ok'><td>103</td><td>12</td><td><pre>        return &quot;tp&quot;;</pre></td></tr>
 <tr class=''><td>104</td><td></td><td><pre>    }</pre></td></tr>
 <tr class='non'><td>105</td><td>0</td><td><pre>    throw ErreurPlanification{&quot;Type de seance invalide.&quot;};</pre></td></tr>
 <tr class=''><td>106</td><td></td><td><pre>}</pre></td></tr>
 <tr class=''><td>107</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>108</td><td>8</td><td><pre>TypeSeance lireType(const std::string&amp; valeur)</pre></td></tr>
+<tr class='ok'><td>108</td><td>9</td><td><pre>TypeSeance lireType(const std::string&amp; valeur)</pre></td></tr>
 <tr class=''><td>109</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>110</td><td>8</td><td><pre>    if (valeur == &quot;cours&quot;)</pre></td></tr>
+<tr class='ok'><td>110</td><td>9</td><td><pre>    if (valeur == &quot;cours&quot;)</pre></td></tr>
 <tr class='ok'><td>111</td><td>4</td><td><pre>        return TypeSeance::cours;</pre></td></tr>
-<tr class='ok'><td>112</td><td>4</td><td><pre>    if (valeur == &quot;td&quot;)</pre></td></tr>
+<tr class='ok'><td>112</td><td>5</td><td><pre>    if (valeur == &quot;td&quot;)</pre></td></tr>
 <tr class='non'><td>113</td><td>0</td><td><pre>        return TypeSeance::td;</pre></td></tr>
-<tr class='ok'><td>114</td><td>4</td><td><pre>    if (valeur == &quot;tp&quot;)</pre></td></tr>
+<tr class='ok'><td>114</td><td>5</td><td><pre>    if (valeur == &quot;tp&quot;)</pre></td></tr>
 <tr class='ok'><td>115</td><td>4</td><td><pre>        return TypeSeance::tp_informatique;</pre></td></tr>
-<tr class='non'><td>116</td><td>0</td><td><pre>    throw ErreurPlanification{&quot;Type de seance inconnu.&quot;};</pre></td></tr>
+<tr class='ok'><td>116</td><td>1</td><td><pre>    throw ErreurPlanification{&quot;Type de seance inconnu.&quot;};</pre></td></tr>
 <tr class=''><td>117</td><td></td><td><pre>}</pre></td></tr>
 <tr class=''><td>118</td><td></td><td><pre></pre></td></tr>
 <tr class='ok'><td>119</td><td>28</td><td><pre>bool lireBooleen(const std::string&amp; valeur)</pre></td></tr>
@@ -739,61 +740,61 @@
 <tr class='ok'><td>125</td><td>1</td><td><pre>    throw ErreurPlanification{&quot;Valeur booleenne invalide.&quot;};</pre></td></tr>
 <tr class=''><td>126</td><td></td><td><pre>}</pre></td></tr>
 <tr class=''><td>127</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>128</td><td>6</td><td><pre>void ligneSeance(std::ostream&amp; sortie, const Seance&amp; s)</pre></td></tr>
+<tr class='ok'><td>128</td><td>10</td><td><pre>void ligneSeance(std::ostream&amp; sortie, const Seance&amp; s)</pre></td></tr>
 <tr class=''><td>129</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>130</td><td>12</td><td><pre>    sortie &lt;&lt; champ(s.code) &lt;&lt; &#x27;;&#x27; &lt;&lt; champ(s.ue) &lt;&lt; &#x27;;&#x27; &lt;&lt; champ(s.enseignant) &lt;&lt; &#x27;;&#x27;</pre></td></tr>
-<tr class='ok'><td>131</td><td>12</td><td><pre>           &lt;&lt; champ(s.groupe) &lt;&lt; &#x27;;&#x27; &lt;&lt; champ(s.salle) &lt;&lt; &#x27;;&#x27; &lt;&lt; s.creneau.jour() &lt;&lt; &#x27;;&#x27;</pre></td></tr>
-<tr class='ok'><td>132</td><td>6</td><td><pre>           &lt;&lt; s.creneau.debut() &lt;&lt; &#x27;;&#x27; &lt;&lt; s.creneau.fin() &lt;&lt; &#x27;;&#x27; &lt;&lt; nomType(s.type) &lt;&lt; &#x27;\n&#x27;;</pre></td></tr>
-<tr class='ok'><td>133</td><td>6</td><td><pre>}</pre></td></tr>
+<tr class='ok'><td>130</td><td>20</td><td><pre>    sortie &lt;&lt; champ(s.code) &lt;&lt; &#x27;;&#x27; &lt;&lt; champ(s.ue) &lt;&lt; &#x27;;&#x27; &lt;&lt; champ(s.enseignant) &lt;&lt; &#x27;;&#x27;</pre></td></tr>
+<tr class='ok'><td>131</td><td>20</td><td><pre>           &lt;&lt; champ(s.groupe) &lt;&lt; &#x27;;&#x27; &lt;&lt; champ(s.salle) &lt;&lt; &#x27;;&#x27; &lt;&lt; s.creneau.jour() &lt;&lt; &#x27;;&#x27;</pre></td></tr>
+<tr class='ok'><td>132</td><td>10</td><td><pre>           &lt;&lt; s.creneau.debut() &lt;&lt; &#x27;;&#x27; &lt;&lt; s.creneau.fin() &lt;&lt; &#x27;;&#x27; &lt;&lt; nomType(s.type) &lt;&lt; &#x27;\n&#x27;;</pre></td></tr>
+<tr class='ok'><td>133</td><td>10</td><td><pre>}</pre></td></tr>
 <tr class=''><td>134</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>135</td><td>8</td><td><pre>void verifierSortie(const std::ostream&amp; sortie, const std::filesystem::path&amp; fichier)</pre></td></tr>
+<tr class='ok'><td>135</td><td>10</td><td><pre>void verifierSortie(const std::ostream&amp; sortie, const std::filesystem::path&amp; fichier)</pre></td></tr>
 <tr class=''><td>136</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>137</td><td>8</td><td><pre>    if (!sortie)</pre></td></tr>
+<tr class='ok'><td>137</td><td>10</td><td><pre>    if (!sortie)</pre></td></tr>
 <tr class='non'><td>138</td><td>0</td><td><pre>        throw ErreurPlanification{&quot;Ecriture impossible : &quot; + fichier.string()};</pre></td></tr>
-<tr class='ok'><td>139</td><td>8</td><td><pre>}</pre></td></tr>
+<tr class='ok'><td>139</td><td>10</td><td><pre>}</pre></td></tr>
 <tr class=''><td>140</td><td></td><td><pre></pre></td></tr>
 <tr class=''><td>141</td><td></td><td><pre>// Écrit d&#x27;abord dans un répertoire temporaire voisin. L&#x27;ancien fichier est</pre></td></tr>
 <tr class=''><td>142</td><td></td><td><pre>// conservé si l&#x27;écriture échoue. Le répertoire est créé exclusivement.</pre></td></tr>
-<tr class='ok'><td>143</td><td>4</td><td><pre>void ecrireFichier(const std::filesystem::path&amp; fichier, const std::string&amp; contenu)</pre></td></tr>
+<tr class='ok'><td>143</td><td>6</td><td><pre>void ecrireFichier(const std::filesystem::path&amp; fichier, const std::string&amp; contenu)</pre></td></tr>
 <tr class=''><td>144</td><td></td><td><pre>{</pre></td></tr>
 <tr class=''><td>145</td><td></td><td><pre>    namespace fs = std::filesystem;</pre></td></tr>
-<tr class='ok'><td>146</td><td>4</td><td><pre>    const auto parent = fichier.has_parent_path() ? fichier.parent_path() : fs::path{&quot;.&quot;};</pre></td></tr>
-<tr class='ok'><td>147</td><td>4</td><td><pre>    fs::path dossier;</pre></td></tr>
-<tr class='ok'><td>148</td><td>4</td><td><pre>    for (unsigned int i = 0; i &lt; 1000; ++i)</pre></td></tr>
+<tr class='ok'><td>146</td><td>6</td><td><pre>    const auto parent = fichier.has_parent_path() ? fichier.parent_path() : fs::path{&quot;.&quot;};</pre></td></tr>
+<tr class='ok'><td>147</td><td>6</td><td><pre>    fs::path dossier;</pre></td></tr>
+<tr class='ok'><td>148</td><td>6</td><td><pre>    for (unsigned int i = 0; i &lt; 1000; ++i)</pre></td></tr>
 <tr class=''><td>149</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>150</td><td>4</td><td><pre>        auto candidat = parent / (&quot;.uin-ecriture-&quot; + std::to_string(i));</pre></td></tr>
-<tr class='ok'><td>151</td><td>4</td><td><pre>        std::error_code erreur;</pre></td></tr>
-<tr class='ok'><td>152</td><td>4</td><td><pre>        if (fs::create_directory(candidat, erreur))</pre></td></tr>
+<tr class='ok'><td>150</td><td>6</td><td><pre>        auto candidat = parent / (&quot;.uin-ecriture-&quot; + std::to_string(i));</pre></td></tr>
+<tr class='ok'><td>151</td><td>6</td><td><pre>        std::error_code erreur;</pre></td></tr>
+<tr class='ok'><td>152</td><td>6</td><td><pre>        if (fs::create_directory(candidat, erreur))</pre></td></tr>
 <tr class=''><td>153</td><td></td><td><pre>        {</pre></td></tr>
-<tr class='ok'><td>154</td><td>4</td><td><pre>            dossier = std::move(candidat);</pre></td></tr>
-<tr class='ok'><td>155</td><td>4</td><td><pre>            break;</pre></td></tr>
+<tr class='ok'><td>154</td><td>5</td><td><pre>            dossier = std::move(candidat);</pre></td></tr>
+<tr class='ok'><td>155</td><td>5</td><td><pre>            break;</pre></td></tr>
 <tr class=''><td>156</td><td></td><td><pre>        }</pre></td></tr>
-<tr class='non'><td>157</td><td>0</td><td><pre>        if (erreur &amp;&amp; erreur != std::errc::file_exists)</pre></td></tr>
+<tr class='ok'><td>157</td><td>1</td><td><pre>        if (erreur &amp;&amp; erreur != std::errc::file_exists)</pre></td></tr>
 <tr class=''><td>158</td><td></td><td><pre>        {</pre></td></tr>
-<tr class='non'><td>159</td><td>0</td><td><pre>            throw ErreurPlanification{&quot;Creation du dossier temporaire impossible : &quot; +</pre></td></tr>
-<tr class='non'><td>160</td><td>0</td><td><pre>                                      erreur.message()};</pre></td></tr>
+<tr class='ok'><td>159</td><td>1</td><td><pre>            throw ErreurPlanification{&quot;Creation du dossier temporaire impossible : &quot; +</pre></td></tr>
+<tr class='ok'><td>160</td><td>2</td><td><pre>                                      erreur.message()};</pre></td></tr>
 <tr class=''><td>161</td><td></td><td><pre>        }</pre></td></tr>
-<tr class='ok'><td>162</td><td>4</td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>163</td><td>4</td><td><pre>    if (dossier.empty())</pre></td></tr>
+<tr class='ok'><td>162</td><td>6</td><td><pre>    }</pre></td></tr>
+<tr class='ok'><td>163</td><td>5</td><td><pre>    if (dossier.empty())</pre></td></tr>
 <tr class='non'><td>164</td><td>0</td><td><pre>        throw ErreurPlanification{&quot;Aucun dossier temporaire disponible.&quot;};</pre></td></tr>
-<tr class='ok'><td>165</td><td>4</td><td><pre>    const auto temporaire = dossier / &quot;nouveau&quot;;</pre></td></tr>
-<tr class='ok'><td>166</td><td>4</td><td><pre>    const auto sauvegarde = dossier / &quot;precedent&quot;;</pre></td></tr>
+<tr class='ok'><td>165</td><td>5</td><td><pre>    const auto temporaire = dossier / &quot;nouveau&quot;;</pre></td></tr>
+<tr class='ok'><td>166</td><td>5</td><td><pre>    const auto sauvegarde = dossier / &quot;precedent&quot;;</pre></td></tr>
 <tr class=''><td>167</td><td></td><td><pre>    try</pre></td></tr>
 <tr class=''><td>168</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>169</td><td>4</td><td><pre>        std::ofstream sortie{temporaire, std::ios::binary};</pre></td></tr>
-<tr class='ok'><td>170</td><td>4</td><td><pre>        verifierSortie(sortie, fichier);</pre></td></tr>
-<tr class='ok'><td>171</td><td>4</td><td><pre>        sortie &lt;&lt; contenu;</pre></td></tr>
-<tr class='ok'><td>172</td><td>4</td><td><pre>        sortie.close();</pre></td></tr>
-<tr class='ok'><td>173</td><td>4</td><td><pre>        verifierSortie(sortie, fichier);</pre></td></tr>
+<tr class='ok'><td>169</td><td>5</td><td><pre>        std::ofstream sortie{temporaire, std::ios::binary};</pre></td></tr>
+<tr class='ok'><td>170</td><td>5</td><td><pre>        verifierSortie(sortie, fichier);</pre></td></tr>
+<tr class='ok'><td>171</td><td>5</td><td><pre>        sortie &lt;&lt; contenu;</pre></td></tr>
+<tr class='ok'><td>172</td><td>5</td><td><pre>        sortie.close();</pre></td></tr>
+<tr class='ok'><td>173</td><td>5</td><td><pre>        verifierSortie(sortie, fichier);</pre></td></tr>
 <tr class=''><td>174</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>175</td><td>4</td><td><pre>        std::error_code erreur;</pre></td></tr>
-<tr class='ok'><td>176</td><td>4</td><td><pre>        fs::rename(temporaire, fichier, erreur);</pre></td></tr>
-<tr class='ok'><td>177</td><td>4</td><td><pre>        if (erreur)</pre></td></tr>
+<tr class='ok'><td>175</td><td>5</td><td><pre>        std::error_code erreur;</pre></td></tr>
+<tr class='ok'><td>176</td><td>5</td><td><pre>        fs::rename(temporaire, fichier, erreur);</pre></td></tr>
+<tr class='ok'><td>177</td><td>5</td><td><pre>        if (erreur)</pre></td></tr>
 <tr class=''><td>178</td><td></td><td><pre>        {</pre></td></tr>
 <tr class=''><td>179</td><td></td><td><pre>            // Certains systèmes refusent de remplacer une destination existante.</pre></td></tr>
-<tr class='non'><td>180</td><td>0</td><td><pre>            if (!fs::is_regular_file(fichier))</pre></td></tr>
+<tr class='ok'><td>180</td><td>1</td><td><pre>            if (!fs::is_regular_file(fichier))</pre></td></tr>
 <tr class=''><td>181</td><td></td><td><pre>            {</pre></td></tr>
-<tr class='non'><td>182</td><td>0</td><td><pre>                throw ErreurPlanification{&quot;Remplacement impossible : &quot; + erreur.message()};</pre></td></tr>
+<tr class='ok'><td>182</td><td>1</td><td><pre>                throw ErreurPlanification{&quot;Remplacement impossible : &quot; + erreur.message()};</pre></td></tr>
 <tr class=''><td>183</td><td></td><td><pre>            }</pre></td></tr>
 <tr class='non'><td>184</td><td>0</td><td><pre>            fs::rename(fichier, sauvegarde);</pre></td></tr>
 <tr class='non'><td>185</td><td>0</td><td><pre>            fs::rename(temporaire, fichier, erreur);</pre></td></tr>
@@ -812,90 +813,90 @@
 <tr class='non'><td>198</td><td>0</td><td><pre>            std::error_code nettoyage;</pre></td></tr>
 <tr class='non'><td>199</td><td>0</td><td><pre>            fs::remove(sauvegarde, nettoyage);</pre></td></tr>
 <tr class=''><td>200</td><td></td><td><pre>        }</pre></td></tr>
-<tr class='ok'><td>201</td><td>4</td><td><pre>    }</pre></td></tr>
-<tr class='non'><td>202</td><td>0</td><td><pre>    catch (const std::exception&amp; erreur)</pre></td></tr>
+<tr class='ok'><td>201</td><td>5</td><td><pre>    }</pre></td></tr>
+<tr class='ok'><td>202</td><td>1</td><td><pre>    catch (const std::exception&amp; erreur)</pre></td></tr>
 <tr class=''><td>203</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='non'><td>204</td><td>0</td><td><pre>        std::error_code nettoyage;</pre></td></tr>
-<tr class='non'><td>205</td><td>0</td><td><pre>        fs::remove(temporaire, nettoyage);</pre></td></tr>
-<tr class='non'><td>206</td><td>0</td><td><pre>        fs::remove(dossier, nettoyage); // Ne supprime pas un dossier contenant la sauvegarde.</pre></td></tr>
-<tr class='non'><td>207</td><td>0</td><td><pre>        throw ErreurPlanification{&quot;Ecriture impossible pour &quot; + fichier.string() + &quot; : &quot; +</pre></td></tr>
-<tr class='non'><td>208</td><td>0</td><td><pre>                                  erreur.what()};</pre></td></tr>
-<tr class='non'><td>209</td><td>0</td><td><pre>    }</pre></td></tr>
+<tr class='ok'><td>204</td><td>1</td><td><pre>        std::error_code nettoyage;</pre></td></tr>
+<tr class='ok'><td>205</td><td>1</td><td><pre>        fs::remove(temporaire, nettoyage);</pre></td></tr>
+<tr class='ok'><td>206</td><td>1</td><td><pre>        fs::remove(dossier, nettoyage); // Ne supprime pas un dossier contenant la sauvegarde.</pre></td></tr>
+<tr class='ok'><td>207</td><td>2</td><td><pre>        throw ErreurPlanification{&quot;Ecriture impossible pour &quot; + fichier.string() + &quot; : &quot; +</pre></td></tr>
+<tr class='ok'><td>208</td><td>3</td><td><pre>                                  erreur.what()};</pre></td></tr>
+<tr class='ok'><td>209</td><td>1</td><td><pre>    }</pre></td></tr>
 <tr class='ok'><td>210</td><td>4</td><td><pre>    std::error_code nettoyage;</pre></td></tr>
 <tr class='ok'><td>211</td><td>4</td><td><pre>    fs::remove(dossier, nettoyage);</pre></td></tr>
-<tr class='ok'><td>212</td><td>4</td><td><pre>}</pre></td></tr>
+<tr class='ok'><td>212</td><td>10</td><td><pre>}</pre></td></tr>
 <tr class=''><td>213</td><td></td><td><pre></pre></td></tr>
 <tr class=''><td>214</td><td></td><td><pre>} // namespace</pre></td></tr>
 <tr class=''><td>215</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>216</td><td>4</td><td><pre>void sauvegarder(const Planning&amp; planning, const std::filesystem::path&amp; fichier)</pre></td></tr>
+<tr class='ok'><td>216</td><td>6</td><td><pre>void sauvegarder(const Planning&amp; planning, const std::filesystem::path&amp; fichier)</pre></td></tr>
 <tr class=''><td>217</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>218</td><td>4</td><td><pre>    std::ostringstream contenu;</pre></td></tr>
-<tr class='ok'><td>219</td><td>4</td><td><pre>    contenu &lt;&lt; &quot;UIN_EDT;1\n&quot;;</pre></td></tr>
-<tr class='ok'><td>220</td><td>9</td><td><pre>    for (const auto&amp; [code, salle] : planning.salles())</pre></td></tr>
+<tr class='ok'><td>218</td><td>6</td><td><pre>    std::ostringstream contenu;</pre></td></tr>
+<tr class='ok'><td>219</td><td>6</td><td><pre>    contenu &lt;&lt; &quot;UIN_EDT;1\n&quot;;</pre></td></tr>
+<tr class='ok'><td>220</td><td>15</td><td><pre>    for (const auto&amp; [code, salle] : planning.salles())</pre></td></tr>
 <tr class=''><td>221</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>222</td><td>10</td><td><pre>        contenu &lt;&lt; &quot;SALLE;&quot; &lt;&lt; champ(code) &lt;&lt; &#x27;;&#x27; &lt;&lt; champ(salle.batiment()) &lt;&lt; &#x27;;&#x27;</pre></td></tr>
-<tr class='ok'><td>223</td><td>5</td><td><pre>                &lt;&lt; salle.capacite();</pre></td></tr>
-<tr class='ok'><td>224</td><td>20</td><td><pre>        for (const auto e : {Equipement::videoprojecteur, Equipement::postes_informatiques,</pre></td></tr>
-<tr class='ok'><td>225</td><td>25</td><td><pre>                             Equipement::connexion_internet})</pre></td></tr>
+<tr class='ok'><td>222</td><td>18</td><td><pre>        contenu &lt;&lt; &quot;SALLE;&quot; &lt;&lt; champ(code) &lt;&lt; &#x27;;&#x27; &lt;&lt; champ(salle.batiment()) &lt;&lt; &#x27;;&#x27;</pre></td></tr>
+<tr class='ok'><td>223</td><td>9</td><td><pre>                &lt;&lt; salle.capacite();</pre></td></tr>
+<tr class='ok'><td>224</td><td>36</td><td><pre>        for (const auto e : {Equipement::videoprojecteur, Equipement::postes_informatiques,</pre></td></tr>
+<tr class='ok'><td>225</td><td>45</td><td><pre>                             Equipement::connexion_internet})</pre></td></tr>
 <tr class=''><td>226</td><td></td><td><pre>        {</pre></td></tr>
-<tr class='ok'><td>227</td><td>15</td><td><pre>            contenu &lt;&lt; &#x27;;&#x27; &lt;&lt; (salle.possede(e) ? 1 : 0);</pre></td></tr>
+<tr class='ok'><td>227</td><td>27</td><td><pre>            contenu &lt;&lt; &#x27;;&#x27; &lt;&lt; (salle.possede(e) ? 1 : 0);</pre></td></tr>
 <tr class=''><td>228</td><td></td><td><pre>        }</pre></td></tr>
-<tr class='ok'><td>229</td><td>5</td><td><pre>        contenu &lt;&lt; &#x27;;&#x27; &lt;&lt; (salle.type() == TypeSalle::amphitheatre ? &quot;amphi&quot; : &quot;salle&quot;) &lt;&lt; &#x27;\n&#x27;;</pre></td></tr>
+<tr class='ok'><td>229</td><td>9</td><td><pre>        contenu &lt;&lt; &#x27;;&#x27; &lt;&lt; (salle.type() == TypeSalle::amphitheatre ? &quot;amphi&quot; : &quot;salle&quot;) &lt;&lt; &#x27;\n&#x27;;</pre></td></tr>
 <tr class=''><td>230</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>231</td><td>7</td><td><pre>    for (const auto&amp; [code, ue] : planning.ues())</pre></td></tr>
-<tr class='ok'><td>232</td><td>5</td><td><pre>        contenu &lt;&lt; &quot;UE;&quot; &lt;&lt; champ(code) &lt;&lt; &#x27;;&#x27; &lt;&lt; champ(ue.intitule()) &lt;&lt; &#x27;\n&#x27;;</pre></td></tr>
-<tr class='ok'><td>233</td><td>8</td><td><pre>    for (const auto&amp; [code, prof] : planning.enseignants())</pre></td></tr>
-<tr class='ok'><td>234</td><td>5</td><td><pre>        contenu &lt;&lt; &quot;ENSEIGNANT;&quot; &lt;&lt; champ(code) &lt;&lt; &#x27;;&#x27; &lt;&lt; champ(prof.nom()) &lt;&lt; &#x27;\n&#x27;;</pre></td></tr>
-<tr class='ok'><td>235</td><td>8</td><td><pre>    for (const auto&amp; [code, groupe] : planning.groupes())</pre></td></tr>
-<tr class='ok'><td>236</td><td>5</td><td><pre>        contenu &lt;&lt; &quot;GROUPE;&quot; &lt;&lt; champ(code) &lt;&lt; &#x27;;&#x27; &lt;&lt; groupe.effectif() &lt;&lt; &#x27;\n&#x27;;</pre></td></tr>
-<tr class='ok'><td>237</td><td>8</td><td><pre>    for (const auto&amp; [code, seance] : planning.seances())</pre></td></tr>
+<tr class='ok'><td>231</td><td>11</td><td><pre>    for (const auto&amp; [code, ue] : planning.ues())</pre></td></tr>
+<tr class='ok'><td>232</td><td>7</td><td><pre>        contenu &lt;&lt; &quot;UE;&quot; &lt;&lt; champ(code) &lt;&lt; &#x27;;&#x27; &lt;&lt; champ(ue.intitule()) &lt;&lt; &#x27;\n&#x27;;</pre></td></tr>
+<tr class='ok'><td>233</td><td>14</td><td><pre>    for (const auto&amp; [code, prof] : planning.enseignants())</pre></td></tr>
+<tr class='ok'><td>234</td><td>9</td><td><pre>        contenu &lt;&lt; &quot;ENSEIGNANT;&quot; &lt;&lt; champ(code) &lt;&lt; &#x27;;&#x27; &lt;&lt; champ(prof.nom()) &lt;&lt; &#x27;\n&#x27;;</pre></td></tr>
+<tr class='ok'><td>235</td><td>18</td><td><pre>    for (const auto&amp; [code, groupe] : planning.groupes())</pre></td></tr>
+<tr class='ok'><td>236</td><td>13</td><td><pre>        contenu &lt;&lt; &quot;GROUPE;&quot; &lt;&lt; champ(code) &lt;&lt; &#x27;;&#x27; &lt;&lt; groupe.effectif() &lt;&lt; &#x27;\n&#x27;;</pre></td></tr>
+<tr class='ok'><td>237</td><td>14</td><td><pre>    for (const auto&amp; [code, seance] : planning.seances())</pre></td></tr>
 <tr class=''><td>238</td><td></td><td><pre>    {</pre></td></tr>
 <tr class=''><td>239</td><td></td><td><pre>        (void)code;</pre></td></tr>
-<tr class='ok'><td>240</td><td>5</td><td><pre>        contenu &lt;&lt; &quot;SEANCE;&quot;;</pre></td></tr>
-<tr class='ok'><td>241</td><td>5</td><td><pre>        ligneSeance(contenu, seance);</pre></td></tr>
+<tr class='ok'><td>240</td><td>9</td><td><pre>        contenu &lt;&lt; &quot;SEANCE;&quot;;</pre></td></tr>
+<tr class='ok'><td>241</td><td>9</td><td><pre>        ligneSeance(contenu, seance);</pre></td></tr>
 <tr class=''><td>242</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>243</td><td>3</td><td><pre>    ecrireFichier(fichier, contenu.str());</pre></td></tr>
-<tr class='ok'><td>244</td><td>4</td><td><pre>}</pre></td></tr>
+<tr class='ok'><td>243</td><td>7</td><td><pre>    ecrireFichier(fichier, contenu.str());</pre></td></tr>
+<tr class='ok'><td>244</td><td>6</td><td><pre>}</pre></td></tr>
 <tr class=''><td>245</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>246</td><td>15</td><td><pre>Planning charger(const std::filesystem::path&amp; fichier)</pre></td></tr>
+<tr class='ok'><td>246</td><td>23</td><td><pre>Planning charger(const std::filesystem::path&amp; fichier)</pre></td></tr>
 <tr class=''><td>247</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>248</td><td>15</td><td><pre>    std::ifstream entree{fichier, std::ios::binary};</pre></td></tr>
-<tr class='ok'><td>249</td><td>15</td><td><pre>    if (!entree)</pre></td></tr>
-<tr class='ok'><td>250</td><td>1</td><td><pre>        throw ErreurPlanification{&quot;Lecture impossible : &quot; + fichier.string()};</pre></td></tr>
-<tr class='ok'><td>251</td><td>14</td><td><pre>    Planning resultat;</pre></td></tr>
-<tr class='ok'><td>252</td><td>14</td><td><pre>    std::string ligne;</pre></td></tr>
-<tr class='ok'><td>253</td><td>14</td><td><pre>    std::size_t numero = 0;</pre></td></tr>
-<tr class='ok'><td>254</td><td>14</td><td><pre>    bool entete = false;</pre></td></tr>
-<tr class='ok'><td>255</td><td>59</td><td><pre>    while (std::getline(entree, ligne))</pre></td></tr>
+<tr class='ok'><td>248</td><td>23</td><td><pre>    std::ifstream entree{fichier, std::ios::binary};</pre></td></tr>
+<tr class='ok'><td>249</td><td>23</td><td><pre>    if (!entree)</pre></td></tr>
+<tr class='ok'><td>250</td><td>3</td><td><pre>        throw ErreurPlanification{&quot;Lecture impossible : &quot; + fichier.string()};</pre></td></tr>
+<tr class='ok'><td>251</td><td>20</td><td><pre>    Planning resultat;</pre></td></tr>
+<tr class='ok'><td>252</td><td>20</td><td><pre>    std::string ligne;</pre></td></tr>
+<tr class='ok'><td>253</td><td>20</td><td><pre>    std::size_t numero = 0;</pre></td></tr>
+<tr class='ok'><td>254</td><td>20</td><td><pre>    bool entete = false;</pre></td></tr>
+<tr class='ok'><td>255</td><td>74</td><td><pre>    while (std::getline(entree, ligne))</pre></td></tr>
 <tr class=''><td>256</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>257</td><td>55</td><td><pre>        ++numero;</pre></td></tr>
-<tr class='ok'><td>258</td><td>55</td><td><pre>        if (!ligne.empty() &amp;&amp; ligne.back() == &#x27;\r&#x27;)</pre></td></tr>
-<tr class='non'><td>259</td><td>0</td><td><pre>            ligne.pop_back();</pre></td></tr>
-<tr class='ok'><td>260</td><td>55</td><td><pre>        if (numero == 1 &amp;&amp; ligne.starts_with(&quot;\xEF\xBB\xBF&quot;))</pre></td></tr>
-<tr class='non'><td>261</td><td>0</td><td><pre>            ligne.erase(0, 3);</pre></td></tr>
+<tr class='ok'><td>257</td><td>68</td><td><pre>        ++numero;</pre></td></tr>
+<tr class='ok'><td>258</td><td>68</td><td><pre>        if (!ligne.empty() &amp;&amp; ligne.back() == &#x27;\r&#x27;)</pre></td></tr>
+<tr class='ok'><td>259</td><td>2</td><td><pre>            ligne.pop_back();</pre></td></tr>
+<tr class='ok'><td>260</td><td>68</td><td><pre>        if (numero == 1 &amp;&amp; ligne.starts_with(&quot;\xEF\xBB\xBF&quot;))</pre></td></tr>
+<tr class='ok'><td>261</td><td>1</td><td><pre>            ligne.erase(0, 3);</pre></td></tr>
 <tr class=''><td>262</td><td></td><td><pre>        try</pre></td></tr>
 <tr class=''><td>263</td><td></td><td><pre>        {</pre></td></tr>
-<tr class='ok'><td>264</td><td>55</td><td><pre>            if (!entete)</pre></td></tr>
+<tr class='ok'><td>264</td><td>68</td><td><pre>            if (!entete)</pre></td></tr>
 <tr class=''><td>265</td><td></td><td><pre>            {</pre></td></tr>
-<tr class='ok'><td>266</td><td>14</td><td><pre>                if (ligne != &quot;UIN_EDT;1&quot;)</pre></td></tr>
+<tr class='ok'><td>266</td><td>19</td><td><pre>                if (ligne != &quot;UIN_EDT;1&quot;)</pre></td></tr>
 <tr class='ok'><td>267</td><td>1</td><td><pre>                    throw ErreurPlanification{&quot;Version CSV inconnue.&quot;};</pre></td></tr>
-<tr class='ok'><td>268</td><td>13</td><td><pre>                entete = true;</pre></td></tr>
-<tr class='ok'><td>269</td><td>13</td><td><pre>                continue;</pre></td></tr>
+<tr class='ok'><td>268</td><td>18</td><td><pre>                entete = true;</pre></td></tr>
+<tr class='ok'><td>269</td><td>18</td><td><pre>                continue;</pre></td></tr>
 <tr class=''><td>270</td><td></td><td><pre>            }</pre></td></tr>
-<tr class='ok'><td>271</td><td>41</td><td><pre>            const auto c = lireChamps(ligne);</pre></td></tr>
-<tr class='ok'><td>272</td><td>40</td><td><pre>            if (c[0] == &quot;SALLE&quot; &amp;&amp; (c.size() == 7 || c.size() == 8))</pre></td></tr>
+<tr class='ok'><td>271</td><td>49</td><td><pre>            const auto c = lireChamps(ligne);</pre></td></tr>
+<tr class='ok'><td>272</td><td>47</td><td><pre>            if (c[0] == &quot;SALLE&quot; &amp;&amp; (c.size() == 7 || c.size() == 8))</pre></td></tr>
 <tr class=''><td>273</td><td></td><td><pre>            {</pre></td></tr>
-<tr class='ok'><td>274</td><td>11</td><td><pre>                TypeSalle type = TypeSalle::salle;</pre></td></tr>
-<tr class='ok'><td>275</td><td>11</td><td><pre>                if (c.size() == 8)</pre></td></tr>
+<tr class='ok'><td>274</td><td>12</td><td><pre>                TypeSalle type = TypeSalle::salle;</pre></td></tr>
+<tr class='ok'><td>275</td><td>12</td><td><pre>                if (c.size() == 8)</pre></td></tr>
 <tr class=''><td>276</td><td></td><td><pre>                {</pre></td></tr>
 <tr class='ok'><td>277</td><td>10</td><td><pre>                    if (c[7] == &quot;amphi&quot;)</pre></td></tr>
 <tr class='ok'><td>278</td><td>4</td><td><pre>                        type = TypeSalle::amphitheatre;</pre></td></tr>
 <tr class='ok'><td>279</td><td>6</td><td><pre>                    else if (c[7] != &quot;salle&quot;)</pre></td></tr>
 <tr class='ok'><td>280</td><td>1</td><td><pre>                        throw ErreurPlanification{&quot;Type de salle inconnu.&quot;};</pre></td></tr>
 <tr class=''><td>281</td><td></td><td><pre>                }</pre></td></tr>
-<tr class='ok'><td>282</td><td>10</td><td><pre>                const int capacite = nombre(c[3]);</pre></td></tr>
-<tr class='ok'><td>283</td><td>10</td><td><pre>                if (capacite &lt;= 0)</pre></td></tr>
-<tr class='non'><td>284</td><td>0</td><td><pre>                    throw ErreurPlanification{&quot;Capacite invalide.&quot;};</pre></td></tr>
+<tr class='ok'><td>282</td><td>11</td><td><pre>                const int capacite = nombre(c[3]);</pre></td></tr>
+<tr class='ok'><td>283</td><td>11</td><td><pre>                if (capacite &lt;= 0)</pre></td></tr>
+<tr class='ok'><td>284</td><td>1</td><td><pre>                    throw ErreurPlanification{&quot;Capacite invalide.&quot;};</pre></td></tr>
 <tr class='ok'><td>285</td><td>10</td><td><pre>                std::set&lt;Equipement&gt; equipements;</pre></td></tr>
 <tr class='ok'><td>286</td><td>10</td><td><pre>                if (lireBooleen(c[4]))</pre></td></tr>
 <tr class='ok'><td>287</td><td>1</td><td><pre>                    equipements.insert(Equipement::videoprojecteur);</pre></td></tr>
@@ -906,47 +907,47 @@
 <tr class='ok'><td>292</td><td>7</td><td><pre>                resultat.ajouterSalle(</pre></td></tr>
 <tr class='ok'><td>293</td><td>22</td><td><pre>                    Salle{c[1], c[2], static_cast&lt;std::size_t&gt;(capacite), equipements, type});</pre></td></tr>
 <tr class='ok'><td>294</td><td>10</td><td><pre>            }</pre></td></tr>
-<tr class='ok'><td>295</td><td>29</td><td><pre>            else if (c[0] == &quot;UE&quot; &amp;&amp; c.size() == 3)</pre></td></tr>
+<tr class='ok'><td>295</td><td>35</td><td><pre>            else if (c[0] == &quot;UE&quot; &amp;&amp; c.size() == 3)</pre></td></tr>
 <tr class=''><td>296</td><td></td><td><pre>            {</pre></td></tr>
-<tr class='ok'><td>297</td><td>4</td><td><pre>                resultat.ajouterUE(UniteEnseignement{c[1], c[2]});</pre></td></tr>
+<tr class='ok'><td>297</td><td>5</td><td><pre>                resultat.ajouterUE(UniteEnseignement{c[1], c[2]});</pre></td></tr>
 <tr class=''><td>298</td><td></td><td><pre>            }</pre></td></tr>
-<tr class='ok'><td>299</td><td>25</td><td><pre>            else if (c[0] == &quot;ENSEIGNANT&quot; &amp;&amp; c.size() == 3)</pre></td></tr>
+<tr class='ok'><td>299</td><td>30</td><td><pre>            else if (c[0] == &quot;ENSEIGNANT&quot; &amp;&amp; c.size() == 3)</pre></td></tr>
 <tr class=''><td>300</td><td></td><td><pre>            {</pre></td></tr>
 <tr class='ok'><td>301</td><td>7</td><td><pre>                resultat.ajouterEnseignant(Enseignant{c[1], c[2]});</pre></td></tr>
 <tr class=''><td>302</td><td></td><td><pre>            }</pre></td></tr>
-<tr class='ok'><td>303</td><td>18</td><td><pre>            else if (c[0] == &quot;GROUPE&quot; &amp;&amp; c.size() == 3)</pre></td></tr>
+<tr class='ok'><td>303</td><td>23</td><td><pre>            else if (c[0] == &quot;GROUPE&quot; &amp;&amp; c.size() == 3)</pre></td></tr>
 <tr class=''><td>304</td><td></td><td><pre>            {</pre></td></tr>
-<tr class='ok'><td>305</td><td>9</td><td><pre>                const int effectif = nombre(c[2]);</pre></td></tr>
-<tr class='ok'><td>306</td><td>8</td><td><pre>                if (effectif &lt;= 0)</pre></td></tr>
-<tr class='ok'><td>307</td><td>1</td><td><pre>                    throw ErreurPlanification{&quot;Effectif invalide.&quot;};</pre></td></tr>
-<tr class='ok'><td>308</td><td>7</td><td><pre>                resultat.ajouterGroupe(Groupe{c[1], static_cast&lt;std::size_t&gt;(effectif)});</pre></td></tr>
+<tr class='ok'><td>305</td><td>13</td><td><pre>                const int effectif = nombre(c[2]);</pre></td></tr>
+<tr class='ok'><td>306</td><td>12</td><td><pre>                if (effectif &lt;= 0)</pre></td></tr>
+<tr class='ok'><td>307</td><td>2</td><td><pre>                    throw ErreurPlanification{&quot;Effectif invalide.&quot;};</pre></td></tr>
+<tr class='ok'><td>308</td><td>10</td><td><pre>                resultat.ajouterGroupe(Groupe{c[1], static_cast&lt;std::size_t&gt;(effectif)});</pre></td></tr>
 <tr class=''><td>309</td><td></td><td><pre>            }</pre></td></tr>
-<tr class='ok'><td>310</td><td>9</td><td><pre>            else if (c[0] == &quot;SEANCE&quot; &amp;&amp; c.size() == 10)</pre></td></tr>
+<tr class='ok'><td>310</td><td>10</td><td><pre>            else if (c[0] == &quot;SEANCE&quot; &amp;&amp; c.size() == 10)</pre></td></tr>
 <tr class=''><td>311</td><td></td><td><pre>            {</pre></td></tr>
-<tr class='ok'><td>312</td><td>46</td><td><pre>                resultat.planifier(Seance{c[1], c[2], c[3], c[4], c[5],</pre></td></tr>
-<tr class='ok'><td>313</td><td>24</td><td><pre>                                          Creneau{nombre(c[6]), nombre(c[7]), nombre(c[8])},</pre></td></tr>
-<tr class='ok'><td>314</td><td>8</td><td><pre>                                          lireType(c[9])});</pre></td></tr>
+<tr class='ok'><td>312</td><td>56</td><td><pre>                resultat.planifier(Seance{c[1], c[2], c[3], c[4], c[5],</pre></td></tr>
+<tr class='ok'><td>313</td><td>27</td><td><pre>                                          Creneau{nombre(c[6]), nombre(c[7]), nombre(c[8])},</pre></td></tr>
+<tr class='ok'><td>314</td><td>9</td><td><pre>                                          lireType(c[9])});</pre></td></tr>
 <tr class=''><td>315</td><td></td><td><pre>            }</pre></td></tr>
 <tr class=''><td>316</td><td></td><td><pre>            else</pre></td></tr>
 <tr class=''><td>317</td><td></td><td><pre>            {</pre></td></tr>
 <tr class='ok'><td>318</td><td>1</td><td><pre>                throw ErreurPlanification{&quot;Type de ligne ou nombre de champs invalide.&quot;};</pre></td></tr>
 <tr class=''><td>319</td><td></td><td><pre>            }</pre></td></tr>
-<tr class='ok'><td>320</td><td>40</td><td><pre>        }</pre></td></tr>
-<tr class='ok'><td>321</td><td>10</td><td><pre>        catch (const std::exception&amp; erreur)</pre></td></tr>
+<tr class='ok'><td>320</td><td>47</td><td><pre>        }</pre></td></tr>
+<tr class='ok'><td>321</td><td>14</td><td><pre>        catch (const std::exception&amp; erreur)</pre></td></tr>
 <tr class=''><td>322</td><td></td><td><pre>        {</pre></td></tr>
-<tr class='ok'><td>323</td><td>20</td><td><pre>            throw ErreurPlanification{fichier.string() + &quot; ligne &quot; + std::to_string(numero) +</pre></td></tr>
-<tr class='ok'><td>324</td><td>30</td><td><pre>                                      &quot; : &quot; + erreur.what()};</pre></td></tr>
-<tr class='ok'><td>325</td><td>10</td><td><pre>        }</pre></td></tr>
+<tr class='ok'><td>323</td><td>28</td><td><pre>            throw ErreurPlanification{fichier.string() + &quot; ligne &quot; + std::to_string(numero) +</pre></td></tr>
+<tr class='ok'><td>324</td><td>42</td><td><pre>                                      &quot; : &quot; + erreur.what()};</pre></td></tr>
+<tr class='ok'><td>325</td><td>14</td><td><pre>        }</pre></td></tr>
 <tr class=''><td>326</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>327</td><td>4</td><td><pre>    if (!entree.eof() || !entete)</pre></td></tr>
-<tr class='non'><td>328</td><td>0</td><td><pre>        throw ErreurPlanification{&quot;Fichier vide ou lecture impossible : &quot; + fichier.string()};</pre></td></tr>
-<tr class='ok'><td>329</td><td>4</td><td><pre>    return resultat;</pre></td></tr>
-<tr class='ok'><td>330</td><td>35</td><td><pre>}</pre></td></tr>
+<tr class='ok'><td>327</td><td>6</td><td><pre>    if (!entree.eof() || !entete)</pre></td></tr>
+<tr class='ok'><td>328</td><td>1</td><td><pre>        throw ErreurPlanification{&quot;Fichier vide ou lecture impossible : &quot; + fichier.string()};</pre></td></tr>
+<tr class='ok'><td>329</td><td>5</td><td><pre>    return resultat;</pre></td></tr>
+<tr class='ok'><td>330</td><td>53</td><td><pre>}</pre></td></tr>
 <tr class=''><td>331</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>332</td><td>1</td><td><pre>void exporterEmploiDuTemps(const Planning&amp; planning, VuePlanning vue, const std::string&amp; code,</pre></td></tr>
+<tr class='ok'><td>332</td><td>3</td><td><pre>void exporterEmploiDuTemps(const Planning&amp; planning, VuePlanning vue, const std::string&amp; code,</pre></td></tr>
 <tr class=''><td>333</td><td></td><td><pre>                           const std::filesystem::path&amp; fichier)</pre></td></tr>
 <tr class=''><td>334</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>335</td><td>1</td><td><pre>    const auto seances = planning.emploiDuTemps(vue, code);</pre></td></tr>
+<tr class='ok'><td>335</td><td>3</td><td><pre>    const auto seances = planning.emploiDuTemps(vue, code);</pre></td></tr>
 <tr class='ok'><td>336</td><td>1</td><td><pre>    std::ostringstream contenu;</pre></td></tr>
 <tr class=''><td>337</td><td></td><td><pre>    contenu &lt;&lt; &quot;\xEF\xBB\xBFSeance;UE;Enseignant;Groupe;Salle;Jour;Debut (minutes);Fin &quot;</pre></td></tr>
 <tr class='ok'><td>338</td><td>1</td><td><pre>               &quot;(minutes);Type\n&quot;;</pre></td></tr>
@@ -957,7 +958,7 @@
 <tr class=''><td>343</td><td></td><td><pre></pre></td></tr>
 <tr class=''><td>344</td><td></td><td><pre>} // namespace uin::edt</pre></td></tr>
 </table></details>
-<details><summary>src/planning.cpp — 70/75 (93.3 %)</summary><table><tr><th>Ligne</th><th>Passages</th><th>Source</th></tr>
+<details><summary>src/planning.cpp — 74/75 (98.7 %)</summary><table><tr><th>Ligne</th><th>Passages</th><th>Source</th></tr>
 <tr class=''><td>1</td><td></td><td><pre>#include &quot;uincampus/edt/planning.hpp&quot;</pre></td></tr>
 <tr class=''><td>2</td><td></td><td><pre></pre></td></tr>
 <tr class=''><td>3</td><td></td><td><pre>#include &lt;algorithm&gt;</pre></td></tr>
@@ -969,95 +970,95 @@
 <tr class=''><td>9</td><td></td><td><pre>namespace</pre></td></tr>
 <tr class=''><td>10</td><td></td><td><pre>{</pre></td></tr>
 <tr class=''><td>11</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>12</td><td>69</td><td><pre>void verifierCode(const std::string&amp; code)</pre></td></tr>
+<tr class='ok'><td>12</td><td>92</td><td><pre>void verifierCode(const std::string&amp; code)</pre></td></tr>
 <tr class=''><td>13</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>14</td><td>69</td><td><pre>    if (code.empty() || code.find_first_of(&quot;\r\n&quot;) != std::string::npos)</pre></td></tr>
+<tr class='ok'><td>14</td><td>92</td><td><pre>    if (code.empty() || code.find_first_of(&quot;\r\n&quot;) != std::string::npos)</pre></td></tr>
 <tr class=''><td>15</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='non'><td>16</td><td>0</td><td><pre>        throw ErreurPlanification{&quot;Identifiant vide ou invalide.&quot;};</pre></td></tr>
+<tr class='ok'><td>16</td><td>1</td><td><pre>        throw ErreurPlanification{&quot;Identifiant vide ou invalide.&quot;};</pre></td></tr>
 <tr class=''><td>17</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>18</td><td>69</td><td><pre>}</pre></td></tr>
+<tr class='ok'><td>18</td><td>91</td><td><pre>}</pre></td></tr>
 <tr class=''><td>19</td><td></td><td><pre></pre></td></tr>
 <tr class=''><td>20</td><td></td><td><pre>template &lt;class Collection, class Element&gt;</pre></td></tr>
-<tr class='ok'><td>21</td><td>53</td><td><pre>void ajouterUnique(Collection&amp; collection, std::string code, Element element)</pre></td></tr>
+<tr class='ok'><td>21</td><td>70</td><td><pre>void ajouterUnique(Collection&amp; collection, std::string code, Element element)</pre></td></tr>
 <tr class=''><td>22</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>23</td><td>53</td><td><pre>    verifierCode(code);</pre></td></tr>
-<tr class='ok'><td>24</td><td>53</td><td><pre>    if (!collection.emplace(code, std::move(element)).second)</pre></td></tr>
+<tr class='ok'><td>23</td><td>70</td><td><pre>    verifierCode(code);</pre></td></tr>
+<tr class='ok'><td>24</td><td>69</td><td><pre>    if (!collection.emplace(code, std::move(element)).second)</pre></td></tr>
 <tr class=''><td>25</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='non'><td>26</td><td>0</td><td><pre>        throw ErreurPlanification{&quot;Identifiant deja utilise : &quot; + code};</pre></td></tr>
+<tr class='ok'><td>26</td><td>2</td><td><pre>        throw ErreurPlanification{&quot;Identifiant deja utilise : &quot; + code};</pre></td></tr>
 <tr class=''><td>27</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>28</td><td>53</td><td><pre>}</pre></td></tr>
+<tr class='ok'><td>28</td><td>67</td><td><pre>}</pre></td></tr>
 <tr class=''><td>29</td><td></td><td><pre></pre></td></tr>
 <tr class=''><td>30</td><td></td><td><pre>} // namespace</pre></td></tr>
 <tr class=''><td>31</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>32</td><td>17</td><td><pre>Creneau::Creneau(int jour, int debut, int fin) : jour_{jour}, debut_{debut}, fin_{fin}</pre></td></tr>
+<tr class='ok'><td>32</td><td>29</td><td><pre>Creneau::Creneau(int jour, int debut, int fin) : jour_{jour}, debut_{debut}, fin_{fin}</pre></td></tr>
 <tr class=''><td>33</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>34</td><td>17</td><td><pre>    if (jour &lt; 1 || jour &gt; 7 || debut &lt; 0 || fin &gt; 1440 || debut &gt;= fin)</pre></td></tr>
+<tr class='ok'><td>34</td><td>29</td><td><pre>    if (jour &lt; 1 || jour &gt; 7 || debut &lt; 0 || fin &gt; 1440 || debut &gt;= fin)</pre></td></tr>
 <tr class=''><td>35</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>36</td><td>1</td><td><pre>        throw ErreurPlanification{&quot;Creneau invalide : jour 1 a 7 et debut &lt; fin dans la journee.&quot;};</pre></td></tr>
+<tr class='ok'><td>36</td><td>6</td><td><pre>        throw ErreurPlanification{&quot;Creneau invalide : jour 1 a 7 et debut &lt; fin dans la journee.&quot;};</pre></td></tr>
 <tr class=''><td>37</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>38</td><td>16</td><td><pre>}</pre></td></tr>
+<tr class='ok'><td>38</td><td>23</td><td><pre>}</pre></td></tr>
 <tr class=''><td>39</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>40</td><td>7</td><td><pre>bool Creneau::chevauche(const Creneau&amp; autre) const noexcept</pre></td></tr>
+<tr class='ok'><td>40</td><td>10</td><td><pre>bool Creneau::chevauche(const Creneau&amp; autre) const noexcept</pre></td></tr>
 <tr class=''><td>41</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>42</td><td>7</td><td><pre>    return jour_ == autre.jour_ &amp;&amp; debut_ &lt; autre.fin_ &amp;&amp; autre.debut_ &lt; fin_;</pre></td></tr>
+<tr class='ok'><td>42</td><td>10</td><td><pre>    return jour_ == autre.jour_ &amp;&amp; debut_ &lt; autre.fin_ &amp;&amp; autre.debut_ &lt; fin_;</pre></td></tr>
 <tr class=''><td>43</td><td></td><td><pre>}</pre></td></tr>
 <tr class=''><td>44</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>45</td><td>12</td><td><pre>void Planning::ajouterSalle(Salle salle)</pre></td></tr>
+<tr class='ok'><td>45</td><td>14</td><td><pre>void Planning::ajouterSalle(Salle salle)</pre></td></tr>
 <tr class=''><td>46</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>47</td><td>12</td><td><pre>    const auto code = salle.code();</pre></td></tr>
-<tr class='ok'><td>48</td><td>12</td><td><pre>    ajouterUnique(salles_, code, std::move(salle));</pre></td></tr>
-<tr class='ok'><td>49</td><td>12</td><td><pre>}</pre></td></tr>
+<tr class='ok'><td>47</td><td>14</td><td><pre>    const auto code = salle.code();</pre></td></tr>
+<tr class='ok'><td>48</td><td>14</td><td><pre>    ajouterUnique(salles_, code, std::move(salle));</pre></td></tr>
+<tr class='ok'><td>49</td><td>14</td><td><pre>}</pre></td></tr>
 <tr class=''><td>50</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>51</td><td>8</td><td><pre>void Planning::ajouterUE(UniteEnseignement ue)</pre></td></tr>
+<tr class='ok'><td>51</td><td>12</td><td><pre>void Planning::ajouterUE(UniteEnseignement ue)</pre></td></tr>
 <tr class=''><td>52</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>53</td><td>8</td><td><pre>    const auto code = ue.code();</pre></td></tr>
-<tr class='ok'><td>54</td><td>8</td><td><pre>    ajouterUnique(ues_, code, std::move(ue));</pre></td></tr>
-<tr class='ok'><td>55</td><td>8</td><td><pre>}</pre></td></tr>
+<tr class='ok'><td>53</td><td>12</td><td><pre>    const auto code = ue.code();</pre></td></tr>
+<tr class='ok'><td>54</td><td>14</td><td><pre>    ajouterUnique(ues_, code, std::move(ue));</pre></td></tr>
+<tr class='ok'><td>55</td><td>12</td><td><pre>}</pre></td></tr>
 <tr class=''><td>56</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>57</td><td>11</td><td><pre>void Planning::ajouterEnseignant(Enseignant enseignant)</pre></td></tr>
+<tr class='ok'><td>57</td><td>13</td><td><pre>void Planning::ajouterEnseignant(Enseignant enseignant)</pre></td></tr>
 <tr class=''><td>58</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>59</td><td>11</td><td><pre>    const auto code = enseignant.identifiant();</pre></td></tr>
-<tr class='ok'><td>60</td><td>11</td><td><pre>    ajouterUnique(enseignants_, code, std::move(enseignant));</pre></td></tr>
-<tr class='ok'><td>61</td><td>11</td><td><pre>}</pre></td></tr>
+<tr class='ok'><td>59</td><td>13</td><td><pre>    const auto code = enseignant.identifiant();</pre></td></tr>
+<tr class='ok'><td>60</td><td>13</td><td><pre>    ajouterUnique(enseignants_, code, std::move(enseignant));</pre></td></tr>
+<tr class='ok'><td>61</td><td>13</td><td><pre>}</pre></td></tr>
 <tr class=''><td>62</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>63</td><td>11</td><td><pre>void Planning::ajouterGroupe(Groupe groupe)</pre></td></tr>
+<tr class='ok'><td>63</td><td>18</td><td><pre>void Planning::ajouterGroupe(Groupe groupe)</pre></td></tr>
 <tr class=''><td>64</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>65</td><td>11</td><td><pre>    const auto code = groupe.code();</pre></td></tr>
-<tr class='ok'><td>66</td><td>11</td><td><pre>    ajouterUnique(groupes_, code, std::move(groupe));</pre></td></tr>
-<tr class='ok'><td>67</td><td>11</td><td><pre>}</pre></td></tr>
+<tr class='ok'><td>65</td><td>18</td><td><pre>    const auto code = groupe.code();</pre></td></tr>
+<tr class='ok'><td>66</td><td>20</td><td><pre>    ajouterUnique(groupes_, code, std::move(groupe));</pre></td></tr>
+<tr class='ok'><td>67</td><td>18</td><td><pre>}</pre></td></tr>
 <tr class=''><td>68</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>69</td><td>16</td><td><pre>void Planning::planifier(Seance seance)</pre></td></tr>
+<tr class='ok'><td>69</td><td>22</td><td><pre>void Planning::planifier(Seance seance)</pre></td></tr>
 <tr class=''><td>70</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>71</td><td>16</td><td><pre>    verifierCode(seance.code);</pre></td></tr>
-<tr class='ok'><td>72</td><td>31</td><td><pre>    if (!ues_.contains(seance.ue) || !enseignants_.contains(seance.enseignant) ||</pre></td></tr>
-<tr class='ok'><td>73</td><td>31</td><td><pre>        !groupes_.contains(seance.groupe) || !salles_.contains(seance.salle))</pre></td></tr>
+<tr class='ok'><td>71</td><td>22</td><td><pre>    verifierCode(seance.code);</pre></td></tr>
+<tr class='ok'><td>72</td><td>43</td><td><pre>    if (!ues_.contains(seance.ue) || !enseignants_.contains(seance.enseignant) ||</pre></td></tr>
+<tr class='ok'><td>73</td><td>43</td><td><pre>        !groupes_.contains(seance.groupe) || !salles_.contains(seance.salle))</pre></td></tr>
 <tr class=''><td>74</td><td></td><td><pre>    {</pre></td></tr>
 <tr class='ok'><td>75</td><td>1</td><td><pre>        throw ErreurPlanification{&quot;UE, enseignant, groupe ou salle inconnu.&quot;};</pre></td></tr>
 <tr class=''><td>76</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>77</td><td>15</td><td><pre>    const auto&amp; salle = salles_.at(seance.salle);</pre></td></tr>
-<tr class='ok'><td>78</td><td>15</td><td><pre>    if (!salle.peutAccueillir(groupes_.at(seance.groupe).effectif()))</pre></td></tr>
+<tr class='ok'><td>77</td><td>21</td><td><pre>    const auto&amp; salle = salles_.at(seance.salle);</pre></td></tr>
+<tr class='ok'><td>78</td><td>21</td><td><pre>    if (!salle.peutAccueillir(groupes_.at(seance.groupe).effectif()))</pre></td></tr>
 <tr class=''><td>79</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='non'><td>80</td><td>0</td><td><pre>        throw ErreurPlanification{&quot;Capacite de la salle insuffisante.&quot;};</pre></td></tr>
+<tr class='ok'><td>80</td><td>2</td><td><pre>        throw ErreurPlanification{&quot;Capacite de la salle insuffisante.&quot;};</pre></td></tr>
 <tr class=''><td>81</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>82</td><td>22</td><td><pre>    if (seance.type == TypeSeance::tp_informatique &amp;&amp;</pre></td></tr>
+<tr class='ok'><td>82</td><td>26</td><td><pre>    if (seance.type == TypeSeance::tp_informatique &amp;&amp;</pre></td></tr>
 <tr class='ok'><td>83</td><td>7</td><td><pre>        !salle.possede(Equipement::postes_informatiques))</pre></td></tr>
 <tr class=''><td>84</td><td></td><td><pre>    {</pre></td></tr>
 <tr class='ok'><td>85</td><td>1</td><td><pre>        throw ErreurPlanification{&quot;La salle ne dispose pas de postes informatiques.&quot;};</pre></td></tr>
 <tr class=''><td>86</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>87</td><td>14</td><td><pre>    if (seance.type != TypeSeance::cours &amp;&amp; seance.type != TypeSeance::td &amp;&amp;</pre></td></tr>
-<tr class='ok'><td>88</td><td>6</td><td><pre>        seance.type != TypeSeance::tp_informatique)</pre></td></tr>
+<tr class='ok'><td>87</td><td>18</td><td><pre>    if (seance.type != TypeSeance::cours &amp;&amp; seance.type != TypeSeance::td &amp;&amp;</pre></td></tr>
+<tr class='ok'><td>88</td><td>7</td><td><pre>        seance.type != TypeSeance::tp_informatique)</pre></td></tr>
 <tr class=''><td>89</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='non'><td>90</td><td>0</td><td><pre>        throw ErreurPlanification{&quot;Type de seance invalide.&quot;};</pre></td></tr>
+<tr class='ok'><td>90</td><td>1</td><td><pre>        throw ErreurPlanification{&quot;Type de seance invalide.&quot;};</pre></td></tr>
 <tr class=''><td>91</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>92</td><td>18</td><td><pre>    for (const auto&amp; [code, existante] : seances_)</pre></td></tr>
+<tr class='ok'><td>92</td><td>23</td><td><pre>    for (const auto&amp; [code, existante] : seances_)</pre></td></tr>
 <tr class=''><td>93</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>94</td><td>7</td><td><pre>        if (!seance.creneau.chevauche(existante.creneau))</pre></td></tr>
+<tr class='ok'><td>94</td><td>10</td><td><pre>        if (!seance.creneau.chevauche(existante.creneau))</pre></td></tr>
 <tr class=''><td>95</td><td></td><td><pre>        {</pre></td></tr>
-<tr class='ok'><td>96</td><td>4</td><td><pre>            continue;</pre></td></tr>
+<tr class='ok'><td>96</td><td>6</td><td><pre>            continue;</pre></td></tr>
 <tr class=''><td>97</td><td></td><td><pre>        }</pre></td></tr>
-<tr class='ok'><td>98</td><td>3</td><td><pre>        if (seance.salle == existante.salle)</pre></td></tr>
+<tr class='ok'><td>98</td><td>4</td><td><pre>        if (seance.salle == existante.salle)</pre></td></tr>
 <tr class=''><td>99</td><td></td><td><pre>        {</pre></td></tr>
-<tr class='ok'><td>100</td><td>1</td><td><pre>            throw ErreurPlanification{&quot;Conflit de salle avec la seance &quot; + code};</pre></td></tr>
+<tr class='ok'><td>100</td><td>2</td><td><pre>            throw ErreurPlanification{&quot;Conflit de salle avec la seance &quot; + code};</pre></td></tr>
 <tr class=''><td>101</td><td></td><td><pre>        }</pre></td></tr>
 <tr class='ok'><td>102</td><td>2</td><td><pre>        if (seance.enseignant == existante.enseignant)</pre></td></tr>
 <tr class=''><td>103</td><td></td><td><pre>        {</pre></td></tr>
@@ -1068,18 +1069,18 @@
 <tr class='ok'><td>108</td><td>1</td><td><pre>            throw ErreurPlanification{&quot;Conflit de groupe avec la seance &quot; + code};</pre></td></tr>
 <tr class=''><td>109</td><td></td><td><pre>        }</pre></td></tr>
 <tr class=''><td>110</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>111</td><td>11</td><td><pre>    const auto code = seance.code;</pre></td></tr>
-<tr class='ok'><td>112</td><td>11</td><td><pre>    ajouterUnique(seances_, code, std::move(seance));</pre></td></tr>
-<tr class='ok'><td>113</td><td>11</td><td><pre>}</pre></td></tr>
+<tr class='ok'><td>111</td><td>13</td><td><pre>    const auto code = seance.code;</pre></td></tr>
+<tr class='ok'><td>112</td><td>15</td><td><pre>    ajouterUnique(seances_, code, std::move(seance));</pre></td></tr>
+<tr class='ok'><td>113</td><td>13</td><td><pre>}</pre></td></tr>
 <tr class=''><td>114</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>115</td><td>8</td><td><pre>std::vector&lt;Seance&gt; Planning::emploiDuTemps(VuePlanning vue, const std::string&amp; code) const</pre></td></tr>
+<tr class='ok'><td>115</td><td>10</td><td><pre>std::vector&lt;Seance&gt; Planning::emploiDuTemps(VuePlanning vue, const std::string&amp; code) const</pre></td></tr>
 <tr class=''><td>116</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>117</td><td>8</td><td><pre>    const bool connu = (vue == VuePlanning::groupe &amp;&amp; groupes_.contains(code)) ||</pre></td></tr>
-<tr class='ok'><td>118</td><td>19</td><td><pre>                       (vue == VuePlanning::enseignant &amp;&amp; enseignants_.contains(code)) ||</pre></td></tr>
+<tr class='ok'><td>117</td><td>10</td><td><pre>    const bool connu = (vue == VuePlanning::groupe &amp;&amp; groupes_.contains(code)) ||</pre></td></tr>
+<tr class='ok'><td>118</td><td>23</td><td><pre>                       (vue == VuePlanning::enseignant &amp;&amp; enseignants_.contains(code)) ||</pre></td></tr>
 <tr class='ok'><td>119</td><td>3</td><td><pre>                       (vue == VuePlanning::salle &amp;&amp; salles_.contains(code));</pre></td></tr>
-<tr class='ok'><td>120</td><td>8</td><td><pre>    if (!connu)</pre></td></tr>
+<tr class='ok'><td>120</td><td>10</td><td><pre>    if (!connu)</pre></td></tr>
 <tr class=''><td>121</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='ok'><td>122</td><td>1</td><td><pre>        throw ErreurPlanification{&quot;Ressource inconnue pour l&#x27;emploi du temps.&quot;};</pre></td></tr>
+<tr class='ok'><td>122</td><td>3</td><td><pre>        throw ErreurPlanification{&quot;Ressource inconnue pour l&#x27;emploi du temps.&quot;};</pre></td></tr>
 <tr class=''><td>123</td><td></td><td><pre>    }</pre></td></tr>
 <tr class='ok'><td>124</td><td>7</td><td><pre>    std::vector&lt;Seance&gt; resultat;</pre></td></tr>
 <tr class='ok'><td>125</td><td>17</td><td><pre>    for (const auto&amp; [id, seance] : seances_)</pre></td></tr>
@@ -1103,7 +1104,7 @@
 <tr class=''><td>143</td><td></td><td><pre></pre></td></tr>
 <tr class=''><td>144</td><td></td><td><pre>} // namespace uin::edt</pre></td></tr>
 </table></details>
-<details><summary>src/salle.cpp — 26/28 (92.9 %)</summary><table><tr><th>Ligne</th><th>Passages</th><th>Source</th></tr>
+<details><summary>src/salle.cpp — 28/28 (100.0 %)</summary><table><tr><th>Ligne</th><th>Passages</th><th>Source</th></tr>
 <tr class=''><td>1</td><td></td><td><pre>#include &quot;uincampus/edt/salle.hpp&quot;</pre></td></tr>
 <tr class=''><td>2</td><td></td><td><pre></pre></td></tr>
 <tr class=''><td>3</td><td></td><td><pre>#include &lt;ostream&gt;</pre></td></tr>
@@ -1113,38 +1114,38 @@
 <tr class=''><td>7</td><td></td><td><pre>namespace uin::edt</pre></td></tr>
 <tr class=''><td>8</td><td></td><td><pre>{</pre></td></tr>
 <tr class=''><td>9</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>10</td><td>21</td><td><pre>Salle::Salle(std::string code, std::string batiment, std::size_t capacite,</pre></td></tr>
+<tr class='ok'><td>10</td><td>25</td><td><pre>Salle::Salle(std::string code, std::string batiment, std::size_t capacite,</pre></td></tr>
 <tr class=''><td>11</td><td></td><td><pre>             std::set&lt;Equipement&gt; equipements, TypeSalle type)</pre></td></tr>
-<tr class='ok'><td>12</td><td>42</td><td><pre>    : code_{std::move(code)}, batiment_{std::move(batiment)}, capacite_{capacite},</pre></td></tr>
-<tr class='ok'><td>13</td><td>63</td><td><pre>      equipements_{std::move(equipements)}, type_{type}</pre></td></tr>
+<tr class='ok'><td>12</td><td>50</td><td><pre>    : code_{std::move(code)}, batiment_{std::move(batiment)}, capacite_{capacite},</pre></td></tr>
+<tr class='ok'><td>13</td><td>75</td><td><pre>      equipements_{std::move(equipements)}, type_{type}</pre></td></tr>
 <tr class=''><td>14</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>15</td><td>21</td><td><pre>    if (code_.empty())</pre></td></tr>
+<tr class='ok'><td>15</td><td>25</td><td><pre>    if (code_.empty())</pre></td></tr>
 <tr class=''><td>16</td><td></td><td><pre>    {</pre></td></tr>
 <tr class='ok'><td>17</td><td>1</td><td><pre>        throw std::invalid_argument{&quot;Le code de la salle ne peut pas etre vide.&quot;};</pre></td></tr>
 <tr class=''><td>18</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>19</td><td>20</td><td><pre>    if (batiment_.empty())</pre></td></tr>
+<tr class='ok'><td>19</td><td>24</td><td><pre>    if (batiment_.empty())</pre></td></tr>
 <tr class=''><td>20</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='non'><td>21</td><td>0</td><td><pre>        throw std::invalid_argument{&quot;Le batiment de la salle ne peut pas etre vide.&quot;};</pre></td></tr>
+<tr class='ok'><td>21</td><td>1</td><td><pre>        throw std::invalid_argument{&quot;Le batiment de la salle ne peut pas etre vide.&quot;};</pre></td></tr>
 <tr class=''><td>22</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>23</td><td>20</td><td><pre>    if (type_ != TypeSalle::salle &amp;&amp; type_ != TypeSalle::amphitheatre)</pre></td></tr>
+<tr class='ok'><td>23</td><td>23</td><td><pre>    if (type_ != TypeSalle::salle &amp;&amp; type_ != TypeSalle::amphitheatre)</pre></td></tr>
 <tr class=''><td>24</td><td></td><td><pre>    {</pre></td></tr>
-<tr class='non'><td>25</td><td>0</td><td><pre>        throw std::invalid_argument{&quot;Type de salle invalide.&quot;};</pre></td></tr>
+<tr class='ok'><td>25</td><td>1</td><td><pre>        throw std::invalid_argument{&quot;Type de salle invalide.&quot;};</pre></td></tr>
 <tr class=''><td>26</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>27</td><td>20</td><td><pre>    if (capacite_ == 0 || capacite_ &gt; capaciteMax(type_))</pre></td></tr>
+<tr class='ok'><td>27</td><td>22</td><td><pre>    if (capacite_ == 0 || capacite_ &gt; capaciteMax(type_))</pre></td></tr>
 <tr class=''><td>28</td><td></td><td><pre>    {</pre></td></tr>
 <tr class='ok'><td>29</td><td>5</td><td><pre>        throw std::invalid_argument{&quot;Capacite attendue entre 1 et &quot; +</pre></td></tr>
 <tr class='ok'><td>30</td><td>10</td><td><pre>                                    std::to_string(capaciteMax(type_)) + &quot;.&quot;};</pre></td></tr>
 <tr class=''><td>31</td><td></td><td><pre>    }</pre></td></tr>
-<tr class='ok'><td>32</td><td>39</td><td><pre>}</pre></td></tr>
+<tr class='ok'><td>32</td><td>49</td><td><pre>}</pre></td></tr>
 <tr class=''><td>33</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>34</td><td>17</td><td><pre>bool Salle::peutAccueillir(std::size_t effectif) const noexcept</pre></td></tr>
+<tr class='ok'><td>34</td><td>23</td><td><pre>bool Salle::peutAccueillir(std::size_t effectif) const noexcept</pre></td></tr>
 <tr class=''><td>35</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>36</td><td>17</td><td><pre>    return effectif &lt;= capacite_;</pre></td></tr>
+<tr class='ok'><td>36</td><td>23</td><td><pre>    return effectif &lt;= capacite_;</pre></td></tr>
 <tr class=''><td>37</td><td></td><td><pre>}</pre></td></tr>
 <tr class=''><td>38</td><td></td><td><pre></pre></td></tr>
-<tr class='ok'><td>39</td><td>26</td><td><pre>bool Salle::possede(Equipement equipement) const</pre></td></tr>
+<tr class='ok'><td>39</td><td>38</td><td><pre>bool Salle::possede(Equipement equipement) const</pre></td></tr>
 <tr class=''><td>40</td><td></td><td><pre>{</pre></td></tr>
-<tr class='ok'><td>41</td><td>26</td><td><pre>    return equipements_.contains(equipement);</pre></td></tr>
+<tr class='ok'><td>41</td><td>38</td><td><pre>    return equipements_.contains(equipement);</pre></td></tr>
 <tr class=''><td>42</td><td></td><td><pre>}</pre></td></tr>
 <tr class=''><td>43</td><td></td><td><pre></pre></td></tr>
 <tr class='ok'><td>44</td><td>2</td><td><pre>bool Salle::possedeTous(const std::set&lt;Equipement&gt;&amp; requis) const</pre></td></tr>

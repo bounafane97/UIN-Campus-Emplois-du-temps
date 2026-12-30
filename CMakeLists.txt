@@ -52,6 +52,9 @@ add_test(NAME parcours_menu
     COMMAND "${CMAKE_COMMAND}" "-DPROGRAMME=$<TARGET_FILE:uin-emplois>"
     "-DSOURCE=${CMAKE_CURRENT_SOURCE_DIR}" "-DDOSSIER=${CMAKE_CURRENT_BINARY_DIR}"
     -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/parcours_menu.cmake")
+add_test(NAME erreurs_menu
+    COMMAND "${CMAKE_COMMAND}" "-DPROGRAMME=$<TARGET_FILE:uin-emplois>"
+    "-DSOURCE=${CMAKE_CURRENT_SOURCE_DIR}" -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/erreurs_menu.cmake")
 
 # La mise en forme reste une action explicite et ne modifie pas la compilation.
 find_program(CLANG_FORMAT_EXECUTABLE NAMES clang-format)
