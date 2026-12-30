@@ -1,3 +1,7 @@
+// ============================================================
+// include/uincampus/edt/persistance.hpp
+// Déclarations des fonctions de lecture et d’écriture CSV.
+// ============================================================
 #pragma once
 
 #include "uincampus/edt/planning.hpp"

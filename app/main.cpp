@@ -1,3 +1,7 @@
+// ============================================================
+// app/main.cpp
+// Interface console : saisies, menu et options.
+// ============================================================
 #include "uincampus/edt/persistance.hpp"
 
 #include <charconv>
@@ -8,10 +12,12 @@
 namespace
 {
 
+// Signal de fin d’entrée.
 struct FinEntree
 {
 };
 
+// --- Lit une ligne au clavier ---
 std::string saisir(const std::string& question)
 {
     std::cout << question << " : " << std::flush;
@@ -21,6 +27,7 @@ std::string saisir(const std::string& question)
     return valeur;
 }
 
+// --- Redemande tant que le texte est vide ou invalide ---
 std::string saisirChamp(const std::string& question)
 {
     for (;;)
@@ -45,6 +52,7 @@ std::string saisirChamp(const std::string& question)
     }
 }
 
+// --- Exige un code déjà enregistré ---
 template <class Collection>
 std::string saisirExistant(const std::string& question, const Collection& collection)
 {
@@ -59,6 +67,7 @@ std::string saisirExistant(const std::string& question, const Collection& collec
     }
 }
 
+// --- Exige un code encore libre ---
 template <class Collection>
 std::string saisirNouveau(const std::string& question, const Collection& collection)
 {
@@ -71,6 +80,7 @@ std::string saisirNouveau(const std::string& question, const Collection& collect
     }
 }
 
+// --- Exige un entier entre deux bornes ---
 int entier(const std::string& question, int minimum, int maximum)
 {
     for (;;)
@@ -86,6 +96,7 @@ int entier(const std::string& question, int minimum, int maximum)
     }
 }
 
+// --- Lit HH:MM et le convertit en minutes ---
 int heure(const std::string& question)
 {
     for (;;)
@@ -105,6 +116,7 @@ int heure(const std::string& question)
     }
 }
 
+// --- Convertit des minutes en HH:MM ---
 std::string formaterHeure(int minutes)
 {
     const auto h = minutes / 60;
@@ -112,6 +124,7 @@ std::string formaterHeure(int minutes)
     return (h < 10 ? "0" : "") + std::to_string(h) + ":" + (m < 10 ? "0" : "") + std::to_string(m);
 }
 
+// --- Choix du type de consultation ---
 uin::edt::VuePlanning choisirVue()
 {
     std::cout << "1 Groupe\n2 Enseignant\n3 Salle\n";
@@ -126,6 +139,7 @@ uin::edt::VuePlanning choisirVue()
     }
 }
 
+// --- Affiche un emploi du temps ---
 void afficher(const uin::edt::Planning& planning)
 {
     const auto vue = choisirVue();
@@ -146,9 +160,11 @@ void afficher(const uin::edt::Planning& planning)
 }
 } // namespace
 
+// --- Point d’entrée du programme ---
 int main(int argc, char* argv[])
 {
     uin::edt::Planning planning;
+    // Lecture des options : --aide, --version, --donnees.
     for (int i = 1; i < argc; ++i)
     {
         const std::string option = argv[i];
@@ -182,6 +198,7 @@ int main(int argc, char* argv[])
     }
     try
     {
+        // Boucle principale du menu.
         for (;;)
         {
             std::cout
@@ -193,8 +210,10 @@ int main(int argc, char* argv[])
             {
                 switch (entier("Choix", 0, 9))
                 {
+                // 0 : quitter.
                 case 0:
                     return 0;
+                // 1 : ajouter une salle.
                 case 1:
                 {
                     const auto code = saisirNouveau("Code salle", planning.salles());
@@ -215,6 +234,7 @@ int main(int argc, char* argv[])
                         code, batiment, static_cast<std::size_t>(capacite), equipements, type});
                     break;
                 }
+                // 2 : ajouter une UE.
                 case 2:
                 {
                     const auto code = saisirNouveau("Code UE", planning.ues());
@@ -222,6 +242,7 @@ int main(int argc, char* argv[])
                     planning.ajouterUE(uin::edt::UniteEnseignement{code, nom});
                     break;
                 }
+                // 3 : ajouter un enseignant.
                 case 3:
                 {
                     const auto code = saisirNouveau("Identifiant enseignant", planning.enseignants());
@@ -229,6 +250,7 @@ int main(int argc, char* argv[])
                     planning.ajouterEnseignant(uin::edt::Enseignant{code, nom});
                     break;
                 }
+                // 4 : ajouter un groupe.
                 case 4:
                 {
                     const auto code = saisirNouveau("Code groupe", planning.groupes());
@@ -237,6 +259,7 @@ int main(int argc, char* argv[])
                         uin::edt::Groupe{code, static_cast<std::size_t>(effectif)});
                     break;
                 }
+                // 5 : planifier une séance.
                 case 5:
                 {
                     if (planning.ues().empty() || planning.enseignants().empty() ||
@@ -267,15 +290,19 @@ int main(int argc, char* argv[])
                                                         uin::edt::Creneau{jour, debut, fin}, type});
                     break;
                 }
+                // 6 : afficher un emploi du temps.
                 case 6:
                     afficher(planning);
                     break;
+                // 7 : sauvegarder.
                 case 7:
                     uin::edt::sauvegarder(planning, saisirChamp("Fichier CSV de sauvegarde"));
                     break;
+                // 8 : charger.
                 case 8:
                     planning = uin::edt::charger(saisirChamp("Fichier CSV a charger"));
                     break;
+                // 9 : exporter.
                 case 9:
                 {
                     const auto vue = choisirVue();
@@ -292,12 +319,14 @@ int main(int argc, char* argv[])
                 }
                 std::cout << "Operation terminee.\n";
             }
+            // Une erreur est affichée et le menu continue.
             catch (const std::exception& erreur)
             {
                 std::cout << "Erreur : " << erreur.what() << '\n';
             }
         }
     }
+    // Fin de l’entrée : code de retour 2.
     catch (const FinEntree&)
     {
         std::cout << "\nFin de l'entree.\n";

@@ -1,3 +1,7 @@
+// ============================================================
+// src/persistance.cpp
+// Sauvegarde, chargement et export CSV.
+// ============================================================
 #include "uincampus/edt/persistance.hpp"
 
 #include <charconv>
@@ -12,6 +16,7 @@ namespace uin::edt
 namespace
 {
 
+// --- Protège un texte avec des guillemets ---
 std::string champ(const std::string& valeur)
 {
     if (valeur.find_first_of("\r\n") != std::string::npos)
@@ -28,6 +33,7 @@ std::string champ(const std::string& valeur)
     return resultat + '"';
 }
 
+// --- Découpe une ligne CSV sur les points-virgules ---
 std::vector<std::string> lireChamps(const std::string& ligne)
 {
     std::vector<std::string> champs;
@@ -79,6 +85,7 @@ std::vector<std::string> lireChamps(const std::string& ligne)
     return champs;
 }
 
+// --- Conversions texte -> valeur, avec contrôle ---
 int nombre(const std::string& valeur)
 {
     int resultat{};
@@ -125,6 +132,7 @@ bool lireBooleen(const std::string& valeur)
     throw ErreurPlanification{"Valeur booleenne invalide."};
 }
 
+// --- Écrit une séance (heures en minutes) ---
 void ligneSeance(std::ostream& sortie, const Seance& s)
 {
     sortie << champ(s.code) << ';' << champ(s.ue) << ';' << champ(s.enseignant) << ';'
@@ -132,6 +140,7 @@ void ligneSeance(std::ostream& sortie, const Seance& s)
            << s.creneau.debut() << ';' << s.creneau.fin() << ';' << nomType(s.type) << '\n';
 }
 
+// --- Affichage pour l’export : HH:MM et nom du jour ---
 std::string formaterHeure(int minutes)
 {
     const auto deux = [](int n) { return (n < 10 ? "0" : "") + std::to_string(n); };
@@ -145,6 +154,7 @@ std::string nomJour(int jour)
     return jours.at(static_cast<std::size_t>(jour - 1));
 }
 
+// --- Signale un échec d’écriture ---
 void verifierSortie(const std::ostream& sortie, const std::filesystem::path& fichier)
 {
     if (!sortie)
@@ -153,6 +163,7 @@ void verifierSortie(const std::ostream& sortie, const std::filesystem::path& fic
 
 // Écrit d'abord dans un répertoire temporaire voisin. L'ancien fichier est
 // conservé si l'écriture échoue. Le répertoire est créé exclusivement.
+// --- Écriture sûre ---
 void ecrireFichier(const std::filesystem::path& fichier, const std::string& contenu)
 {
     namespace fs = std::filesystem;
@@ -226,6 +237,7 @@ void ecrireFichier(const std::filesystem::path& fichier, const std::string& cont
 
 } // namespace
 
+// --- Sauvegarde : ressources d’abord, séances à la fin ---
 void sauvegarder(const Planning& planning, const std::filesystem::path& fichier)
 {
     std::ostringstream contenu;
@@ -256,6 +268,7 @@ void sauvegarder(const Planning& planning, const std::filesystem::path& fichier)
     ecrireFichier(fichier, contenu.str());
 }
 
+// --- Chargement : tout est valide, ou rien n’est retourné ---
 Planning charger(const std::filesystem::path& fichier)
 {
     std::ifstream entree{fichier, std::ios::binary};
@@ -265,6 +278,7 @@ Planning charger(const std::filesystem::path& fichier)
     std::string ligne;
     std::size_t numero = 0;
     bool entete = false;
+    // Lecture ligne par ligne.
     while (std::getline(entree, ligne))
     {
         ++numero;
@@ -274,6 +288,7 @@ Planning charger(const std::filesystem::path& fichier)
             ligne.erase(0, 3);
         try
         {
+            // La première ligne doit être l’en-tête de version.
             if (!entete)
             {
                 if (ligne != "UIN_EDT;1")
@@ -281,6 +296,7 @@ Planning charger(const std::filesystem::path& fichier)
                 entete = true;
                 continue;
             }
+            // Le premier champ indique le type de ligne.
             const auto c = lireChamps(ligne);
             if (c[0] == "SALLE" && (c.size() == 7 || c.size() == 8))
             {
@@ -331,6 +347,7 @@ Planning charger(const std::filesystem::path& fichier)
                 throw ErreurPlanification{"Type de ligne ou nombre de champs invalide."};
             }
         }
+        // Ajoute le nom du fichier et le numéro de ligne à l’erreur.
         catch (const std::exception& erreur)
         {
             throw ErreurPlanification{fichier.string() + " ligne " + std::to_string(numero) +
@@ -342,6 +359,7 @@ Planning charger(const std::filesystem::path& fichier)
     return resultat;
 }
 
+// --- Export lisible dans un tableur (BOM, point-virgule) ---
 void exporterEmploiDuTemps(const Planning& planning, VuePlanning vue, const std::string& code,
                            const std::filesystem::path& fichier)
 {

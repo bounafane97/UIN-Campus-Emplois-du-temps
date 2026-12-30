@@ -1,3 +1,7 @@
+// ============================================================
+// src/salle.cpp
+// Code des méthodes de la classe Salle.
+// ============================================================
 #include "uincampus/edt/salle.hpp"
 
 #include <ostream>
@@ -7,6 +11,7 @@
 namespace uin::edt
 {
 
+// --- Constructeur : aucune salle invalide ne peut exister ---
 Salle::Salle(std::string code, std::string batiment, std::size_t capacite,
              std::set<Equipement> equipements, TypeSalle type)
     : code_{std::move(code)}, batiment_{std::move(batiment)}, capacite_{capacite},
@@ -31,16 +36,19 @@ Salle::Salle(std::string code, std::string batiment, std::size_t capacite,
     }
 }
 
+// Capacité exactement égale acceptée.
 bool Salle::peutAccueillir(std::size_t effectif) const noexcept
 {
     return effectif <= capacite_;
 }
 
+// Vrai si l’équipement est présent.
 bool Salle::possede(Equipement equipement) const
 {
     return equipements_.contains(equipement);
 }
 
+// Vrai seulement si aucun équipement requis ne manque.
 bool Salle::possedeTous(const std::set<Equipement>& requis) const
 {
     for (const auto equipement : requis)
@@ -53,11 +61,13 @@ bool Salle::possedeTous(const std::set<Equipement>& requis) const
     return true;
 }
 
+// Deux salles sont égales si elles ont le même code.
 bool operator==(const Salle& gauche, const Salle& droite) noexcept
 {
     return gauche.code_ == droite.code_;
 }
 
+// Affichage lisible d’une salle avec <<.
 std::ostream& operator<<(std::ostream& sortie, const Salle& salle)
 {
     return sortie << (salle.type_ == TypeSalle::amphitheatre ? "Amphitheatre " : "Salle ")

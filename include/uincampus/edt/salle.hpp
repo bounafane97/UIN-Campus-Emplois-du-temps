@@ -1,3 +1,7 @@
+// ============================================================
+// include/uincampus/edt/salle.hpp
+// Description des salles et de leurs équipements.
+// ============================================================
 #pragma once
 
 #include <cstddef>
@@ -11,6 +15,7 @@ namespace uin::edt
 {
 
 /// Équipements qu'une salle peut proposer.
+// --- Équipements possibles ---
 enum class Equipement
 {
     videoprojecteur,
@@ -19,6 +24,7 @@ enum class Equipement
 };
 
 /// Catégorie déterminant la capacité maximale.
+// --- Salle ordinaire ou amphithéâtre ---
 enum class TypeSalle
 {
     salle,
@@ -26,6 +32,7 @@ enum class TypeSalle
 };
 
 /// Contrat d'une ressource planifiable de code non vide et de type stable.
+// --- Classe abstraite d’une ressource ---
 class RessourcePlanifiable
 {
   public:
@@ -35,6 +42,7 @@ class RessourcePlanifiable
 };
 
 /// Salle ou amphithéâtre avec bâtiment, capacité limitée et équipements.
+// --- Salle : "final" interdit d’en hériter ---
 class Salle final : public RessourcePlanifiable
 {
   public:
@@ -46,6 +54,7 @@ class Salle final : public RessourcePlanifiable
     {
         return type == TypeSalle::amphitheatre ? 250 : 30;
     }
+    // Accesseurs.
     [[nodiscard]] TypeSalle type() const noexcept { return type_; }
 
     [[nodiscard]] const std::string& code() const noexcept override
@@ -69,10 +78,12 @@ class Salle final : public RessourcePlanifiable
         return equipements_;
     }
 
+    // Vérifications de capacité et d’équipements.
     [[nodiscard]] bool peutAccueillir(std::size_t effectif) const noexcept;
     [[nodiscard]] bool possede(Equipement equipement) const;
     [[nodiscard]] bool possedeTous(const std::set<Equipement>& requis) const;
 
+    // Opérateurs surchargés : comparaison et affichage.
     friend bool operator==(const Salle& gauche, const Salle& droite) noexcept;
     friend std::ostream& operator<<(std::ostream& sortie, const Salle& salle);
 

@@ -1,3 +1,7 @@
+// ============================================================
+// src/planning.cpp
+// Règles de planification : ajouts, conflits, consultation.
+// ============================================================
 #include "uincampus/edt/planning.hpp"
 
 #include <algorithm>
@@ -9,6 +13,7 @@ namespace uin::edt
 namespace
 {
 
+// --- Outil : un code ne doit pas être vide ---
 void verifierCode(const std::string& code)
 {
     if (code.empty() || code.find_first_of("\r\n") != std::string::npos)
@@ -17,6 +22,7 @@ void verifierCode(const std::string& code)
     }
 }
 
+// --- Outil générique : ajout sans doublon ---
 template <class Collection, class Element>
 void ajouterUnique(Collection& collection, std::string code, Element element)
 {
@@ -29,6 +35,7 @@ void ajouterUnique(Collection& collection, std::string code, Element element)
 
 } // namespace
 
+// --- Créneau : jour 1 à 7, début avant la fin ---
 Creneau::Creneau(int jour, int debut, int fin) : jour_{jour}, debut_{debut}, fin_{fin}
 {
     if (jour < 1 || jour > 7 || debut < 0 || fin > 1440 || debut >= fin)
@@ -37,11 +44,13 @@ Creneau::Creneau(int jour, int debut, int fin) : jour_{jour}, debut_{debut}, fin
     }
 }
 
+// Même jour, et chacun commence avant la fin de l’autre.
 bool Creneau::chevauche(const Creneau& autre) const noexcept
 {
     return jour_ == autre.jour_ && debut_ < autre.fin_ && autre.debut_ < fin_;
 }
 
+// --- Fabrique : choisit la règle selon le type ---
 std::unique_ptr<const RegleSeance> regleDe(TypeSeance type)
 {
     switch (type)
@@ -56,6 +65,7 @@ std::unique_ptr<const RegleSeance> regleDe(TypeSeance type)
     throw ErreurPlanification{"Type de seance invalide."};
 }
 
+// --- Recherche : nullopt signifie "introuvable" ---
 std::optional<Salle> Planning::trouverSalle(const std::string& code) const
 {
     const auto position = salles_.find(code);
@@ -66,6 +76,7 @@ std::optional<Salle> Planning::trouverSalle(const std::string& code) const
     return position->second;
 }
 
+// --- Ajouts des ressources ---
 void Planning::ajouterSalle(Salle salle)
 {
     const auto code = salle.code();
@@ -90,23 +101,28 @@ void Planning::ajouterGroupe(Groupe groupe)
     ajouterUnique(groupes_, code, std::move(groupe));
 }
 
+// --- Planification : la séance n’est ajoutée que si tout est valide ---
 void Planning::planifier(Seance seance)
 {
     verifierCode(seance.code);
+    // 1. Toutes les références doivent exister.
     const auto salle = trouverSalle(seance.salle);
     if (!ues_.contains(seance.ue) || !enseignants_.contains(seance.enseignant) ||
         !groupes_.contains(seance.groupe) || !salle)
     {
         throw ErreurPlanification{"UE, enseignant, groupe ou salle inconnu."};
     }
+    // 2. Capacité suffisante.
     if (!salle->peutAccueillir(groupes_.at(seance.groupe).effectif()))
     {
         throw ErreurPlanification{"Capacite de la salle insuffisante."};
     }
+    // 3. Équipements requis par le type.
     if (!salle->possedeTous(regleDe(seance.type)->equipementsRequis()))
     {
         throw ErreurPlanification{"La salle ne dispose pas de postes informatiques."};
     }
+    // 4. Aucun conflit sur un créneau qui se chevauche.
     for (const auto& [code, existante] : seances_)
     {
         if (!seance.creneau.chevauche(existante.creneau))
@@ -126,15 +142,18 @@ void Planning::planifier(Seance seance)
             throw ErreurPlanification{"Conflit de groupe avec la seance " + code};
         }
     }
+    // 5. Tout est bon : on enregistre.
     const auto code = seance.code;
     ajouterUnique(seances_, code, std::move(seance));
 }
 
+// --- Suppression : faux si le code n’existe pas ---
 bool Planning::supprimerSeance(const std::string& code)
 {
     return seances_.erase(code) > 0;
 }
 
+// --- Emploi du temps d’une ressource ---
 std::vector<Seance> Planning::emploiDuTemps(VuePlanning vue, const std::string& code) const
 {
     const bool connu = (vue == VuePlanning::groupe && groupes_.contains(code)) ||
@@ -144,6 +163,7 @@ std::vector<Seance> Planning::emploiDuTemps(VuePlanning vue, const std::string& 
     {
         throw ErreurPlanification{"Ressource inconnue pour l'emploi du temps."};
     }
+    // Filtrage des séances concernées.
     std::vector<Seance> resultat;
     for (const auto& [id, seance] : seances_)
     {
@@ -155,6 +175,7 @@ std::vector<Seance> Planning::emploiDuTemps(VuePlanning vue, const std::string& 
             resultat.push_back(seance);
         }
     }
+    // Tri par jour, heure de début, puis code.
     std::sort(resultat.begin(), resultat.end(),
               [](const Seance& a, const Seance& b)
               {

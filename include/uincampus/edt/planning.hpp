@@ -1,3 +1,7 @@
+// ============================================================
+// include/uincampus/edt/planning.hpp
+// Cœur du domaine : séances, règles, créneaux et planning.
+// ============================================================
 #pragma once
 
 #include "uincampus/edt/modeles_campus.hpp"
@@ -15,6 +19,7 @@ namespace uin::edt
 {
 
 /// Erreur de planification dont le message décrit la cause du refus.
+// --- Exception métier ---
 class ErreurPlanification : public std::runtime_error
 {
   public:
@@ -22,6 +27,7 @@ class ErreurPlanification : public std::runtime_error
 };
 
 // Types de séances pris en charge par le planning.
+// --- Les trois types de séance ---
 enum class TypeSeance
 {
     cours,
@@ -29,6 +35,8 @@ enum class TypeSeance
     tp_informatique
 };
 /// Règle propre à un type de séance. Invariant : les équipements requis ne changent pas.
+// --- Règles par type (polymorphisme) ---
+// "= 0" : méthode que chaque classe dérivée doit écrire.
 class RegleSeance
 {
   public:
@@ -70,6 +78,7 @@ class RegleTP final : public RegleSeance
 [[nodiscard]] std::unique_ptr<const RegleSeance> regleDe(TypeSeance type);
 
 // Critère utilisé pour consulter un emploi du temps.
+// --- Consultation par groupe, enseignant ou salle ---
 enum class VuePlanning
 {
     groupe,
@@ -79,6 +88,7 @@ enum class VuePlanning
 
 /// Créneau de jour 1 à 7 et de minutes 0 <= début < fin <= 1440.
 /// Le début est inclus et la fin exclue.
+// --- Créneau : un jour et un intervalle en minutes ---
 class Creneau
 {
   public:
@@ -104,6 +114,7 @@ class Creneau
 };
 
 /// Séance référant aux éléments du campus par leur identifiant.
+// --- Une séance relie les éléments par leurs codes ---
 struct Seance
 {
     std::string code;
@@ -117,9 +128,11 @@ struct Seance
 
 /// Planning à identifiants uniques. Les séances référencent des éléments existants
 /// et ne se chevauchent pas lorsqu'elles partagent une salle, un enseignant ou un groupe.
+// --- Planning : la classe centrale ---
 class Planning
 {
   public:
+    // Ajouts : un code déjà utilisé est refusé.
     void ajouterSalle(Salle salle);
     void ajouterUE(UniteEnseignement ue);
     void ajouterEnseignant(Enseignant enseignant);
@@ -134,6 +147,7 @@ class Planning
     /// Renvoie une copie de la salle, ou rien si le code est inconnu.
     [[nodiscard]] std::optional<Salle> trouverSalle(const std::string& code) const;
 
+    // Lecture seule des collections.
     [[nodiscard]] const auto& salles() const noexcept
     {
         return salles_;
@@ -154,8 +168,10 @@ class Planning
     {
         return seances_;
     }
+    // Séances d’une ressource, triées par jour et heure.
     [[nodiscard]] std::vector<Seance> emploiDuTemps(VuePlanning vue, const std::string& code) const;
 
+  // Une table par catégorie : code -> objet.
   private:
     std::map<std::string, Salle> salles_;
     std::map<std::string, UniteEnseignement> ues_;

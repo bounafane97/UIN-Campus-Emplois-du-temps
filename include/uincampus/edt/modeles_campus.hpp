@@ -1,3 +1,8 @@
+// ============================================================
+// include/uincampus/edt/modeles_campus.hpp
+// Modèles simples du campus : UE, enseignant, groupe.
+// Chaque objet est vérifié dès sa construction.
+// ============================================================
 #pragma once
 
 #include <cstddef>
@@ -9,18 +14,21 @@ namespace uin::edt
 {
 
 /// UE du campus identifiée par son code. Le code et l'intitulé sont obligatoires.
+// --- UE : un code et un intitulé ---
 class UniteEnseignement
 {
   public:
     UniteEnseignement(std::string code, std::string intitule)
         : code_{std::move(code)}, intitule_{std::move(intitule)}
     {
+        // Refus si un des deux textes est vide.
         if (code_.empty() || intitule_.empty())
         {
             throw std::invalid_argument{"Le code et l'intitule de l'UE sont obligatoires."};
         }
     }
 
+    // Accesseurs en lecture seule.
     [[nodiscard]] const std::string& code() const noexcept
     {
         return code_;
@@ -30,12 +38,14 @@ class UniteEnseignement
         return intitule_;
     }
 
+  // Données protégées.
   private:
     std::string code_;
     std::string intitule_;
 };
 
 /// Enseignant identifié par un identifiant et un nom non vides.
+// --- Enseignant : un identifiant et un nom ---
 class Enseignant
 {
   public:
@@ -64,6 +74,7 @@ class Enseignant
 };
 
 /// Groupe d'étudiants de code non vide et d'effectif strictement positif.
+// --- Groupe : un code et un nombre d’étudiants ---
 class Groupe
 {
   public:
