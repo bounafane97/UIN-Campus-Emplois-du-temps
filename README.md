@@ -41,6 +41,21 @@ Le programme accepte aussi les options suivantes.
 
 Le code de retour est 0 en cas de succès, 1 pour une option ou un chargement invalide et 2 si l’entrée est interrompue pendant le menu.
 
+## Couverture des tests
+
+Le rapport [couverture.html](couverture.html) présente la couverture des lignes du code
+applicatif mesurée avec GCC et gcov. Les tests et les bibliothèques standard sont exclus du calcul.
+Pour le régénérer sous Windows avec MSYS2 UCRT64 et Python installé, utiliser un dossier de
+compilation neuf afin de ne pas cumuler les anciennes mesures.
+
+```powershell
+$env:Path = "C:\msys64\ucrt64\bin;$env:Path"
+cmake -S . -B "$env:TEMP\uin_couverture_nouveau" -G Ninja -DUIN_COUVERTURE=ON -DCMAKE_BUILD_TYPE=Debug
+cmake --build "$env:TEMP\uin_couverture_nouveau"
+ctest --test-dir "$env:TEMP\uin_couverture_nouveau" --output-on-failure
+& "C:\msys64\ucrt64\bin\python.exe" outils/couverture.py "$env:TEMP\uin_couverture_nouveau"
+```
+
 ## Organisation
 
 ### Mise en forme du code

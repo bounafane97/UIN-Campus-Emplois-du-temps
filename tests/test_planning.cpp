@@ -103,6 +103,12 @@ int main(int argc, char* argv[])
              "type amphitheatre conserve dans le CSV");
     verifier(copie.emploiDuTemps(uin::edt::VuePlanning::groupe, "G1").size() == 2,
              "emploi du temps du groupe");
+    verifier(copie.emploiDuTemps(uin::edt::VuePlanning::enseignant, "E1").size() == 2,
+             "emploi du temps de l'enseignant");
+    verifier(copie.emploiDuTemps(uin::edt::VuePlanning::salle, "S2").empty(),
+             "salle sans seance");
+    verifier(refuse([&] { (void)copie.emploiDuTemps(uin::edt::VuePlanning::salle, "X"); },
+                    "inconnue"), "consultation inconnue refusee");
     uin::edt::Planning invalide;
     invalide.ajouterUE(uin::edt::UniteEnseignement{"X", "ligne\ninvalide"});
     verifier(refuse([&] { uin::edt::sauvegarder(invalide, fichier); }, "retour a la ligne"),
@@ -125,6 +131,24 @@ int main(int argc, char* argv[])
     }
     verifier(refuse([&] { (void)uin::edt::charger(fichier); }, "inconnu"),
              "reference inconnue refusee au chargement");
+    struct CasCsv { const char* contenu; const char* cause; };
+    for (const auto& cas : {
+             CasCsv{"UIN_EDT;9\n", "Version CSV"},
+             CasCsv{"UIN_EDT;1\nSALLE;S;B;31;0;0;0;salle\n", "Capacite"},
+             CasCsv{"UIN_EDT;1\nSALLE;S;B;251;0;0;0;amphi\n", "Capacite"},
+             CasCsv{"UIN_EDT;1\nSALLE;S;B;10;0;0;0;inconnu\n", "Type de salle"},
+             CasCsv{"UIN_EDT;1\nSALLE;S;B;10;2;0;0\n", "booleenne"},
+             CasCsv{"UIN_EDT;1\nGROUPE;G;abc\n", "Nombre invalide"},
+             CasCsv{"UIN_EDT;1\nUE;\"non ferme\n", "Guillemet"},
+             CasCsv{"UIN_EDT;1\nINCONNU;X\n", "Type de ligne"}})
+    {
+        {
+            std::ofstream sortie{fichier, std::ios::binary | std::ios::trunc};
+            sortie << cas.contenu;
+        }
+        verifier(refuse([&] { (void)uin::edt::charger(fichier); }, cas.cause),
+                 std::string{"CSV invalide : "} + cas.cause);
+    }
     verifier(p.seances().size() == 2, "planning initial conserve apres erreur");
     std::filesystem::remove(fichier);
     return verifier.echecs == 0 ? 0 : 1;
