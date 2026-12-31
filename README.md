@@ -1,6 +1,6 @@
 # UIN-Campus — Salles et emplois du temps
 
-Prototype autonome du sujet 2. L’enseignant a autorisé une version autonome fidèle à UIN-Campus, avec des modèles locaux pour les UE, enseignants et groupes. Les choix restent à valider ensemble par l’équipe.
+Prototype autonome du sujet 2. L’enseignant a autorisé une version autonome fidèle à UIN-Campus, avec des modèles locaux pour les UE, enseignants et groupes.
 
 ## Équipe
 
@@ -15,6 +15,7 @@ Le type est choisi lors de l’ajout et conservé dans le CSV.
 - Ajouter des salles, UE, enseignants et groupes.
 - Planifier une séance avec un jour, un créneau et un type.
 - Refuser une salle trop petite, un TP sans postes informatiques et les conflits de salle, d’enseignant ou de groupe.
+- Supprimer une séance par son code (option 10 du menu).
 - Afficher un emploi du temps par groupe, enseignant ou salle.
 - Sauvegarder et charger les données CSV, exporter un emploi du temps CSV.
 
@@ -105,7 +106,7 @@ interprétée comme une salle ordinaire. Ajouter `;amphi` aux anciennes lignes d
 
 Le format CSV commence par `UIN_EDT;1`. Les salles, UE, enseignants et groupes doivent précéder les séances qui les référencent. Les heures sont stockées en minutes. Un fichier invalide est refusé avec le numéro de ligne.
 
-La représentation locale du campus est minimale. L’équipe doit convenir des interfaces définitives, compléter le rapport et déclarer l’usage de l’assistant dans le rapport conformément au cahier des charges. Les fonctionnalités avancées restent à choisir selon le temps disponible.
+La représentation locale du campus est minimale. L’usage d’assistants est déclaré dans le rapport. Les fonctionnalités avancées restent des perspectives.
 
 La version autonome utilise un CSV local et n’intègre pas le dépôt du socle UIN-Campus. L’option `--campus` et les types du socle devront être adaptés si l’enseignant demande cette intégration. Aucune modification du socle n’est incluse.
 

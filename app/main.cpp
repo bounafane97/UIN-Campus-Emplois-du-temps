@@ -204,8 +204,8 @@ int main(int argc, char* argv[])
             std::cout
                 << "\n1 Ajouter une salle\n2 Ajouter une UE\n3 Ajouter un enseignant\n"
                    "4 Ajouter un groupe\n5 Planifier une seance\n6 Afficher un emploi du temps\n"
-                   "7 Sauvegarder en CSV\n8 Charger un CSV\n9 Exporter un emploi du temps\n0 "
-                   "Quitter\n10 Supprimer une seance\n";
+                   "7 Sauvegarder en CSV\n8 Charger un CSV\n9 Exporter un emploi du temps\n"
+                   "10 Supprimer une seance\n0 Quitter\n";
             try
             {
                 switch (entier("Choix", 0, 10))
